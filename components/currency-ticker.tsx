@@ -14,7 +14,7 @@ export function CurrencyTicker() {
     <div className="bg-gray-100 py-2 overflow-hidden">
       <div className="animate-scroll whitespace-nowrap">
         <div className="inline-flex space-x-8 text-sm text-gray-600">
-          {currencies.map((currency, index) => (
+          {[...currencies, ...currencies].map((currency, index) => (
             <span key={index} className="flex-shrink-0">
               <strong>{currency.code}:</strong> Buy {currency.buy} - Sell {currency.sell}
             </span>

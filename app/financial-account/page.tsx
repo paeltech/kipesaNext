@@ -1,16 +1,74 @@
+"use client"
+
 import Header from "@/components/header"
 import SearchHero from "@/components/search-hero"
 import Footer from "@/components/footer"
 import { Button } from "@/components/ui/button"
-import { Plus, MoreVertical } from "lucide-react"
+import { Plus, MoreVertical, Edit, Trash2 } from "lucide-react"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { useState } from "react"
 
 const bankAccounts = [
-  { name: "Azania", amount: "TZS 750,000", logo: "/azania-bank-logo-blue.png" },
-  { name: "CRDB", amount: "TZS 400,000", logo: "/crdb-bank-logo-green.png" },
-  { name: "DTB", amount: "TZS 300,000", logo: "/dtb-bank-logo-red.png" },
-  { name: "NCBA", amount: "TZS 82,000", logo: "/ncba-bank-logo-black.png" },
-  { name: "Absa", amount: "TZS 605,000", logo: "/absa-bank-logo-red-circle.png" },
-  { name: "Ecobank", amount: "TZS 848,000", logo: "/ecobank-logo-blue.png" },
+  {
+    name: "Azania",
+    amount: "TZS 750,000",
+    logo: "/azania-bank-logo-blue.png",
+    details: [
+      { type: "Fixed", amount: "TZS 300,000" },
+      { type: "Savings", amount: "TZS 250,000" },
+      { type: "Current", amount: "TZS 200,000" },
+    ],
+  },
+  {
+    name: "CRDB",
+    amount: "TZS 400,000",
+    logo: "/crdb-bank-logo-green.png",
+    details: [
+      { type: "Fixed", amount: "TZS 200,000" },
+      { type: "Savings", amount: "TZS 150,000" },
+      { type: "Current", amount: "TZS 50,000" },
+    ],
+  },
+  {
+    name: "DTB",
+    amount: "TZS 300,000",
+    logo: "/dtb-bank-logo-red.png",
+    details: [
+      { type: "Fixed", amount: "TZS 150,000" },
+      { type: "Savings", amount: "TZS 100,000" },
+      { type: "Current", amount: "TZS 50,000" },
+    ],
+  },
+  {
+    name: "NCBA",
+    amount: "TZS 82,000",
+    logo: "/ncba-bank-logo-black.png",
+    details: [
+      { type: "Fixed", amount: "TZS 40,000" },
+      { type: "Savings", amount: "TZS 30,000" },
+      { type: "Current", amount: "TZS 12,000" },
+    ],
+  },
+  {
+    name: "Absa",
+    amount: "TZS 605,000",
+    logo: "/absa-bank-logo-red-circle.png",
+    details: [
+      { type: "Fixed", amount: "TZS 300,000" },
+      { type: "Savings", amount: "TZS 200,000" },
+      { type: "Current", amount: "TZS 105,000" },
+    ],
+  },
+  {
+    name: "Ecobank",
+    amount: "TZS 848,000",
+    logo: "/ecobank-logo-blue.png",
+    details: [
+      { type: "Fixed", amount: "TZS 400,000" },
+      { type: "Savings", amount: "TZS 300,000" },
+      { type: "Current", amount: "TZS 148,000" },
+    ],
+  },
 ]
 
 const mobileAccounts = [
@@ -29,6 +87,8 @@ const netWorthData = [
 ]
 
 export default function FinancialAccountPage() {
+  const [hoveredAccount, setHoveredAccount] = useState<number | null>(null)
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -54,22 +114,70 @@ export default function FinancialAccountPage() {
                 {bankAccounts.map((account, index) => (
                   <div
                     key={index}
-                    className="bg-white rounded-lg p-4 flex items-center justify-between shadow-sm border"
+                    className="relative"
+                    onMouseEnter={() => setHoveredAccount(index)}
+                    onMouseLeave={() => setHoveredAccount(null)}
                   >
-                    <div className="flex items-center space-x-3">
-                      <img
-                        src={account.logo || "/placeholder.svg"}
-                        alt={account.name}
-                        className="w-10 h-10 rounded-lg"
-                      />
-                      <span className="font-medium text-gray-900">{account.name}</span>
+                    <div className="bg-white rounded-lg p-4 flex items-center justify-between shadow-sm border transition-all duration-200 hover:shadow-md">
+                      <div className="flex items-center space-x-3">
+                        <img
+                          src={account.logo || "/placeholder.svg"}
+                          alt={account.name}
+                          className="w-10 h-10 rounded-lg"
+                        />
+                        <span className="font-medium text-gray-900">{account.name}</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <span className="font-semibold text-gray-900">{account.amount}</span>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm" className="p-1">
+                              <MoreVertical className="h-4 w-4 text-gray-400" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-32">
+                            <DropdownMenuItem className="flex items-center space-x-2">
+                              <Edit className="h-4 w-4" />
+                              <span>Edit</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="flex items-center space-x-2 text-red-600">
+                              <Trash2 className="h-4 w-4" />
+                              <span>Delete</span>
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <span className="font-semibold text-gray-900">{account.amount}</span>
-                      <Button variant="ghost" size="sm" className="p-1">
-                        <MoreVertical className="h-4 w-4 text-gray-400" />
-                      </Button>
-                    </div>
+
+                    {hoveredAccount === index && (
+                      <div className="absolute top-full left-0 right-0 z-10 mt-1 bg-white rounded-lg shadow-lg border p-4 space-y-3">
+                        {account.details.map((detail, detailIndex) => (
+                          <div key={detailIndex} className="flex items-center justify-between py-2">
+                            <span className="font-medium text-gray-700">{detail.type}</span>
+                            <div className="flex items-center space-x-3">
+                              <span className="font-semibold text-gray-900">{detail.amount}</span>
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button variant="ghost" size="sm" className="p-1">
+                                    <MoreVertical className="h-4 w-4 text-gray-400" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" className="w-32">
+                                  <DropdownMenuItem className="flex items-center space-x-2">
+                                    <Edit className="h-4 w-4" />
+                                    <span>Edit</span>
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem className="flex items-center space-x-2 text-red-600">
+                                    <Trash2 className="h-4 w-4" />
+                                    <span>Delete</span>
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -93,9 +201,23 @@ export default function FinancialAccountPage() {
                     </div>
                     <div className="flex items-center space-x-3">
                       <span className="font-semibold text-gray-900">{account.amount}</span>
-                      <Button variant="ghost" size="sm" className="p-1">
-                        <MoreVertical className="h-4 w-4 text-gray-400" />
-                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="sm" className="p-1">
+                            <MoreVertical className="h-4 w-4 text-gray-400" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="w-32">
+                          <DropdownMenuItem className="flex items-center space-x-2">
+                            <Edit className="h-4 w-4" />
+                            <span>Edit</span>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="flex items-center space-x-2 text-red-600">
+                            <Trash2 className="h-4 w-4" />
+                            <span>Delete</span>
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </div>
                   </div>
                 ))}
@@ -137,13 +259,11 @@ export default function FinancialAccountPage() {
                 <span className="text-sm text-gray-600">Total</span>
                 <span className="text-lg font-semibold text-gray-900">TZS 3,105,000</span>
               </div>
-              {/* Percentage labels */}
               <div className="absolute top-2 right-8 bg-gray-800 text-white text-xs px-2 py-1 rounded">24.5%</div>
               <div className="absolute bottom-8 left-2 bg-gray-800 text-white text-xs px-2 py-1 rounded">26.4%</div>
               <div className="absolute bottom-2 right-12 bg-gray-800 text-white text-xs px-2 py-1 rounded">16.1%</div>
             </div>
 
-            {/* Legend */}
             <div className="grid grid-cols-2 gap-2 text-sm">
               {netWorthData.map((item, index) => (
                 <div key={index} className="flex items-center space-x-2">

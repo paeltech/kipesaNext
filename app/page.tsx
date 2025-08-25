@@ -18,11 +18,11 @@ export default function Dashboard() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4 sm:mb-0">
-            Welcome <span className="kipesa-text-green">Hamisi William</span>,
+          <h1 className="text-2xl font-semibold text-gray-900 mb-4 sm:mb-0">
+            Welcome <span className="kipesa-text-green font-semibold">Hamisi William</span>,
           </h1>
           <Select defaultValue="september-2023">
-            <SelectTrigger className="w-48">
+            <SelectTrigger className="w-48 bg-white border-gray-200">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -33,35 +33,39 @@ export default function Dashboard() {
           </Select>
         </div>
 
-        {/* Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <MetricCard
             title="Financial account"
             value="TZS 3,105,000"
             subtitle="Total available balance"
             icon={<Building2 className="h-6 w-6 text-white" />}
-            iconBg="bg-[#74d9c7]"
+            iconBg="kipesa-teal"
+            href="/financial-account"
           />
           <MetricCard
             title="Bill center"
             value="6"
             subtitle="Total bills"
             icon={<FileText className="h-6 w-6 text-white" />}
-            iconBg="bg-[#ecb359]"
+            iconBg="kipesa-orange"
+            href="/bill-centre"
           />
           <MetricCard
             title="Calendar"
             value="3"
             subtitle="Total overdue bills"
             icon={<Calendar className="h-6 w-6 text-white" />}
-            iconBg="bg-[#92c4ff]"
+            iconBg="kipesa-blue"
+            href="/calendar"
           />
           <MetricCard
             title="Budget center"
             value="TZS 240,000"
             subtitle="Budgeted available balance"
+            subValue="TZS 530,000"
             icon={<PieChart className="h-6 w-6 text-white" />}
-            iconBg="bg-[#ff9999]"
+            iconBg="kipesa-coral"
+            href="/budget-center"
           />
         </div>
 
