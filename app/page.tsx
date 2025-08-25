@@ -1,0 +1,78 @@
+import Header from "@/components/header"
+import { SearchHero } from "@/components/search-hero"
+import { CurrencyTicker } from "@/components/currency-ticker"
+import MetricCard from "@/components/metric-card"
+import { SpendingChart } from "@/components/spending-chart"
+import { PaymentCalendar } from "@/components/payment-calendar"
+import { Footer } from "@/components/footer"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Building2, FileText, Calendar, PieChart } from "lucide-react"
+
+export default function Dashboard() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Header />
+      <SearchHero />
+      <CurrencyTicker />
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Welcome Section */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
+          <h1 className="text-2xl font-bold text-gray-900 mb-4 sm:mb-0">
+            Welcome <span className="kipesa-text-green">Hamisi William</span>,
+          </h1>
+          <Select defaultValue="september-2023">
+            <SelectTrigger className="w-48">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="september-2023">September 2023</SelectItem>
+              <SelectItem value="august-2023">August 2023</SelectItem>
+              <SelectItem value="july-2023">July 2023</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Metric Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <MetricCard
+            title="Financial account"
+            value="TZS 3,105,000"
+            subtitle="Total available balance"
+            icon={<Building2 className="h-6 w-6 text-white" />}
+            iconBg="bg-[#74d9c7]"
+          />
+          <MetricCard
+            title="Bill center"
+            value="6"
+            subtitle="Total bills"
+            icon={<FileText className="h-6 w-6 text-white" />}
+            iconBg="bg-[#ecb359]"
+          />
+          <MetricCard
+            title="Calendar"
+            value="3"
+            subtitle="Total overdue bills"
+            icon={<Calendar className="h-6 w-6 text-white" />}
+            iconBg="bg-[#92c4ff]"
+          />
+          <MetricCard
+            title="Budget center"
+            value="TZS 240,000"
+            subtitle="Budgeted available balance"
+            icon={<PieChart className="h-6 w-6 text-white" />}
+            iconBg="bg-[#ff9999]"
+          />
+        </div>
+
+        {/* Charts Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <SpendingChart />
+          <PaymentCalendar />
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
