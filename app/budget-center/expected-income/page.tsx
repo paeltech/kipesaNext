@@ -22,23 +22,38 @@ const incomeSources = [
     amount: "TZS 1,000,000",
     icon: "/salary-briefcase-icon-green.png",
     color: "bg-green-100",
+    breakdown: [
+      { name: "Consultancy", amount: "TZS 250,000" },
+      { name: "CTO", amount: "TZS 500,000" },
+      { name: "Commission", amount: "TZS 250,000" },
+    ],
   },
   {
     name: "Business",
     amount: "TZS 9,700",
     icon: "/placeholder.svg?height=40&width=40",
     color: "bg-orange-100",
+    breakdown: [
+      { name: "Product Sales", amount: "TZS 5,000" },
+      { name: "Service Revenue", amount: "TZS 4,700" },
+    ],
   },
   {
     name: "Investment",
     amount: "TZS 465,000",
     icon: "/investment-icon-blue.png",
     color: "bg-blue-100",
+    breakdown: [
+      { name: "Dividends", amount: "TZS 200,000" },
+      { name: "Capital Gains", amount: "TZS 165,000" },
+      { name: "Interest", amount: "TZS 100,000" },
+    ],
   },
 ]
 
 export default function ExpectedIncomePage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [hoveredCard, setHoveredCard] = useState<number | null>(null)
 
   const handleAddIncome = (incomeData: any) => {
     console.log("[v0] New income data:", incomeData)
@@ -85,7 +100,14 @@ export default function ExpectedIncomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {incomeSources.map((source, index) => (
-            <div key={index} className={`${source.color} rounded-lg p-6 relative`}>
+            <div
+              key={index}
+              className={`${source.color} rounded-lg p-6 relative transition-all duration-300 ${
+                hoveredCard === index ? "transform scale-105 shadow-lg" : ""
+              }`}
+              onMouseEnter={() => setHoveredCard(index)}
+              onMouseLeave={() => setHoveredCard(null)}
+            >
               <Button variant="ghost" size="sm" className="absolute top-4 right-4 text-gray-400 hover:text-red-500">
                 <Trash2 className="h-4 w-4" />
               </Button>
@@ -96,6 +118,19 @@ export default function ExpectedIncomePage() {
                   <p className="text-2xl font-bold text-gray-900">{source.amount}</p>
                 </div>
               </div>
+
+              {hoveredCard === index && (
+                <div className="mt-4 pt-4 border-t border-gray-200">
+                  <div className="space-y-2">
+                    {source.breakdown.map((item, itemIndex) => (
+                      <div key={itemIndex} className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">{item.name}</span>
+                        <span className="text-sm font-semibold text-gray-900">{item.amount}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </div>

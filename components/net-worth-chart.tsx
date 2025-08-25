@@ -37,18 +37,25 @@ export default function NetWorthChart() {
           </div>
         </div>
 
-        {/* Percentage labels */}
-        <div className="absolute top-4 right-4 bg-gray-800 text-white text-xs px-2 py-1 rounded">24.15%</div>
-        <div className="absolute bottom-4 left-4 bg-gray-800 text-white text-xs px-2 py-1 rounded">26.40%</div>
-        <div className="absolute bottom-4 right-4 bg-gray-800 text-white text-xs px-2 py-1 rounded">16.10%</div>
+        <div className="absolute top-4 right-4 bg-gray-900 text-white text-xs px-3 py-1.5 rounded-lg font-medium shadow-lg">
+          24.15%
+        </div>
+        <div className="absolute bottom-4 left-4 bg-gray-900 text-white text-xs px-3 py-1.5 rounded-lg font-medium shadow-lg">
+          26.40%
+        </div>
+        <div className="absolute bottom-4 right-4 bg-gray-900 text-white text-xs px-3 py-1.5 rounded-lg font-medium shadow-lg">
+          16.10%
+        </div>
       </div>
 
-      {/* Legend */}
-      <div className="grid grid-cols-2 gap-2 mt-6">
+      <div className="grid grid-cols-2 gap-3 mt-6">
         {data.map((item, index) => (
-          <div key={index} className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }}></div>
-            <span className="text-sm text-gray-600">{item.name}</span>
+          <div key={index} className="flex items-center gap-3">
+            <div
+              className="w-4 h-4 rounded-full border-2 border-white shadow-sm"
+              style={{ backgroundColor: item.color }}
+            ></div>
+            <span className="text-sm text-gray-700 font-medium">{item.name}</span>
           </div>
         ))}
       </div>

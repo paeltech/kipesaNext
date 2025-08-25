@@ -1,5 +1,4 @@
 import type * as React from "react"
-import { ArrowUpRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -7,16 +6,9 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
-      className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm relative group cursor-pointer transition-all duration-200 hover:shadow-md",
-        className,
-      )}
+      className={cn("bg-card text-card-foreground flex flex-col gap-6 rounded-xl py-6 shadow-sm", className)}
       {...props}
     >
-      <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center space-x-1 text-xs text-kipesa-green font-medium">
-        <span>Click to view</span>
-        <ArrowUpRight className="h-3 w-3" />
-      </div>
       {/* Pass through children */}
       {props.children}
     </div>

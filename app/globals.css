@@ -3,88 +3,116 @@
 
 :root {
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #332c21; /* Updated foreground color to use #332c21 for main texts and headings */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: #332c21; /* Updated foreground color to use #332c21 for main texts and headings */
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --popover-foreground: #332c21; /* Updated foreground color to use #332c21 for main texts and headings */
 
-  /* Added Kipesa brand colors */
+  /* Updated primary colors to use chateau-green-600 */
+  --primary: #309f50;
+  --primary-foreground: #f2fbf4;
+
+  /* Updated secondary colors to use birch palette */
+  --secondary: #e6e8d9;
+  --secondary-foreground: #332c21;
+
+  --muted: #f6f6f0;
+  --muted-foreground: #685f40;
+  --accent: #e1f7e6;
+  --accent-foreground: #25703b;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #d2d3b5;
+  --input: #e6e8d9;
+  --ring: #96dfaa;
+  --chart-1: #60c87e;
+  --chart-2: #74d9c7;
+  --chart-3: #ecb359;
+  --chart-4: #92c4ff;
+  --chart-5: #ff9999;
+  --radius: 0.5rem;
+  --sidebar: #f6f6f0;
+  --sidebar-foreground: #332c21;
+  --sidebar-primary: #309f50;
+  --sidebar-primary-foreground: #f2fbf4;
+  --sidebar-accent: #e6e8d9;
+  --sidebar-accent-foreground: #332c21;
+  --sidebar-border: #d2d3b5;
+  --sidebar-ring: #96dfaa;
+
+  /* Added complete chateau-green color palette */
+  --chateau-green-50: #f2fbf4;
+  --chateau-green-100: #e1f7e6;
+  --chateau-green-200: #c4eed0;
+  --chateau-green-300: #96dfaa;
+  --chateau-green-400: #60c87e;
+  --chateau-green-500: #3aad5b;
+  --chateau-green-600: #309f50;
+  --chateau-green-700: #25703b;
+  --chateau-green-800: #225933;
+  --chateau-green-900: #1d4a2b;
+  --chateau-green-950: #0b2815;
+
+  /* Added complete birch color palette */
+  --birch-50: #f6f6f0;
+  --birch-100: #e6e8d9;
+  --birch-200: #d2d3b5;
+  --birch-300: #b8b98b;
+  --birch-400: #a5a36a;
+  --birch-500: #96925c;
+  --birch-600: #80794e;
+  --birch-700: #685f40;
+  --birch-800: #59503a;
+  --birch-900: #4e4535;
+  --birch-950: #332c21;
+
+  /* Legacy Kipesa colors for backward compatibility */
   --kipesa-green: #309f50;
-  --kipesa-green-light: #f5faf6;
+  --kipesa-green-light: #f2fbf4;
   --kipesa-teal: #74d9c7;
   --kipesa-orange: #ecb359;
   --kipesa-blue: #92c4ff;
   --kipesa-coral: #ff9999;
-  --kipesa-footer-bg: #5b5b38;
+  --kipesa-footer-bg: #332c21;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #0b2815;
+  --foreground: #f2fbf4; /* Updated dark mode foreground to maintain contrast */
+  --card: #1d4a2b;
+  --card-foreground: #e1f7e6; /* Updated dark mode foreground to maintain contrast */
+  --popover: #1d4a2b;
+  --popover-foreground: #e1f7e6; /* Updated dark mode foreground to maintain contrast */
+  --primary: #60c87e;
+  --primary-foreground: #0b2815;
+  --secondary: #4e4535;
+  --secondary-foreground: #f6f6f0;
+  --muted: #332c21;
+  --muted-foreground: #b8b98b;
+  --accent: #25703b;
+  --accent-foreground: #c4eed0;
   --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #4e4535;
+  --input: #332c21;
+  --ring: #96dfaa;
+  --chart-1: #60c87e;
+  --chart-2: #74d9c7;
+  --chart-3: #ecb359;
+  --chart-4: #92c4ff;
+  --chart-5: #ff9999;
+  --sidebar: #1d4a2b;
+  --sidebar-foreground: #e1f7e6;
+  --sidebar-primary: #60c87e;
+  --sidebar-primary-foreground: #0b2815;
+  --sidebar-accent: #25703b;
+  --sidebar-accent-foreground: #c4eed0;
+  --sidebar-border: #4e4535;
+  --sidebar-ring: #96dfaa;
 }
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -121,6 +149,32 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Added chateau-green color utilities */
+  --color-chateau-green-50: var(--chateau-green-50);
+  --color-chateau-green-100: var(--chateau-green-100);
+  --color-chateau-green-200: var(--chateau-green-200);
+  --color-chateau-green-300: var(--chateau-green-300);
+  --color-chateau-green-400: var(--chateau-green-400);
+  --color-chateau-green-500: var(--chateau-green-500);
+  --color-chateau-green-600: var(--chateau-green-600);
+  --color-chateau-green-700: var(--chateau-green-700);
+  --color-chateau-green-800: var(--chateau-green-800);
+  --color-chateau-green-900: var(--chateau-green-900);
+  --color-chateau-green-950: var(--chateau-green-950);
+
+  /* Added birch color utilities */
+  --color-birch-50: var(--birch-50);
+  --color-birch-100: var(--birch-100);
+  --color-birch-200: var(--birch-200);
+  --color-birch-300: var(--birch-300);
+  --color-birch-400: var(--birch-400);
+  --color-birch-500: var(--birch-500);
+  --color-birch-600: var(--birch-600);
+  --color-birch-700: var(--birch-700);
+  --color-birch-800: var(--birch-800);
+  --color-birch-900: var(--birch-900);
+  --color-birch-950: var(--birch-950);
 }
 
 @layer base {
@@ -128,20 +182,47 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Fixed typography scale with proper spacing between utility classes */
+  h1 {
+    @apply scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl text-[#332c21];
+  }
+  h2 {
+    @apply scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0 text-[#332c21];
+  }
+  h3 {
+    @apply scroll-m-20 text-2xl font-semibold tracking-tight text-[#332c21];
+  }
+  h4 {
+    @apply scroll-m-20 text-xl font-semibold tracking-tight text-[#332c21];
+  }
+  p {
+    @apply leading-7 [&:not(:first-child)]:mt-6 text-[#332c21];
+  }
+  blockquote {
+    @apply mt-6 border-l-2 pl-6 italic;
+  }
+  ul {
+    @apply my-6 ml-6 list-disc [&>li]:mt-2;
+  }
+  code {
+    @apply relative rounded bg-muted px-1 py-0.5 font-mono text-sm font-semibold;
   }
 }
 
+/* Updated utility classes to use new color system */
 .kipesa-green {
-  background-color: var(--kipesa-green);
+  background-color: var(--chateau-green-600);
 }
 
 .kipesa-green-light {
-  background-color: var(--kipesa-green-light);
+  background-color: var(--chateau-green-50);
 }
 
 .kipesa-text-green {
-  color: var(--kipesa-green);
+  color: var(--chateau-green-600);
 }
 
 .kipesa-teal {
@@ -161,10 +242,10 @@
 }
 
 .kipesa-footer {
-  background-color: var(--kipesa-footer-bg);
+  background-color: var(--birch-950);
 }
 
-/* Added scrolling animation for currency ticker */
+/* Scrolling animation for currency ticker */
 @keyframes scroll {
   0% {
     transform: translateX(0);

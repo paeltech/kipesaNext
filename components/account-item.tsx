@@ -9,7 +9,7 @@ interface AccountItemProps {
 
 export default function AccountItem({ logo, name, amount, bgColor = "bg-gray-100" }: AccountItemProps) {
   return (
-    <div className="flex items-center justify-between p-4 bg-white rounded-lg border border-gray-200">
+    <div className="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm">
       <div className="flex items-center gap-3">
         <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${bgColor}`}>
           <img src={logo || "/placeholder.svg"} alt={name} className="w-8 h-8" />

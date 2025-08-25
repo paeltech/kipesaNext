@@ -10,19 +10,22 @@ import { Building2, FileText, Calendar, PieChart } from "lucide-react"
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <Header />
       <SearchHero />
       <CurrencyTicker />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Welcome Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
-          <h1 className="text-2xl font-semibold text-gray-900 mb-4 sm:mb-0">
-            Welcome <span className="kipesa-text-green font-semibold">Hamisi William</span>,
-          </h1>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">
+              Welcome <span className="text-primary">Hamisi William</span>,
+            </h1>
+            <p className="text-muted-foreground mt-1">Here's your financial overview for today</p>
+          </div>
           <Select defaultValue="september-2023">
-            <SelectTrigger className="w-48 bg-white border-gray-200">
+            <SelectTrigger className="w-48">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -33,13 +36,14 @@ export default function Dashboard() {
           </Select>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        {/* Metric Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <MetricCard
             title="Financial account"
             value="TZS 3,105,000"
             subtitle="Total available balance"
             icon={<Building2 className="h-6 w-6 text-white" />}
-            iconBg="kipesa-teal"
+            iconBg="bg-chart-2"
             href="/financial-account"
           />
           <MetricCard
@@ -47,7 +51,7 @@ export default function Dashboard() {
             value="6"
             subtitle="Total bills"
             icon={<FileText className="h-6 w-6 text-white" />}
-            iconBg="kipesa-orange"
+            iconBg="bg-chart-3"
             href="/bill-centre"
           />
           <MetricCard
@@ -55,7 +59,7 @@ export default function Dashboard() {
             value="3"
             subtitle="Total overdue bills"
             icon={<Calendar className="h-6 w-6 text-white" />}
-            iconBg="kipesa-blue"
+            iconBg="bg-chart-4"
             href="/calendar"
           />
           <MetricCard
@@ -64,7 +68,7 @@ export default function Dashboard() {
             subtitle="Budgeted available balance"
             subValue="TZS 530,000"
             icon={<PieChart className="h-6 w-6 text-white" />}
-            iconBg="kipesa-coral"
+            iconBg="bg-chart-5"
             href="/budget-center"
           />
         </div>

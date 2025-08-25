@@ -1,11 +1,15 @@
 "use client"
 
+import type React from "react"
+
 import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Eye, EyeOff } from "lucide-react"
+import { signup } from "@/lib/auth/actions"
+import { toast } from "sonner"
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false)
@@ -19,9 +23,45 @@ export default function SignupPage() {
   })
   const [newsletter, setNewsletter] = useState(false)
   const [terms, setTerms] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    if (formData.password !== formData.confirmPassword) {
+      toast.error("Passwords do not match")
+      return
+    }
+
+    if (!terms) {
+      toast.error("Please accept the terms and conditions")
+      return
+    }
+
+    setIsLoading(true)
+
+    const formDataToSubmit = new FormData()
+    formDataToSubmit.append("email", formData.email)
+    formDataToSubmit.append("password", formData.password)
+    formDataToSubmit.append("full_name", formData.name)
+    formDataToSubmit.append("phone_number", formData.phone)
+
+    try {
+      const result = await signup(formDataToSubmit)
+      if (result?.error) {
+        toast.error(result.error)
+      } else {
+        toast.success("Account created! Please check your email to verify your account.")
+      }
+    } catch (error) {
+      toast.error("An unexpected error occurred")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -32,12 +72,13 @@ export default function SignupPage() {
           <p className="text-gray-600">Create your account</p>
         </div>
 
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleSubmit}>
           <Input
             type="text"
             placeholder="Full Name"
             value={formData.name}
             onChange={(e) => handleInputChange("name", e.target.value)}
+            required
           />
 
           <Input
@@ -45,6 +86,7 @@ export default function SignupPage() {
             placeholder="Email"
             value={formData.email}
             onChange={(e) => handleInputChange("email", e.target.value)}
+            required
           />
 
           <Input
@@ -52,6 +94,7 @@ export default function SignupPage() {
             placeholder="Phone Number"
             value={formData.phone}
             onChange={(e) => handleInputChange("phone", e.target.value)}
+            required
           />
 
           <div className="relative">
@@ -61,6 +104,8 @@ export default function SignupPage() {
               value={formData.password}
               onChange={(e) => handleInputChange("password", e.target.value)}
               className="pr-10"
+              required
+              minLength={6}
             />
             <button
               type="button"
@@ -78,6 +123,8 @@ export default function SignupPage() {
               value={formData.confirmPassword}
               onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
               className="pr-10"
+              required
+              minLength={6}
             />
             <button
               type="button"
@@ -107,7 +154,9 @@ export default function SignupPage() {
             </div>
           </div>
 
-          <Button className="w-full bg-kipesa-green hover:bg-green-700 text-white">Create Account</Button>
+          <Button type="submit" className="w-full bg-kipesa-green hover:bg-green-700 text-white" disabled={isLoading}>
+            {isLoading ? "Creating Account..." : "Create Account"}
+          </Button>
         </form>
 
         <div className="mt-6">

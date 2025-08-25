@@ -44,12 +44,12 @@ export default function BudgetVsSpendChart() {
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-4 text-sm">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-kipesa-green"></div>
-              <span className="text-gray-600">Budget</span>
+              <div className="w-4 h-4 rounded-full bg-kipesa-green border-2 border-white shadow-sm"></div>
+              <span className="text-gray-700 font-medium">Budget</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-400"></div>
-              <span className="text-gray-600">Spend</span>
+              <div className="w-4 h-4 rounded-full bg-red-500 border-2 border-white shadow-sm"></div>
+              <span className="text-gray-700 font-medium">Spend</span>
             </div>
           </div>
           <Select defaultValue="september-2023">
@@ -75,17 +75,17 @@ export default function BudgetVsSpendChart() {
               type="monotone"
               dataKey="budget"
               stroke="#309f50"
-              strokeWidth={2}
+              strokeWidth={3}
               dot={false}
-              activeDot={{ r: 4, fill: "#309f50" }}
+              activeDot={{ r: 5, fill: "#309f50", stroke: "#ffffff", strokeWidth: 2 }}
             />
             <Line
               type="monotone"
               dataKey="spend"
               stroke="#ef4444"
-              strokeWidth={2}
+              strokeWidth={3}
               dot={false}
-              activeDot={{ r: 4, fill: "#ef4444" }}
+              activeDot={{ r: 5, fill: "#ef4444", stroke: "#ffffff", strokeWidth: 2 }}
             />
           </LineChart>
         </ResponsiveContainer>
