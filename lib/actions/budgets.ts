@@ -2,14 +2,21 @@
 
 import { createClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
-import type { Database, BudgetSummary } from "@/types/database"
+import type { Database } from "@/types/database"
 
 type MonthlyBudget = Database["public"]["Tables"]["monthly_budgets"]["Row"]
 type MonthlyBudgetInsert = Database["public"]["Tables"]["monthly_budgets"]["Insert"]
+type MonthlyBudgetUpdate = Database["public"]["Tables"]["monthly_budgets"]["Update"]
+type BudgetTracking = Database["public"]["Tables"]["budget_tracking"]["Row"]
 
-export async function getMonthlyBudgets(
-  month?: string,
-): Promise<{ data: MonthlyBudget[] | null; error: string | null }> {
+// Helper function to convert month string (YYYY-MM) to proper date
+function monthStringToDate(monthString: string): string {
+  // monthString format: "2025-08"
+  // Convert to first day of month: "2025-08-01"
+  return `${monthString}-01`
+}
+
+export async function getMonthlyBudgets(month?: string): Promise<{ data: MonthlyBudget[] | null; error: string | null }> {
   try {
     const supabase = await createClient()
     const {
@@ -20,13 +27,22 @@ export async function getMonthlyBudgets(
       return { data: null, error: "User not authenticated" }
     }
 
-    let query = supabase.from("monthly_budgets").select("*").eq("user_id", user.id).eq("is_active", true)
+    let query = supabase
+      .from("monthly_budgets")
+      .select(`
+        *,
+        budget_tracking (*)
+      `)
+      .eq("user_id", user.id)
+      .eq("is_active", true)
 
     if (month) {
-      query = query.eq("budget_month", `${month}-01`)
+      // Convert month string to proper date format
+      const monthDate = monthStringToDate(month)
+      query = query.eq("budget_month", monthDate)
     }
 
-    const { data, error } = await query.order("budget_month", { ascending: false })
+    const { data, error } = await query.order("created_at", { ascending: false })
 
     if (error) {
       return { data: null, error: error.message }
@@ -38,7 +54,7 @@ export async function getMonthlyBudgets(
   }
 }
 
-export async function getBudgetSummary(month: string): Promise<{ data: BudgetSummary[] | null; error: string | null }> {
+export async function getBudgetById(id: string): Promise<{ data: MonthlyBudget | null; error: string | null }> {
   try {
     const supabase = await createClient()
     const {
@@ -50,28 +66,22 @@ export async function getBudgetSummary(month: string): Promise<{ data: BudgetSum
     }
 
     const { data, error } = await supabase
-      .from("budget_performance")
-      .select("*")
+      .from("monthly_budgets")
+      .select(`
+        *,
+        budget_tracking (*)
+      `)
+      .eq("id", id)
       .eq("user_id", user.id)
-      .eq("tracking_month", `${month}-01`)
+      .single()
 
     if (error) {
       return { data: null, error: error.message }
     }
 
-    const summary: BudgetSummary[] =
-      data?.map((item) => ({
-        category: item.category,
-        subcategory: item.subcategory,
-        budgeted: item.budgeted_amount,
-        actual: item.actual_spent,
-        variance: item.variance,
-        variancePercentage: item.variance_percentage,
-      })) || []
-
-    return { data: summary, error: null }
+    return { data, error: null }
   } catch (error) {
-    return { data: null, error: "Failed to fetch budget summary" }
+    return { data: null, error: "Failed to fetch budget" }
   }
 }
 
@@ -86,19 +96,35 @@ export async function createMonthlyBudget(formData: FormData): Promise<{ success
       return { success: false, error: "User not authenticated" }
     }
 
+    const budgetMonth = formData.get("budget_month") as string
     const budgetData: MonthlyBudgetInsert = {
       user_id: user.id,
-      budget_month: formData.get("budget_month") as string,
+      budget_month: monthStringToDate(budgetMonth), // Convert to proper date
       category: formData.get("category") as "needs" | "wants" | "savings" | "miscellaneous",
-      subcategory: formData.get("subcategory") as string,
-      budgeted_amount: Number.parseFloat(formData.get("budgeted_amount") as string),
+      subcategory: formData.get("subcategory") as string || null,
+      budgeted_amount: Number.parseFloat(formData.get("budgeted_amount") as string) || 0,
       currency: (formData.get("currency") as string) || "TZS",
     }
 
-    const { error } = await supabase.from("monthly_budgets").insert(budgetData)
+    const { data: budget, error } = await supabase.from("monthly_budgets").insert(budgetData).select().single()
 
     if (error) {
       return { success: false, error: error.message }
+    }
+
+    // Create initial budget tracking entry
+    const trackingData = {
+      user_id: user.id,
+      budget_id: budget.id,
+      tracking_month: budgetData.budget_month, // Use the converted date
+      budgeted_amount: budgetData.budgeted_amount,
+    }
+
+    const { error: trackingError } = await supabase.from("budget_tracking").insert(trackingData)
+
+    if (trackingError) {
+      console.error("Failed to create budget tracking:", trackingError)
+      // Don't fail the whole operation if tracking creation fails
     }
 
     revalidatePath("/budget-center")
@@ -109,8 +135,8 @@ export async function createMonthlyBudget(formData: FormData): Promise<{ success
 }
 
 export async function updateMonthlyBudget(
-  budgetId: string,
-  formData: FormData,
+  id: string,
+  formData: FormData
 ): Promise<{ success: boolean; error: string | null }> {
   try {
     const supabase = await createClient()
@@ -122,19 +148,37 @@ export async function updateMonthlyBudget(
       return { success: false, error: "User not authenticated" }
     }
 
-    const updateData = {
-      budgeted_amount: Number.parseFloat(formData.get("budgeted_amount") as string),
-      subcategory: formData.get("subcategory") as string,
+    const budgetMonth = formData.get("budget_month") as string
+    const updateData: MonthlyBudgetUpdate = {
+      budget_month: monthStringToDate(budgetMonth), // Convert to proper date
+      category: formData.get("category") as "needs" | "wants" | "savings" | "miscellaneous",
+      subcategory: formData.get("subcategory") as string || null,
+      budgeted_amount: Number.parseFloat(formData.get("budgeted_amount") as string) || 0,
+      currency: (formData.get("currency") as string) || "TZS",
     }
 
     const { error } = await supabase
       .from("monthly_budgets")
       .update(updateData)
-      .eq("id", budgetId)
+      .eq("id", id)
       .eq("user_id", user.id)
 
     if (error) {
       return { success: false, error: error.message }
+    }
+
+    // Update budget tracking
+    const { error: trackingError } = await supabase
+      .from("budget_tracking")
+      .update({
+        tracking_month: updateData.budget_month, // Use the converted date
+        budgeted_amount: updateData.budgeted_amount,
+      })
+      .eq("budget_id", id)
+      .eq("user_id", user.id)
+
+    if (trackingError) {
+      console.error("Failed to update budget tracking:", trackingError)
     }
 
     revalidatePath("/budget-center")
@@ -144,7 +188,79 @@ export async function updateMonthlyBudget(
   }
 }
 
-export async function deleteMonthlyBudget(budgetId: string): Promise<{ success: boolean; error: string | null }> {
+export async function deleteMonthlyBudget(id: string): Promise<{ success: boolean; error: string | null }> {
+  try {
+    const supabase = await createClient()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+
+    if (!user) {
+      return { success: false, error: "User not authenticated" }
+    }
+
+    // Soft delete by setting is_active to false
+    const { error } = await supabase
+      .from("monthly_budgets")
+      .update({ is_active: false })
+      .eq("id", id)
+      .eq("user_id", user.id)
+
+    if (error) {
+      return { success: false, error: error.message }
+    }
+
+    revalidatePath("/budget-center")
+    return { success: true, error: null }
+  } catch (error) {
+    return { success: false, error: "Failed to delete monthly budget" }
+  }
+}
+
+export async function getBudgetSummary(month: string): Promise<{ data: any | null; error: string | null }> {
+  try {
+    const supabase = await createClient()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+
+    if (!user) {
+      return { data: null, error: "User not authenticated" }
+    }
+
+    // Convert month string to proper date format
+    const monthDate = monthStringToDate(month)
+
+    const { data, error } = await supabase
+      .from("monthly_budgets")
+      .select("budgeted_amount")
+      .eq("user_id", user.id)
+      .eq("budget_month", monthDate)
+      .eq("is_active", true)
+
+    if (error) {
+      return { data: null, error: error.message }
+    }
+
+    const totalBudgeted = data.reduce((sum, budget) => sum + Number(budget.budgeted_amount), 0)
+
+    return {
+      data: {
+        totalBudgeted,
+        budgetCount: data.length,
+        budgets: data,
+      },
+      error: null,
+    }
+  } catch (error) {
+    return { data: null, error: "Failed to fetch budget summary" }
+  }
+}
+
+export async function updateBudgetTracking(
+  budgetId: string,
+  actualSpent: number
+): Promise<{ success: boolean; error: string | null }> {
   try {
     const supabase = await createClient()
     const {
@@ -156,9 +272,12 @@ export async function deleteMonthlyBudget(budgetId: string): Promise<{ success: 
     }
 
     const { error } = await supabase
-      .from("monthly_budgets")
-      .update({ is_active: false })
-      .eq("id", budgetId)
+      .from("budget_tracking")
+      .update({
+        actual_spent: actualSpent,
+        last_calculated: new Date().toISOString(),
+      })
+      .eq("budget_id", budgetId)
       .eq("user_id", user.id)
 
     if (error) {
@@ -168,6 +287,6 @@ export async function deleteMonthlyBudget(budgetId: string): Promise<{ success: 
     revalidatePath("/budget-center")
     return { success: true, error: null }
   } catch (error) {
-    return { success: false, error: "Failed to delete monthly budget" }
+    return { success: false, error: "Failed to update budget tracking" }
   }
 }

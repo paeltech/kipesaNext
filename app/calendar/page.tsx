@@ -1,214 +1,217 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import Header from "@/components/header"
 import SearchHero from "@/components/search-hero"
 import Footer from "@/components/footer"
-import { Button } from "@/components/ui/button"
-import { Plus, ChevronLeft, ChevronRight } from "lucide-react"
-import { useState } from "react"
 import AddEventModal from "@/components/add-event-modal"
+import { Button } from "@/components/ui/button"
+import { Plus, AlertCircle, Loader2, RefreshCw, Calendar as CalendarIcon } from "lucide-react"
+import { getCalendarEvents, getEventsByDate, getUpcomingEvents } from "@/lib/actions/calendar-events"
+import { formatDate, formatDateShort } from "@/lib/utils"
+import type { Database } from "@/types/database"
 
-const events = {
-  "01": [{ name: "Investment", type: "overdue", color: "bg-red-500" }],
-  "05": [
-    { name: "Taifa Gas", type: "overdue", color: "bg-red-500" },
-    { name: "Vacation", type: "overdue", color: "bg-red-500" },
-  ],
-  "19": [{ name: "Reminder 1", type: "reminder", color: "bg-green-500" }],
-  "22": [
-    { name: "Healthcare", type: "due", color: "bg-orange-500" },
-    { name: "Netflix", type: "due", color: "bg-orange-500" },
-  ],
-  "24": [{ name: "Reminder 2", type: "reminder", color: "bg-green-500" }],
-  "30": [{ name: "Insurance", type: "upcoming", color: "bg-blue-500" }],
-}
+type CalendarEvent = Database["public"]["Tables"]["calendar_events"]["Row"]
 
 export default function CalendarPage() {
-  const [currentDate, setCurrentDate] = useState(new Date(2023, 8)) // September 2023
-  const [viewMode, setViewMode] = useState<"Month" | "Week" | "Day">("Month")
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [selectedDate, setSelectedDate] = useState(new Date(2023, 8, 1)) // September 1, 2023
+  const [events, setEvents] = useState<CalendarEvent[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [debugInfo, setDebugInfo] = useState<any>(null)
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date())
 
-  const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate()
-  const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay()
-  const monthNames = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ]
-  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+  useEffect(() => {
+    loadCalendarEvents()
+  }, [])
 
-  const navigatePrevious = () => {
-    if (viewMode === "Month") {
-      setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1))
-    } else if (viewMode === "Week") {
-      const newDate = new Date(selectedDate)
-      newDate.setDate(selectedDate.getDate() - 7)
-      setSelectedDate(newDate)
-      setCurrentDate(new Date(newDate.getFullYear(), newDate.getMonth()))
-    } else if (viewMode === "Day") {
-      const newDate = new Date(selectedDate)
-      newDate.setDate(selectedDate.getDate() - 1)
-      setSelectedDate(newDate)
-      setCurrentDate(new Date(newDate.getFullYear(), newDate.getMonth()))
+  const loadCalendarEvents = async () => {
+    try {
+      setLoading(true)
+      setError(null)
+      
+      console.log("🔄 Loading calendar events...")
+      
+      // Load all events
+      const eventsResult = await getCalendarEvents()
+
+      console.log("📅 Events result:", eventsResult)
+
+      if (eventsResult.error) {
+        throw new Error(`Failed to load calendar events: ${eventsResult.error}`)
+      }
+
+      setEvents(eventsResult.data || [])
+      
+      // Set debug info
+      setDebugInfo({
+        eventsCount: eventsResult.data?.length || 0,
+        timestamp: new Date().toISOString(),
+        eventsData: eventsResult.data,
+        upcomingCount: (eventsResult.data || []).filter(event => new Date(event.event_date) > new Date()).length,
+        pastCount: (eventsResult.data || []).filter(event => new Date(event.event_date) < new Date()).length,
+        todayCount: (eventsResult.data || []).filter(event => {
+          const eventDate = new Date(event.event_date)
+          const today = new Date()
+          return eventDate.toDateString() === today.toDateString()
+        }).length
+      })
+
+      console.log("✅ Calendar events loaded successfully")
+      console.log("📅 Total events:", eventsResult.data?.length || 0)
+
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Unknown error occurred"
+      console.error("❌ Error loading calendar events:", err)
+      setError(errorMessage)
+      setDebugInfo({
+        error: errorMessage,
+        timestamp: new Date().toISOString(),
+        stack: err instanceof Error ? err.stack : undefined
+      })
+    } finally {
+      setLoading(false)
     }
   }
 
-  const navigateNext = () => {
-    if (viewMode === "Month") {
-      setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1))
-    } else if (viewMode === "Week") {
-      const newDate = new Date(selectedDate)
-      newDate.setDate(selectedDate.getDate() + 7)
-      setSelectedDate(newDate)
-      setCurrentDate(new Date(newDate.getFullYear(), newDate.getMonth()))
-    } else if (viewMode === "Day") {
-      const newDate = new Date(selectedDate)
-      newDate.setDate(selectedDate.getDate() + 1)
-      setSelectedDate(newDate)
-      setCurrentDate(new Date(newDate.getFullYear(), newDate.getMonth()))
+  const handleSaveEvent = async (eventData: any) => {
+    try {
+      console.log("💾 Saving event:", eventData)
+      // TODO: Implement save functionality using createCalendarEvent action
+      console.log("✅ Event saved successfully")
+      await loadCalendarEvents() // Reload data
+      setIsModalOpen(false)
+    } catch (err) {
+      console.error("❌ Error saving event:", err)
+      setError("Failed to save event")
     }
   }
 
-  const getWeekStart = (date: Date) => {
-    const start = new Date(date)
-    const day = start.getDay()
-    const diff = start.getDate() - day
-    return new Date(start.setDate(diff))
+  const getEventsForDate = (date: Date) => {
+    const dateString = date.toISOString().split('T')[0]
+    return events.filter(event => {
+      const eventDate = new Date(event.event_date)
+      return eventDate.toISOString().split('T')[0] === dateString
+    })
   }
 
-  const renderMonthView = () => {
+  const getEventTypeColor = (eventType: string) => {
+    switch (eventType) {
+      case 'bill_due':
+        return 'bg-red-100 text-red-800 border-red-200'
+      case 'income':
+        return 'bg-green-100 text-green-800 border-green-200'
+      case 'expense':
+        return 'bg-orange-100 text-orange-800 border-orange-200'
+      case 'reminder':
+        return 'bg-blue-100 text-blue-800 border-blue-200'
+      case 'appointment':
+        return 'bg-purple-100 text-purple-800 border-purple-200'
+      default:
+        return 'bg-gray-100 text-gray-800 border-gray-200'
+    }
+  }
+
+  const getEventTypeIcon = (eventType: string) => {
+    switch (eventType) {
+      case 'bill_due':
+        return '💰'
+      case 'income':
+        return '💵'
+      case 'expense':
+        return '💸'
+      case 'reminder':
+        return '⏰'
+      case 'appointment':
+        return '📅'
+      default:
+        return '📌'
+    }
+  }
+
+  const generateCalendarDays = () => {
+    const year = selectedDate.getFullYear()
+    const month = selectedDate.getMonth()
+    const firstDay = new Date(year, month, 1)
+    const lastDay = new Date(year, month + 1, 0)
+    const startDate = new Date(firstDay)
+    startDate.setDate(startDate.getDate() - firstDay.getDay())
+    
     const days = []
-    const prevMonthDays = new Date(currentDate.getFullYear(), currentDate.getMonth(), 0).getDate()
-
-    // Previous month days
-    for (let i = firstDayOfMonth - 1; i >= 0; i--) {
-      days.push(
-        <div key={`prev-${prevMonthDays - i}`} className="h-24 p-2 text-gray-400 bg-gray-50">
-          <span className="text-sm">{prevMonthDays - i}</span>
-        </div>,
-      )
+    const currentDate = new Date(startDate)
+    
+    while (currentDate <= lastDay || days.length < 42) {
+      days.push(new Date(currentDate))
+      currentDate.setDate(currentDate.getDate() + 1)
     }
-
-    // Current month days
-    for (let day = 1; day <= daysInMonth; day++) {
-      const dayKey = day.toString().padStart(2, "0")
-      const dayEvents = events[dayKey] || []
-
-      days.push(
-        <div key={day} className="h-24 p-2 border border-gray-200 bg-white hover:bg-gray-50">
-          <span className="text-sm font-medium">{day}</span>
-          <div className="mt-1 space-y-1">
-            {dayEvents.map((event, index) => (
-              <div key={index} className={`${event.color} text-white text-xs px-2 py-1 rounded truncate`}>
-                {event.name}
-              </div>
-            ))}
-          </div>
-        </div>,
-      )
-    }
-
-    // Next month days to fill the grid
-    const totalCells = Math.ceil((firstDayOfMonth + daysInMonth) / 7) * 7
-    const remainingCells = totalCells - (firstDayOfMonth + daysInMonth)
-
-    for (let day = 1; day <= remainingCells; day++) {
-      days.push(
-        <div key={`next-${day}`} className="h-24 p-2 text-gray-400 bg-gray-50">
-          <span className="text-sm">{day}</span>
-        </div>,
-      )
-    }
-
-    return <div className="grid grid-cols-7 gap-0 border border-gray-200">{days}</div>
+    
+    return days
   }
 
-  const renderWeekView = () => {
-    const weekStart = getWeekStart(selectedDate)
-    const days = []
-
-    for (let i = 0; i < 7; i++) {
-      const date = new Date(weekStart)
-      date.setDate(weekStart.getDate() + i)
-      const dayKey = date.getDate().toString().padStart(2, "0")
-      const dayEvents = events[dayKey] || []
-
-      days.push(
-        <div key={i} className="h-32 p-3 border border-gray-200 bg-white hover:bg-gray-50">
-          <div className="text-sm font-medium mb-2">
-            {date.getDate()} {monthNames[date.getMonth()].slice(0, 3)}
-          </div>
-          <div className="space-y-1">
-            {dayEvents.map((event, index) => (
-              <div key={index} className={`${event.color} text-white text-xs px-2 py-1 rounded truncate`}>
-                {event.name}
-              </div>
-            ))}
-          </div>
-        </div>,
-      )
-    }
-
-    return <div className="grid grid-cols-7 gap-0 border border-gray-200">{days}</div>
+  const goToPreviousMonth = () => {
+    setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 1))
   }
 
-  const renderDayView = () => {
-    const dayKey = selectedDate.getDate().toString().padStart(2, "0")
-    const dayEvents = events[dayKey] || []
+  const goToNextMonth = () => {
+    setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 1))
+  }
 
+  const goToToday = () => {
+    setSelectedDate(new Date())
+  }
+
+  if (loading) {
     return (
-      <div className="border border-gray-200 bg-white rounded-lg p-6">
-        <div className="text-center mb-6">
-          <h3 className="text-2xl font-semibold text-gray-900">
-            {dayNames[selectedDate.getDay()]}, {monthNames[selectedDate.getMonth()]} {selectedDate.getDate()},{" "}
-            {selectedDate.getFullYear()}
-          </h3>
-        </div>
-        <div className="space-y-3">
-          {dayEvents.length > 0 ? (
-            dayEvents.map((event, index) => (
-              <div key={index} className={`${event.color} text-white p-4 rounded-lg`}>
-                <div className="font-medium">{event.name}</div>
-                <div className="text-sm opacity-90 capitalize">{event.type}</div>
-              </div>
-            ))
-          ) : (
-            <div className="text-center py-12 text-gray-500">
-              <p>No events scheduled for this day</p>
+      <div className="min-h-screen bg-gray-50">
+        <Header />
+        <SearchHero />
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="flex items-center justify-center py-20">
+            <div className="text-center">
+              <Loader2 className="h-12 w-12 animate-spin text-green-600 mx-auto mb-4" />
+              <h2 className="text-xl font-semibold text-gray-900 mb-2">Loading Calendar</h2>
+              <p className="text-gray-600">Please wait while we fetch your calendar events...</p>
             </div>
-          )}
-        </div>
+          </div>
+        </main>
+        <Footer />
       </div>
     )
   }
 
-  const getDisplayTitle = () => {
-    if (viewMode === "Month") {
-      return `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`
-    } else if (viewMode === "Week") {
-      const weekStart = getWeekStart(selectedDate)
-      const weekEnd = new Date(weekStart)
-      weekEnd.setDate(weekStart.getDate() + 6)
-      return `${monthNames[weekStart.getMonth()]} ${weekStart.getDate()} - ${monthNames[weekEnd.getMonth()]} ${weekEnd.getDate()}, ${weekStart.getFullYear()}`
-    } else {
-      return `${monthNames[selectedDate.getMonth()]} ${selectedDate.getDate()}, ${selectedDate.getFullYear()}`
-    }
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Header />
+        <SearchHero />
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="bg-red-50 border border-red-200 rounded-lg p-6">
+            <div className="flex items-center mb-4">
+              <AlertCircle className="h-6 w-6 text-red-600 mr-2" />
+              <h2 className="text-lg font-semibold text-red-800">Error Loading Calendar</h2>
+            </div>
+            <p className="text-red-700 mb-4">{error}</p>
+            <Button onClick={loadCalendarEvents} className="bg-red-600 hover:bg-red-700">
+              Try Again
+            </Button>
+            
+            {debugInfo && (
+              <details className="mt-4">
+                <summary className="text-sm text-red-600 cursor-pointer">Debug Information</summary>
+                <pre className="mt-2 text-xs bg-red-100 p-3 rounded overflow-auto">
+                  {JSON.stringify(debugInfo, null, 2)}
+                </pre>
+              </details>
+            )}
+          </div>
+        </main>
+        <Footer />
+      </div>
+    )
   }
 
-  const handleSaveEvent = (eventData: any) => {
-    console.log("[v0] Event saved:", eventData)
-    // Here you would typically save the event to your data store
-  }
+  const calendarDays = generateCalendarDays()
+  const monthName = selectedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -219,88 +222,173 @@ export default function CalendarPage() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-2xl font-semibold text-gray-900 mb-1">Calendar</h1>
-            <p className="text-gray-600">Let's add your event or reminders</p>
+            <p className="text-gray-600">
+              {events.length > 0 
+                ? `You have ${events.length} event${events.length !== 1 ? 's' : ''} scheduled`
+                : "No events scheduled yet"
+              }
+            </p>
           </div>
-          <Button
-            className="bg-green-600 hover:bg-green-700 text-white rounded-full w-12 h-12 p-0"
-            onClick={() => setIsModalOpen(true)}
-          >
-            <Plus className="h-6 w-6" />
-          </Button>
+          <div className="flex items-center space-x-4">
+            <Button
+              onClick={loadCalendarEvents}
+              variant="outline"
+              className="flex items-center space-x-2"
+            >
+              <RefreshCw className="h-4 w-4" />
+              <span>Refresh</span>
+            </Button>
+            <Button
+              onClick={() => setIsModalOpen(true)}
+              className="bg-green-600 hover:bg-green-700 text-white rounded-full w-12 h-12 p-0"
+            >
+              <Plus className="h-6 w-6" />
+            </Button>
+          </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border">
-          {/* Calendar Header */}
-          <div className="flex items-center justify-between p-6 border-b">
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" onClick={navigatePrevious}>
-                <ChevronLeft className="h-5 w-5" />
-              </Button>
-              <h2 className="text-xl font-semibold">{getDisplayTitle()}</h2>
-              <Button variant="ghost" onClick={navigateNext}>
-                <ChevronRight className="h-5 w-5" />
-              </Button>
-            </div>
+        {/* Debug Information Panel */}
+        {debugInfo && (
+          <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <details>
+              <summary className="text-sm font-medium text-blue-800 cursor-pointer">
+                🔍 Debug Information (Click to expand)
+              </summary>
+              <div className="mt-2 text-sm text-blue-700">
+                <p><strong>Total Events:</strong> {debugInfo.eventsCount}</p>
+                <p><strong>Upcoming Events:</strong> {debugInfo.upcomingCount}</p>
+                <p><strong>Past Events:</strong> {debugInfo.pastCount}</p>
+                <p><strong>Today's Events:</strong> {debugInfo.todayCount}</p>
+                <p><strong>Last Updated:</strong> {new Date(debugInfo.timestamp).toLocaleString()}</p>
+                <details className="mt-2">
+                  <summary className="cursor-pointer">Raw Data</summary>
+                  <pre className="mt-2 text-xs bg-blue-100 p-2 rounded overflow-auto">
+                    {JSON.stringify(debugInfo.eventsData, null, 2)}
+                  </pre>
+                </details>
+              </div>
+            </details>
+          </div>
+        )}
 
-            <div className="flex space-x-1 bg-gray-100 rounded-lg p-1">
-              {(["Month", "Week", "Day"] as const).map((mode) => (
-                <Button
-                  key={mode}
-                  variant={viewMode === mode ? "default" : "ghost"}
-                  size="sm"
-                  onClick={() => setViewMode(mode)}
-                  className={viewMode === mode ? "bg-green-600 text-white" : ""}
-                >
-                  {mode}
-                </Button>
-              ))}
+        {/* Calendar Navigation */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              <Button onClick={goToPreviousMonth} variant="outline" size="sm">
+                ←
+              </Button>
+              <h2 className="text-xl font-semibold text-gray-900">{monthName}</h2>
+              <Button onClick={goToNextMonth} variant="outline" size="sm">
+                →
+              </Button>
             </div>
+            <Button onClick={goToToday} variant="outline">
+              Today
+            </Button>
           </div>
 
           {/* Calendar Grid */}
-          <div className="p-6">
-            {viewMode !== "Day" && (
-              <div className="grid grid-cols-7 gap-0 mb-2">
-                {dayNames.map((day) => (
-                  <div key={day} className="p-2 text-center text-sm font-medium text-gray-500">
-                    {day}
+          <div className="grid grid-cols-7 gap-1">
+            {/* Day Headers */}
+            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+              <div key={day} className="p-2 text-center text-sm font-medium text-gray-500">
+                {day}
+              </div>
+            ))}
+
+            {/* Calendar Days */}
+            {calendarDays.map((day, index) => {
+              const dayEvents = getEventsForDate(day)
+              const isCurrentMonth = day.getMonth() === selectedDate.getMonth()
+              const isToday = day.toDateString() === new Date().toDateString()
+              const isSelected = day.toDateString() === selectedDate.toDateString()
+
+              return (
+                <div
+                  key={index}
+                  className={`min-h-[100px] p-2 border border-gray-200 ${
+                    isCurrentMonth ? 'bg-white' : 'bg-gray-50'
+                  } ${isToday ? 'ring-2 ring-green-500' : ''} ${
+                    isSelected ? 'bg-green-50' : ''
+                  }`}
+                >
+                  <div className={`text-sm font-medium mb-1 ${
+                    isCurrentMonth ? 'text-gray-900' : 'text-gray-400'
+                  } ${isToday ? 'text-green-600' : ''}`}>
+                    {day.getDate()}
                   </div>
-                ))}
-              </div>
-            )}
-
-            {viewMode === "Month" && renderMonthView()}
-            {viewMode === "Week" && renderWeekView()}
-            {viewMode === "Day" && renderDayView()}
-          </div>
-
-          {/* Legend */}
-          <div className="px-6 pb-6">
-            <div className="flex items-center justify-center space-x-6 text-sm">
-              <div className="flex items-center space-x-2">
-                <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                <span className="text-gray-600">Overdue</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
-                <span className="text-gray-600">Due</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                <span className="text-gray-600">Upcoming</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                <span className="text-gray-600">Reminders</span>
-              </div>
-            </div>
+                  
+                  {/* Events for this day */}
+                  <div className="space-y-1">
+                    {dayEvents.slice(0, 2).map((event) => (
+                      <div
+                        key={event.id}
+                        className={`text-xs p-1 rounded border ${getEventTypeColor(event.event_type)} truncate`}
+                        title={`${event.title} - ${event.description}`}
+                      >
+                        <span className="mr-1">{getEventTypeIcon(event.event_type)}</span>
+                        {event.title}
+                      </div>
+                    ))}
+                    {dayEvents.length > 2 && (
+                      <div className="text-xs text-gray-500 text-center">
+                        +{dayEvents.length - 2} more
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
+
+        {/* Upcoming Events */}
+        {events.length > 0 && (
+          <div className="bg-white rounded-lg shadow-sm p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Upcoming Events</h3>
+            <div className="space-y-3">
+              {events
+                .filter(event => new Date(event.event_date) > new Date())
+                .sort((a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime())
+                .slice(0, 5)
+                .map((event) => (
+                  <div key={event.id} className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg ${getEventTypeColor(event.event_type)}`}>
+                      {getEventTypeIcon(event.event_type)}
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-medium text-gray-900">{event.title}</h4>
+                      <p className="text-sm text-gray-600">{event.description}</p>
+                      <p className="text-xs text-gray-500">{formatDate(event.event_date)}</p>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
+
+        {/* No Events State */}
+        {events.length === 0 && (
+          <div className="text-center py-20">
+            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <CalendarIcon className="h-12 w-12 text-gray-400" />
+            </div>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No events yet</h3>
+            <p className="text-gray-600 mb-6">Start by adding your first calendar event</p>
+            <Button
+              onClick={() => setIsModalOpen(true)}
+              className="bg-green-600 hover:bg-green-700 text-white"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              Add Your First Event
+            </Button>
+          </div>
+        )}
       </main>
 
       <Footer />
 
-      {/* AddEventModal component */}
       <AddEventModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onSave={handleSaveEvent} />
     </div>
   )

@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { X, Calendar } from "lucide-react"
+import { X, Calendar, Plus, Trash2 } from "lucide-react"
+import { createIncomeSource } from "@/lib/actions/income-sources"
 
 interface AddIncomeModalProps {
   isOpen: boolean
@@ -10,152 +11,234 @@ interface AddIncomeModalProps {
   onSave: (incomeData: any) => void
 }
 
+interface BreakdownItem {
+  name: string
+  amount: string
+}
+
 export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeModalProps) {
   const [formData, setFormData] = useState({
-    typeOfIncome: "",
-    sourceOfIncome: "",
+    source_name: "",
+    source_type: "",
     amount: "",
-    repeatTime: "",
-    repeatEvery: "",
-    dayOfMonth: "",
-    ends: "never",
+    frequency: "monthly",
   })
+  
+  const [breakdowns, setBreakdowns] = useState<BreakdownItem[]>([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   if (!isOpen) return null
 
-  const handleSave = () => {
-    onSave(formData)
+  const handleAddBreakdown = () => {
+    setBreakdowns([...breakdowns, { name: "", amount: "" }])
+  }
+
+  const handleRemoveBreakdown = (index: number) => {
+    setBreakdowns(breakdowns.filter((_, i) => i !== index))
+  }
+
+  const handleBreakdownChange = (index: number, field: keyof BreakdownItem, value: string) => {
+    const newBreakdowns = [...breakdowns]
+    newBreakdowns[index] = { ...newBreakdowns[index], [field]: value }
+    setBreakdowns(newBreakdowns)
+  }
+
+  const handleSave = async () => {
+    try {
+      setLoading(true)
+      setError(null)
+
+      // Validate form data
+      if (!formData.source_name.trim()) {
+        throw new Error("Source name is required")
+      }
+      if (!formData.source_type) {
+        throw new Error("Source type is required")
+      }
+      if (!formData.amount || Number(formData.amount) <= 0) {
+        throw new Error("Valid amount is required")
+      }
+
+      // Create FormData for server action
+      const submitData = new FormData()
+      submitData.append("source_name", formData.source_name)
+      submitData.append("source_type", formData.source_type)
+      submitData.append("amount", formData.amount)
+      submitData.append("frequency", formData.frequency)
+      
+      // Add breakdowns if any
+      if (breakdowns.length > 0) {
+        const validBreakdowns = breakdowns.filter(b => b.name.trim() && b.amount.trim())
+        submitData.append("breakdowns", JSON.stringify(validBreakdowns))
+      }
+
+      const { success, error } = await createIncomeSource(submitData)
+      
+      if (success) {
+        onSave(formData)
+        // Reset form
+        setFormData({
+          source_name: "",
+          source_type: "",
+          amount: "",
+          frequency: "monthly",
+        })
+        setBreakdowns([])
+        setError(null)
+      } else {
+        throw new Error(error || "Failed to create income source")
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to create income source")
+      console.error("Error creating income source:", err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleClose = () => {
+    // Reset form on close
+    setFormData({
+      source_name: "",
+      source_type: "",
+      amount: "",
+      frequency: "monthly",
+    })
+    setBreakdowns([])
+    setError(null)
     onClose()
   }
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999] p-4 pointer-events-auto">
-      <div className="bg-white rounded-lg w-full max-w-md shadow-2xl">
-        <div className="bg-green-600 text-white p-4 rounded-t-lg flex items-center justify-between">
+      <div className="bg-white rounded-lg w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="bg-green-600 text-white p-4 rounded-t-lg flex items-center justify-between sticky top-0">
           <h2 className="text-lg font-semibold">Add income source</h2>
-          <Button variant="ghost" size="sm" onClick={onClose} className="text-white hover:bg-green-700 p-1">
+          <Button variant="ghost" size="sm" onClick={handleClose} className="text-white hover:bg-green-700 p-1">
             <X className="h-5 w-5" />
           </Button>
         </div>
 
         <div className="p-6 space-y-4">
+          {error && (
+            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+              <p className="text-red-800 text-sm">{error}</p>
+            </div>
+          )}
+
           <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Source Type</label>
             <select
-              className="w-full p-3 border border-gray-300 rounded-lg text-gray-500 bg-white"
-              value={formData.typeOfIncome}
-              onChange={(e) => setFormData({ ...formData, typeOfIncome: e.target.value })}
+              className="w-full p-3 border border-gray-300 rounded-lg text-gray-700 bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500"
+              value={formData.source_type}
+              onChange={(e) => setFormData({ ...formData, source_type: e.target.value })}
             >
-              <option value="">Type of income</option>
+              <option value="">Select source type</option>
               <option value="salary">Salary</option>
               <option value="business">Business</option>
               <option value="investment">Investment</option>
-              <option value="freelance">Freelance</option>
             </select>
           </div>
 
           <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Source Name</label>
             <input
               type="text"
-              placeholder="Source of income"
-              className="w-full p-3 border border-gray-300 rounded-lg"
-              value={formData.sourceOfIncome}
-              onChange={(e) => setFormData({ ...formData, sourceOfIncome: e.target.value })}
+              placeholder="e.g., Main Job, Side Business, Stock Dividends"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+              value={formData.source_name}
+              onChange={(e) => setFormData({ ...formData, source_name: e.target.value })}
             />
           </div>
 
           <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Amount (TZS)</label>
             <input
-              type="text"
-              placeholder="Amount"
-              className="w-full p-3 border border-gray-300 rounded-lg"
+              type="number"
+              placeholder="0.00"
+              min="0"
+              step="0.01"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
               value={formData.amount}
               onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
             />
           </div>
 
           <div>
-            <h3 className="text-gray-700 font-medium mb-3">Recurrence Rule</h3>
-            <div className="grid grid-cols-2 gap-3 mb-3">
-              <select
-                className="p-3 border border-gray-300 rounded-lg text-gray-500 bg-white"
-                value={formData.repeatTime}
-                onChange={(e) => setFormData({ ...formData, repeatTime: e.target.value })}
-              >
-                <option value="">Repeat time</option>
-                <option value="daily">Daily</option>
-                <option value="weekly">Weekly</option>
-                <option value="monthly">Monthly</option>
-                <option value="yearly">Yearly</option>
-              </select>
-              <select
-                className="p-3 border border-gray-300 rounded-lg text-gray-500 bg-white"
-                value={formData.repeatEvery}
-                onChange={(e) => setFormData({ ...formData, repeatEvery: e.target.value })}
-              >
-                <option value="">Repeat every</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="6">6</option>
-              </select>
-            </div>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Select day of month"
-                className="w-full p-3 border border-gray-300 rounded-lg pr-10"
-                value={formData.dayOfMonth}
-                onChange={(e) => setFormData({ ...formData, dayOfMonth: e.target.value })}
-              />
-              <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-            </div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Frequency</label>
+            <select
+              className="w-full p-3 border border-gray-300 rounded-lg text-gray-700 bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500"
+              value={formData.frequency}
+              onChange={(e) => setFormData({ ...formData, frequency: e.target.value })}
+            >
+              <option value="monthly">Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="yearly">Yearly</option>
+            </select>
           </div>
 
+          {/* Breakdowns Section */}
           <div>
-            <h3 className="text-gray-700 font-medium mb-3">Ends</h3>
-            <div className="space-y-2">
-              <label className="flex items-center space-x-2">
-                <input
-                  type="radio"
-                  name="ends"
-                  value="never"
-                  checked={formData.ends === "never"}
-                  onChange={(e) => setFormData({ ...formData, ends: e.target.value })}
-                  className="text-green-600"
-                />
-                <span className="text-gray-700">Never</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input
-                  type="radio"
-                  name="ends"
-                  value="on"
-                  checked={formData.ends === "on"}
-                  onChange={(e) => setFormData({ ...formData, ends: e.target.value })}
-                  className="text-green-600"
-                />
-                <span className="text-gray-700">On</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input
-                  type="radio"
-                  name="ends"
-                  value="after"
-                  checked={formData.ends === "after"}
-                  onChange={(e) => setFormData({ ...formData, ends: e.target.value })}
-                  className="text-green-600"
-                />
-                <span className="text-gray-700">After</span>
-              </label>
+            <div className="flex items-center justify-between mb-3">
+              <label className="block text-sm font-medium text-gray-700">Breakdowns (Optional)</label>
+              <Button
+                type="button"
+                onClick={handleAddBreakdown}
+                variant="outline"
+                size="sm"
+                className="text-green-600 border-green-600 hover:bg-green-50"
+              >
+                <Plus className="h-4 w-4 mr-1" />
+                Add
+              </Button>
             </div>
+            
+            {breakdowns.length > 0 && (
+              <div className="space-y-3">
+                {breakdowns.map((breakdown, index) => (
+                  <div key={index} className="flex items-center space-x-2">
+                    <input
+                      type="text"
+                      placeholder="Breakdown name"
+                      className="flex-1 p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                      value={breakdown.name}
+                      onChange={(e) => handleBreakdownChange(index, "name", e.target.value)}
+                    />
+                    <input
+                      type="number"
+                      placeholder="Amount"
+                      min="0"
+                      step="0.01"
+                      className="w-24 p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                      value={breakdown.amount}
+                      onChange={(e) => handleBreakdownChange(index, "amount", e.target.value)}
+                    />
+                    <Button
+                      type="button"
+                      onClick={() => handleRemoveBreakdown(index)}
+                      variant="ghost"
+                      size="sm"
+                      className="text-red-500 hover:text-red-700 p-1"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="flex space-x-3 pt-4">
-            <Button onClick={handleSave} className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3">
-              Save
+            <Button 
+              onClick={handleSave} 
+              disabled={loading}
+              className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 disabled:opacity-50"
+            >
+              {loading ? "Saving..." : "Save"}
             </Button>
             <Button
-              onClick={onClose}
+              onClick={handleClose}
               variant="outline"
               className="flex-1 border-green-600 text-green-600 hover:bg-green-50 py-3 bg-transparent"
             >

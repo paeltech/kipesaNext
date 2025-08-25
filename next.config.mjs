@@ -9,6 +9,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Clear any pages directory references
+  pageExtensions: ['ts', 'tsx', 'js', 'jsx'],
 }
 
 export default nextConfig

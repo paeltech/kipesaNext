@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { X, Calendar, ChevronDown } from "lucide-react"
+import { createMonthlyBudget } from "@/lib/actions/budgets"
 
 interface AddExpenseModalProps {
   isOpen: boolean
@@ -12,40 +13,117 @@ interface AddExpenseModalProps {
 
 export default function AddExpenseModal({ isOpen, onClose, onSave }: AddExpenseModalProps) {
   const [formData, setFormData] = useState({
-    service: "",
-    accountNumber: "",
-    amount: "",
-    repeatTime: "",
-    repeatEvery: "",
-    dayOfMonth: "",
-    ends: "never",
-    endDate: "",
-    endAfter: "",
-    expenseCategory: "",
-    addAsBill: false,
+    budget_month: "",
+    category: "",
+    subcategory: "",
+    budgeted_amount: "",
+    currency: "TZS",
   })
 
-  const handleSave = () => {
-    onSave(formData)
-    onClose()
-    // Reset form
-    setFormData({
-      service: "",
-      accountNumber: "",
-      amount: "",
-      repeatTime: "",
-      repeatEvery: "",
-      dayOfMonth: "",
-      ends: "never",
-      endDate: "",
-      endAfter: "",
-      expenseCategory: "",
-      addAsBill: false,
-    })
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const handleSave = async () => {
+    try {
+      setLoading(true)
+      setError(null)
+
+      // Validate form data
+      if (!formData.budget_month) {
+        throw new Error("Budget month is required")
+      }
+      if (!formData.category) {
+        throw new Error("Category is required")
+      }
+      if (!formData.subcategory) {
+        throw new Error("Subcategory is required")
+      }
+      if (!formData.budgeted_amount || Number(formData.budgeted_amount) <= 0) {
+        throw new Error("Valid budgeted amount is required")
+      }
+
+      // Create FormData for server action
+      const submitData = new FormData()
+      submitData.append("budget_month", formData.budget_month)
+      submitData.append("category", formData.category)
+      submitData.append("subcategory", formData.subcategory)
+      submitData.append("budgeted_amount", formData.budgeted_amount)
+      submitData.append("currency", formData.currency)
+
+      const { success, error } = await createMonthlyBudget(submitData)
+      
+      if (success) {
+        onSave(formData)
+        // Reset form
+        setFormData({
+          budget_month: "",
+          category: "",
+          subcategory: "",
+          budgeted_amount: "",
+          currency: "TZS",
+        })
+        setError(null)
+      } else {
+        throw new Error(error || "Failed to create monthly budget")
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to create monthly budget")
+      console.error("Error creating monthly budget:", err)
+    } finally {
+      setLoading(false)
+    }
   }
 
-  const handleInputChange = (field: string, value: string | boolean) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
+  const handleClose = () => {
+    // Reset form on close
+    setFormData({
+      budget_month: "",
+      category: "",
+      subcategory: "",
+      budgeted_amount: "",
+      currency: "TZS",
+    })
+    setError(null)
+    onClose()
+  }
+
+  const getCurrentMonth = () => {
+    const now = new Date()
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  }
+
+  const getMonthOptions = () => {
+    const months = []
+    const now = new Date()
+    for (let i = 0; i < 12; i++) {
+      const date = new Date(now.getFullYear(), now.getMonth() - i, 1)
+      const monthStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+      const monthName = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+      months.push({ value: monthStr, label: monthName })
+    }
+    return months
+  }
+
+  const getSubcategoryOptions = (category: string) => {
+    const subcategories: Record<string, string[]> = {
+      needs: [
+        "Insurance", "Gas", "Water", "Electricity", "Phone", "Internet", 
+        "Healthcare", "Food", "Transportation", "Rent", "Utilities"
+      ],
+      wants: [
+        "House Help", "Gym", "Netflix", "Vacation", "Entertainment", 
+        "Shopping", "Dining Out", "Hobbies", "Subscriptions"
+      ],
+      savings: [
+        "Investment", "Home", "Emergency Fund", "Retirement", 
+        "Education", "Vehicle", "Business"
+      ],
+      miscellaneous: [
+        "Shopping", "Gifts", "Donations", "Fees", "Other"
+      ]
+    }
+    
+    return subcategories[category] || []
   }
 
   if (!isOpen) return null
@@ -54,179 +132,130 @@ export default function AddExpenseModal({ isOpen, onClose, onSave }: AddExpenseM
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999] p-4">
       <div className="bg-white rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="bg-green-600 text-white p-4 rounded-t-lg flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Add Expense</h2>
-          <button onClick={onClose} className="text-white hover:text-gray-200">
+        <div className="bg-green-600 text-white p-4 rounded-t-lg flex items-center justify-between sticky top-0">
+          <h2 className="text-lg font-semibold">Set Monthly Budget</h2>
+          <button onClick={handleClose} className="text-white hover:text-gray-200">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Form Content */}
         <div className="p-6 space-y-4">
-          {/* Service Dropdown */}
-          <div className="relative">
-            <select
-              value={formData.service}
-              onChange={(e) => handleInputChange("service", e.target.value)}
-              className="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 appearance-none pr-10"
-            >
-              <option value="">Service</option>
-              <option value="utilities">Utilities</option>
-              <option value="insurance">Insurance</option>
-              <option value="subscription">Subscription</option>
-              <option value="food">Food</option>
-              <option value="transportation">Transportation</option>
-              <option value="entertainment">Entertainment</option>
-              <option value="healthcare">Healthcare</option>
-              <option value="other">Other</option>
-            </select>
-            <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-          </div>
-
-          {/* Account Number */}
-          <input
-            type="text"
-            placeholder="Account number"
-            value={formData.accountNumber}
-            onChange={(e) => handleInputChange("accountNumber", e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg"
-          />
-
-          {/* Amount */}
-          <input
-            type="text"
-            placeholder="Amount"
-            value={formData.amount}
-            onChange={(e) => handleInputChange("amount", e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg"
-          />
-
-          {/* Recurrence Rule */}
-          <div className="space-y-4">
-            <h3 className="text-sm font-medium text-gray-700">Recurrence Rule</h3>
-
-            <div className="grid grid-cols-2 gap-4">
-              {/* Repeat Time */}
-              <div className="relative">
-                <select
-                  value={formData.repeatTime}
-                  onChange={(e) => handleInputChange("repeatTime", e.target.value)}
-                  className="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 appearance-none pr-8"
-                >
-                  <option value="">Repeat time</option>
-                  <option value="daily">Daily</option>
-                  <option value="weekly">Weekly</option>
-                  <option value="monthly">Monthly</option>
-                  <option value="yearly">Yearly</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-              </div>
-
-              {/* Repeat Every */}
-              <div className="relative">
-                <select
-                  value={formData.repeatEvery}
-                  onChange={(e) => handleInputChange("repeatEvery", e.target.value)}
-                  className="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 appearance-none pr-8"
-                >
-                  <option value="">Repeat every</option>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="6">6</option>
-                  <option value="12">12</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-              </div>
+          {error && (
+            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+              <p className="text-red-800 text-sm">{error}</p>
             </div>
+          )}
 
-            {/* Select Day of Month */}
+          {/* Budget Month */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Budget Month</label>
             <div className="relative">
-              <input
-                type="text"
-                placeholder="Select day of month"
-                value={formData.dayOfMonth}
-                onChange={(e) => handleInputChange("dayOfMonth", e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-lg pr-10"
-              />
-              <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <select
+                value={formData.budget_month}
+                onChange={(e) => setFormData({ ...formData, budget_month: e.target.value })}
+                className="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 appearance-none pr-10 focus:ring-2 focus:ring-green-500 focus:border-green-500"
+              >
+                <option value="">Select month</option>
+                {getMonthOptions().map((month) => (
+                  <option key={month.value} value={month.value}>
+                    {month.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
             </div>
           </div>
 
-          {/* Ends */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-medium text-gray-700">Ends</h3>
-            <div className="space-y-2">
-              <label className="flex items-center space-x-2">
-                <input
-                  type="radio"
-                  name="ends"
-                  value="never"
-                  checked={formData.ends === "never"}
-                  onChange={(e) => handleInputChange("ends", e.target.value)}
-                  className="text-green-600"
-                />
-                <span className="text-sm text-gray-700">Never</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input
-                  type="radio"
-                  name="ends"
-                  value="on"
-                  checked={formData.ends === "on"}
-                  onChange={(e) => handleInputChange("ends", e.target.value)}
-                  className="text-green-600"
-                />
-                <span className="text-sm text-gray-700">On</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input
-                  type="radio"
-                  name="ends"
-                  value="after"
-                  checked={formData.ends === "after"}
-                  onChange={(e) => handleInputChange("ends", e.target.value)}
-                  className="text-green-600"
-                />
-                <span className="text-sm text-gray-700">After</span>
-              </label>
+          {/* Category */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+            <div className="relative">
+              <select
+                value={formData.category}
+                onChange={(e) => {
+                  setFormData({ 
+                    ...formData, 
+                    category: e.target.value,
+                    subcategory: "" // Reset subcategory when category changes
+                  })
+                }}
+                className="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 appearance-none pr-10 focus:ring-2 focus:ring-green-500 focus:border-green-500"
+              >
+                <option value="">Select category</option>
+                <option value="needs">Needs</option>
+                <option value="wants">Wants</option>
+                <option value="savings">Savings</option>
+                <option value="miscellaneous">Miscellaneous</option>
+              </select>
+              <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
             </div>
           </div>
 
-          {/* Expense Category */}
-          <div className="relative">
-            <select
-              value={formData.expenseCategory}
-              onChange={(e) => handleInputChange("expenseCategory", e.target.value)}
-              className="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 appearance-none pr-10"
-            >
-              <option value="">Expense category</option>
-              <option value="needs">Needs</option>
-              <option value="wants">Wants</option>
-              <option value="savings">Savings</option>
-              <option value="miscellaneous">Miscellaneous</option>
-            </select>
-            <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+          {/* Subcategory */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Subcategory</label>
+            <div className="relative">
+              <select
+                value={formData.subcategory}
+                onChange={(e) => setFormData({ ...formData, subcategory: e.target.value })}
+                className="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 appearance-none pr-10 focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                disabled={!formData.category}
+              >
+                <option value="">Select subcategory</option>
+                {formData.category && getSubcategoryOptions(formData.category).map((subcategory) => (
+                  <option key={subcategory} value={subcategory.toLowerCase().replace(/\s+/g, '_')}>
+                    {subcategory}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+            </div>
           </div>
 
-          {/* Add as Bill Checkbox */}
-          <label className="flex items-center space-x-2">
+          {/* Budgeted Amount */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Budgeted Amount (TZS)</label>
             <input
-              type="checkbox"
-              checked={formData.addAsBill}
-              onChange={(e) => handleInputChange("addAsBill", e.target.checked)}
-              className="rounded border-gray-300 text-green-600 focus:ring-green-500"
+              type="number"
+              placeholder="0.00"
+              min="0"
+              step="0.01"
+              value={formData.budgeted_amount}
+              onChange={(e) => setFormData({ ...formData, budgeted_amount: e.target.value })}
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
             />
-            <span className="text-sm text-gray-700">Add as bill</span>
-          </label>
+          </div>
+
+          {/* Currency */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Currency</label>
+            <div className="relative">
+              <select
+                value={formData.currency}
+                onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
+                className="w-full p-3 border border-gray-300 rounded-lg bg-white text-gray-700 appearance-none pr-10 focus:ring-2 focus:ring-green-500 focus:border-green-500"
+              >
+                <option value="TZS">Tanzanian Shilling (TZS)</option>
+                <option value="USD">US Dollar (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="GBP">British Pound (GBP)</option>
+              </select>
+              <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+            </div>
+          </div>
 
           {/* Action Buttons */}
           <div className="flex space-x-3 pt-4">
-            <Button onClick={handleSave} className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3">
-              Save
+            <Button 
+              onClick={handleSave} 
+              disabled={loading}
+              className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 disabled:opacity-50"
+            >
+              {loading ? "Saving..." : "Save Budget"}
             </Button>
             <Button
-              onClick={onClose}
+              onClick={handleClose}
               variant="outline"
               className="flex-1 border-green-600 text-green-600 hover:bg-green-50 py-3 bg-transparent"
             >
