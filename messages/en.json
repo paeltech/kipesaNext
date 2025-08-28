@@ -1,0 +1,309 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "close": "Close",
+    "refresh": "Refresh",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "view": "View",
+    "details": "Details",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login",
+    "signup": "Sign Up",
+    "welcome": "Welcome",
+    "dashboard": "Dashboard",
+    "budget": "Budget",
+    "expenses": "Expenses",
+    "income": "Income",
+    "bills": "Bills",
+    "calendar": "Calendar",
+    "accounts": "Accounts",
+    "reports": "Reports",
+    "help": "Help",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "navigation": {
+    "home": "Home",
+    "financialAccount": "Financial Account",
+    "billCentre": "Bill Centre",
+    "budgetCenter": "Budget Center",
+    "calendar": "Calendar",
+    "expectedIncome": "Expected Income",
+    "expectedSpend": "Expected Spend"
+  },
+  "dashboard": {
+    "title": "Welcome {name},",
+    "subtitle": "Here's your financial overview for {month}",
+    "metrics": {
+      "financialAccount": {
+        "title": "Financial account",
+        "subtitle": "Total available balance"
+      },
+      "billCenter": {
+        "title": "Bill center",
+        "subtitle": "Total bills"
+      },
+      "calendar": {
+        "title": "Calendar",
+        "subtitle": "Total overdue bills"
+      },
+      "budgetCenter": {
+        "title": "Budget center",
+        "subtitle": "Budgeted available balance"
+      }
+    },
+    "charts": {
+      "spending": {
+        "title": "Your spending",
+        "noData": "No spending data",
+        "noDataSubtitle": "No expenses recorded for this month yet"
+      },
+      "calendar": {
+        "title": "Payment reminders",
+        "noData": "No upcoming payments or events",
+        "legend": {
+          "overdue": "Overdue",
+          "due": "Due",
+          "upcoming": "Upcoming"
+        }
+      }
+    },
+    "debug": {
+      "show": "Show Debug Info",
+      "hide": "Hide Debug Info",
+      "financialAccounts": "Financial Accounts:",
+      "bills": "Bills:",
+      "calendarEvents": "Calendar Events:",
+      "monthlyBudgets": "Monthly Budgets:",
+      "expenses": "Expenses:",
+      "selectedMonth": "Selected Month:",
+      "totalBalance": "Total Balance:",
+      "budgetedAmount": "Budgeted Amount:"
+    }
+  },
+  "budget": {
+    "title": "Budget Center",
+    "subtitle": "Manage your monthly budgets and track spending",
+    "monthly": "Monthly Budgets",
+    "categories": {
+      "needs": "Needs",
+      "wants": "Wants",
+      "savings": "Savings",
+      "miscellaneous": "Miscellaneous"
+    },
+    "subcategories": {
+      "needs": {
+        "insurance": "Insurance",
+        "gas": "Gas",
+        "water": "Water",
+        "electricity": "Electricity",
+        "phone": "Phone",
+        "internet": "Internet",
+        "healthcare": "Healthcare",
+        "food": "Food",
+        "transportation": "Transportation",
+        "rent": "Rent",
+        "utilities": "Utilities"
+      },
+      "wants": {
+        "houseHelp": "House Help",
+        "gym": "Gym",
+        "netflix": "Netflix",
+        "vacation": "Vacation",
+        "entertainment": "Entertainment",
+        "shopping": "Shopping",
+        "diningOut": "Dining Out",
+        "hobbies": "Hobbies",
+        "subscriptions": "Subscriptions"
+      },
+      "savings": {
+        "investment": "Investment",
+        "home": "Home",
+        "emergencyFund": "Emergency Fund",
+        "retirement": "Retirement",
+        "education": "Education",
+        "vehicle": "Vehicle",
+        "business": "Business"
+      },
+      "miscellaneous": {
+        "shopping": "Shopping",
+        "gifts": "Gifts",
+        "donations": "Donations",
+        "fees": "Fees",
+        "other": "Other"
+      }
+    },
+    "form": {
+      "title": "Set Monthly Budget",
+      "budgetMonth": "Budget Month",
+      "category": "Category",
+      "subcategory": "Subcategory",
+      "amount": "Budgeted Amount (TZS)",
+      "currency": "Currency",
+      "selectMonth": "Select month",
+      "selectCategory": "Select category",
+      "selectSubcategory": "Select subcategory",
+      "selectCurrency": "Select currency",
+      "saveBudget": "Save Budget",
+      "saving": "Saving...",
+      "validation": {
+        "budgetMonthRequired": "Budget month is required",
+        "categoryRequired": "Category is required",
+        "subcategoryRequired": "Subcategory is required",
+        "amountRequired": "Valid budgeted amount is required"
+      }
+    },
+    "expectedIncome": {
+      "title": "Expected Income",
+      "subtitle": "Manage your income sources and expected earnings",
+      "totalExpected": "Total Expected Income",
+      "addIncome": "Add Income Source",
+      "noData": "No income sources set yet",
+      "noDataSubtitle": "Get started by setting your expected income sources",
+      "setIncome": "Set Income"
+    },
+    "expectedSpend": {
+      "title": "Expected Spend",
+      "subtitle": "Manage your expected spending and budget categories",
+      "totalBudgeted": "Total budgeted expense: {amount}",
+      "setBudget": "Set Budget",
+      "noData": "No budgets set yet",
+      "noDataSubtitle": "Get started by setting your monthly budget categories"
+    }
+  },
+  "income": {
+    "form": {
+      "title": "Add Income Source",
+      "sourceName": "Source Name",
+      "sourceType": "Source Type",
+      "amount": "Amount",
+      "frequency": "Frequency",
+      "breakdowns": "Income Breakdowns",
+      "addBreakdown": "Add Breakdown",
+      "removeBreakdown": "Remove",
+      "breakdownName": "Breakdown Name",
+      "breakdownAmount": "Amount",
+      "save": "Save Income Source",
+      "saving": "Saving...",
+      "validation": {
+        "sourceNameRequired": "Source name is required",
+        "sourceTypeRequired": "Source type is required",
+        "amountRequired": "Valid amount is required",
+        "frequencyRequired": "Frequency is required"
+      }
+    },
+    "types": {
+      "salary": "Salary",
+      "business": "Business",
+      "investment": "Investment"
+    },
+    "frequencies": {
+      "monthly": "Monthly",
+      "weekly": "Weekly",
+      "yearly": "Yearly"
+    }
+  },
+  "expenses": {
+    "title": "Expenses",
+    "addExpense": "Add Expense",
+    "category": "Category",
+    "amount": "Amount",
+    "date": "Date",
+    "description": "Description",
+    "account": "Account",
+    "isBill": "Is Bill",
+    "frequency": "Frequency"
+  },
+  "bills": {
+    "title": "Bills",
+    "addBill": "Add Bill",
+    "billName": "Bill Name",
+    "amount": "Amount",
+    "dueDate": "Due Date",
+    "frequency": "Frequency",
+    "status": "Status",
+    "statuses": {
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "overdue": "Overdue"
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "events": "Events",
+    "addEvent": "Add Event",
+    "eventName": "Event Name",
+    "eventDate": "Event Date",
+    "description": "Description",
+    "reminders": "Reminders"
+  },
+  "accounts": {
+    "title": "Financial Accounts",
+    "addAccount": "Add Account",
+    "accountName": "Account Name",
+    "accountType": "Account Type",
+    "balance": "Balance",
+    "currency": "Currency",
+    "types": {
+      "bank": "Bank Account",
+      "mobile": "Mobile Money",
+      "cash": "Cash",
+      "investment": "Investment Account"
+    }
+  },
+  "months": {
+    "january": "January",
+    "february": "February",
+    "march": "March",
+    "april": "April",
+    "may": "May",
+    "june": "June",
+    "july": "July",
+    "august": "August",
+    "september": "September",
+    "october": "October",
+    "november": "November",
+    "december": "December"
+  },
+  "errors": {
+    "general": "Something went wrong",
+    "notFound": "Page not found",
+    "unauthorized": "You are not authorized to access this page",
+    "serverError": "Server error occurred",
+    "networkError": "Network error occurred",
+    "validationError": "Please check your input and try again",
+    "dataLoadError": "Failed to load data",
+    "saveError": "Failed to save data",
+    "deleteError": "Failed to delete data",
+    "authError": "Authentication error",
+    "userNotAuthenticated": "User not authenticated. Please log in again.",
+    "userProfileNotFound": "User profile not found. This usually happens when the user profile wasn't created during signup. Please contact support or try logging out and back in.",
+    "databaseConstraintError": "Database constraint error: User profile not found. This suggests the user profile wasn't created properly during signup. Please contact support."
+  },
+  "success": {
+    "dataSaved": "Data saved successfully",
+    "dataDeleted": "Data deleted successfully",
+    "dataUpdated": "Data updated successfully",
+    "profileUpdated": "Profile updated successfully"
+  },
+  "currency": {
+    "TZS": "Tanzanian Shilling",
+    "USD": "US Dollar",
+    "EUR": "Euro",
+    "GBP": "British Pound"
+  }
+}

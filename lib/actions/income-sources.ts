@@ -119,7 +119,7 @@ export async function createIncomeSource(formData: FormData): Promise<{ success:
       source_name: formData.get("source_name") as string,
       source_type: formData.get("source_type") as "salary" | "business" | "investment",
       amount: Number.parseFloat(formData.get("amount") as string) || 0,
-      frequency: formData.get("frequency") as "monthly" | "weekly" | "yearly",
+      frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly",
     }
 
     console.log("Inserting income data:", incomeData)
@@ -183,7 +183,7 @@ export async function updateIncomeSource(
       source_name: formData.get("source_name") as string,
       source_type: formData.get("source_type") as "salary" | "business" | "investment",
       amount: Number.parseFloat(formData.get("amount") as string) || 0,
-      frequency: formData.get("frequency") as "monthly" | "weekly" | "yearly",
+      frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly",
     }
 
     const { error } = await supabase
@@ -260,9 +260,10 @@ export async function getTotalExpectedIncome(): Promise<{ data: number | null; e
       return { data: null, error: "User not authenticated" }
     }
 
+    // Use the computed_monthly_amount column for better performance
     const { data, error } = await supabase
       .from("income_sources")
-      .select("amount")
+      .select("computed_monthly_amount")
       .eq("user_id", user.id)
       .eq("is_active", true)
 
@@ -270,9 +271,13 @@ export async function getTotalExpectedIncome(): Promise<{ data: number | null; e
       return { data: null, error: error.message }
     }
 
-    const total = data.reduce((sum, source) => sum + source.amount, 0)
-    return { data: total, error: null }
+    // Sum up the pre-calculated monthly amounts
+    const totalMonthlyIncome = data?.reduce((sum, source) => {
+      return sum + (source.computed_monthly_amount || 0)
+    }, 0) || 0
+
+    return { data: totalMonthlyIncome, error: null }
   } catch (error) {
-    return { data: null, error: "Failed to calculate total expected income" }
+    return { data: null, error: "Failed to fetch total expected income" }
   }
 }

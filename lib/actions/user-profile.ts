@@ -160,7 +160,6 @@ export async function createUserProfile(userId: string, profileData: Partial<Use
     const supabase = await createClient()
 
     const profile: Omit<UserProfile, "id" | "created_at" | "updated_at"> = {
-      id: userId,
       full_name: profileData.full_name || null,
       phone_number: profileData.phone_number || null,
       age_range: profileData.age_range || null,

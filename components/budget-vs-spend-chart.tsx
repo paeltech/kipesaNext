@@ -3,6 +3,12 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
+interface BudgetVsSpendChartProps {
+  budgetedAmount: number
+  actualSpent: number
+  month: string
+}
+
 const data = [
   { day: "01", budget: 500, spend: 300 },
   { day: "02", budget: 520, spend: 320 },
@@ -36,7 +42,7 @@ const data = [
   { day: "30", budget: 1080, spend: 1070 },
 ]
 
-export default function BudgetVsSpendChart() {
+export default function BudgetVsSpendChart({ budgetedAmount, actualSpent, month }: BudgetVsSpendChartProps) {
   return (
     <div>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
@@ -52,14 +58,12 @@ export default function BudgetVsSpendChart() {
               <span className="text-gray-700 font-medium">Spend</span>
             </div>
           </div>
-          <Select defaultValue="september-2023">
+          <Select defaultValue={month}>
             <SelectTrigger className="w-40">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="september-2023">September 2023</SelectItem>
-              <SelectItem value="august-2023">August 2023</SelectItem>
-              <SelectItem value="july-2023">July 2023</SelectItem>
+              <SelectItem value={month}>{month}</SelectItem>
             </SelectContent>
           </Select>
         </div>

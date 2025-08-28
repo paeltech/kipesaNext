@@ -2,6 +2,10 @@
 
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from "recharts"
 
+interface StandardBudgetChartProps {
+  month: string
+}
+
 const data = [
   {
     category: "Needs",
@@ -23,10 +27,10 @@ const data = [
   },
 ]
 
-export default function StandardBudgetChart() {
+export default function StandardBudgetChart({ month }: StandardBudgetChartProps) {
   return (
     <div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-6">Standard global budget</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-6">Standard global budget for {month}</h3>
 
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">

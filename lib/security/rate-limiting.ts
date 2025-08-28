@@ -1,8 +1,8 @@
 import { createClient } from "@/lib/supabase/server"
-import { Date } from "date-fns"
 
 interface RateLimitResult {
   success: boolean
+  error?: string
   limit: number
   remaining: number
   resetTime: number

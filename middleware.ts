@@ -1,18 +1,28 @@
-import { updateSession } from "./lib/supabase/middleware"
+import createMiddleware from 'next-intl/middleware'
+import { locales, defaultLocale } from './i18n'
 
-export async function middleware(request: any) {
-  return await updateSession(request)
-}
+export default createMiddleware({
+  // A list of all locales that are supported
+  locales: locales,
+  
+  // Used when no locale matches
+  defaultLocale: defaultLocale,
+  
+  // Always show the locale prefix
+  localePrefix: 'always',
+  
+  // Handle locale detection more robustly
+  localeDetection: true
+})
 
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * Feel free to modify this pattern to include more paths.
-     */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
+  // Match all pathnames except for
+  // - /api (API routes)
+  // - /_next (Next.js internals)
+  // - /_vercel (Vercel internals)
+  // - /static (static files)
+  // - /fonts (font files)
+  // - /images (image files)
+  // - /favicon.ico, /robots.txt, etc.
+  matcher: ['/((?!api|_next|_vercel|static|fonts|images|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff|woff2|ttf|eot)).*)']
 }

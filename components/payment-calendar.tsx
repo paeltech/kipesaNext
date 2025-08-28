@@ -65,7 +65,6 @@ export function PaymentCalendar({ bills, calendarEvents, selectedMonth, onMonthC
       
       // Get bills and events for this day
       const dayBills = bills.filter(bill => {
-        if (!bill.is_active) return false
         const billDate = new Date(bill.due_date)
         return billDate.getDate() === day && 
                billDate.getMonth() === month && 
@@ -73,7 +72,6 @@ export function PaymentCalendar({ bills, calendarEvents, selectedMonth, onMonthC
       })
 
       const dayEvents = calendarEvents.filter(event => {
-        if (!event.is_active) return false
         const eventDate = new Date(event.event_date)
         return eventDate.getDate() === day && 
                eventDate.getMonth() === month && 
@@ -162,18 +160,23 @@ export function PaymentCalendar({ bills, calendarEvents, selectedMonth, onMonthC
 
   // Generate reminders from bills and events
   const generateReminders = () => {
-    const reminders = []
+    const reminders: Array<{
+      name: string
+      amount: string
+      icon: string
+      color: string
+      type: string
+    }> = []
     
     // Add overdue bills
     const overdueBills = bills.filter(bill => {
-      if (!bill.is_active) return false
       const dueDate = new Date(bill.due_date)
       return dueDate < new Date() && bill.status !== 'paid'
     }).slice(0, 3) // Limit to 3
 
     overdueBills.forEach(bill => {
       reminders.push({
-        name: bill.bill_name || 'Bill',
+        name: bill.service_name || 'Bill',
         amount: formatCurrency(bill.amount),
         icon: "📋",
         color: "bg-red-100 text-red-600",
@@ -183,7 +186,6 @@ export function PaymentCalendar({ bills, calendarEvents, selectedMonth, onMonthC
 
     // Add upcoming bills
     const upcomingBills = bills.filter(bill => {
-      if (!bill.is_active) return false
       const dueDate = new Date(bill.due_date)
       const today = new Date()
       const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
@@ -192,7 +194,7 @@ export function PaymentCalendar({ bills, calendarEvents, selectedMonth, onMonthC
 
     upcomingBills.forEach(bill => {
       reminders.push({
-        name: bill.bill_name || 'Bill',
+        name: bill.service_name || 'Bill',
         amount: formatCurrency(bill.amount),
         icon: "📅",
         color: "bg-blue-100 text-blue-600",
@@ -202,7 +204,6 @@ export function PaymentCalendar({ bills, calendarEvents, selectedMonth, onMonthC
 
     // Add calendar events
     const upcomingEvents = calendarEvents.filter(event => {
-      if (!event.is_active) return false
       const eventDate = new Date(event.event_date)
       const today = new Date()
       const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
@@ -211,8 +212,8 @@ export function PaymentCalendar({ bills, calendarEvents, selectedMonth, onMonthC
 
     upcomingEvents.forEach(event => {
       reminders.push({
-        name: event.event_name || 'Event',
-        amount: event.description || 'No description',
+        name: event.title || 'Event',
+        amount: event.amount ? formatCurrency(event.amount) : 'No amount',
         icon: "🎯",
         color: "bg-green-100 text-green-600",
         type: 'event'

@@ -1,0 +1,309 @@
+{
+  "common": {
+    "loading": "Inapakia...",
+    "error": "Hitilafu",
+    "success": "Imefanikiwa",
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "delete": "Futa",
+    "edit": "Hariri",
+    "add": "Ongeza",
+    "close": "Funga",
+    "refresh": "Onyesha upya",
+    "back": "Rudi nyuma",
+    "next": "Ifuatayo",
+    "previous": "Iliyotangulia",
+    "search": "Tafuta",
+    "filter": "Chuja",
+    "sort": "Panga",
+    "view": "Tazama",
+    "details": "Maelezo",
+    "settings": "Mipangilio",
+    "profile": "Wasifu",
+    "logout": "Ondoka",
+    "login": "Ingia",
+    "signup": "Jisajili",
+    "welcome": "Karibu",
+    "dashboard": "Dashibodi",
+    "budget": "Bajeti",
+    "expenses": "Gharama",
+    "income": "Mapato",
+    "bills": "Bili",
+    "calendar": "Kalenda",
+    "accounts": "Akaunti",
+    "reports": "Ripoti",
+    "help": "Msaada",
+    "about": "Kuhusu",
+    "contact": "Wasiliana nasi"
+  },
+  "navigation": {
+    "home": "Nyumbani",
+    "financialAccount": "Akaunti ya Fedha",
+    "billCentre": "Kituo cha Bili",
+    "budgetCenter": "Kituo cha Bajeti",
+    "calendar": "Kalenda",
+    "expectedIncome": "Mapato Yanayotarajiwa",
+    "expectedSpend": "Gharama Zinazotarajiwa"
+  },
+  "dashboard": {
+    "title": "Karibu {name},",
+    "subtitle": "Hapa kuna muhtasari wa fedha zako kwa {month}",
+    "metrics": {
+      "financialAccount": {
+        "title": "Akaunti ya fedha",
+        "subtitle": "Jumla ya salio linalopatikana"
+      },
+      "billCenter": {
+        "title": "Kituo cha bili",
+        "subtitle": "Jumla ya bili"
+      },
+      "calendar": {
+        "title": "Kalenda",
+        "subtitle": "Jumla ya bili zilizopita muda"
+      },
+      "budgetCenter": {
+        "title": "Kituo cha bajeti",
+        "subtitle": "Bajeti inayopatikana"
+      }
+    },
+    "charts": {
+      "spending": {
+        "title": "Matumizi yako",
+        "noData": "Hakuna data ya matumizi",
+        "noDataSubtitle": "Hakuna gharama zilizorekodiwa kwa mwezi huu bado"
+      },
+      "calendar": {
+        "title": "Ukumbusho wa malipo",
+        "noData": "Hakuna malipo yanayokuja au matukio",
+        "legend": {
+          "overdue": "Imepita muda",
+          "due": "Inapaswa kulipwa",
+          "upcoming": "Inayokuja"
+        }
+      }
+    },
+    "debug": {
+      "show": "Onyesha Maelezo ya Debug",
+      "hide": "Ficha Maelezo ya Debug",
+      "financialAccounts": "Akaunti za Fedha:",
+      "bills": "Bili:",
+      "calendarEvents": "Matukio ya Kalenda:",
+      "monthlyBudgets": "Bajeti za Mwezi:",
+      "expenses": "Gharama:",
+      "selectedMonth": "Mwezi Uliochaguliwa:",
+      "totalBalance": "Jumla ya Salio:",
+      "budgetedAmount": "Kiasi cha Bajeti:"
+    }
+  },
+  "budget": {
+    "title": "Kituo cha Bajeti",
+    "subtitle": "Dhibiti bajeti zako za mwezi na ufuatilie matumizi",
+    "monthly": "Bajeti za Mwezi",
+    "categories": {
+      "needs": "Mahitaji",
+      "wants": "Matakwa",
+      "savings": "Akiba",
+      "miscellaneous": "Zingine"
+    },
+    "subcategories": {
+      "needs": {
+        "insurance": "Bima",
+        "gas": "Geshi",
+        "water": "Maji",
+        "electricity": "Umeme",
+        "phone": "Simu",
+        "internet": "Intaneti",
+        "healthcare": "Afya",
+        "food": "Chakula",
+        "transportation": "Usafiri",
+        "rent": "Kodi",
+        "utilities": "Huduma"
+      },
+      "wants": {
+        "houseHelp": "Msaidizi wa Nyumbani",
+        "gym": "Jumba la Mazoezi",
+        "netflix": "Netflix",
+        "vacation": "Likizo",
+        "entertainment": "Burudani",
+        "shopping": "Kununua",
+        "diningOut": "Kula Nje",
+        "hobbies": "Shughuli za Kujifurahisha",
+        "subscriptions": "Usajili"
+      },
+      "savings": {
+        "investment": "Uwekezaji",
+        "home": "Nyumbani",
+        "emergencyFund": "Mfuko wa Dharura",
+        "retirement": "Kustaafu",
+        "education": "Elimu",
+        "vehicle": "Gari",
+        "business": "Biashara"
+      },
+      "miscellaneous": {
+        "shopping": "Kununua",
+        "gifts": "Zawadi",
+        "donations": "Michango",
+        "fees": "Ada",
+        "other": "Zingine"
+      }
+    },
+    "form": {
+      "title": "Weka Bajeti ya Mwezi",
+      "budgetMonth": "Mwezi wa Bajeti",
+      "category": "Kategoria",
+      "subcategory": "Kategoria ndogo",
+      "amount": "Kiasi cha Bajeti (TZS)",
+      "currency": "Sarafu",
+      "selectMonth": "Chagua mwezi",
+      "selectCategory": "Chagua kategoria",
+      "selectSubcategory": "Chagua kategoria ndogo",
+      "selectCurrency": "Chagua sarafu",
+      "saveBudget": "Hifadhi Bajeti",
+      "saving": "Inahifadhi...",
+      "validation": {
+        "budgetMonthRequired": "Mwezi wa bajeti unahitajika",
+        "categoryRequired": "Kategoria inahitajika",
+        "subcategoryRequired": "Kategoria ndogo inahitajika",
+        "amountRequired": "Kiasi halali cha bajeti kinahitajika"
+      }
+    },
+    "expectedIncome": {
+      "title": "Mapato Yanayotarajiwa",
+      "subtitle": "Dhibiti vyanzo vya mapato na mapato yanayotarajiwa",
+      "totalExpected": "Jumla ya Mapato Yanayotarajiwa",
+      "addIncome": "Ongeza Chanzo cha Mapato",
+      "noData": "Hakuna vyanzo vya mapato vilivyowekwa bado",
+      "noDataSubtitle": "Anza kwa kuweka vyanzo vya mapato yanayotarajiwa",
+      "setIncome": "Weka Mapato"
+    },
+    "expectedSpend": {
+      "title": "Gharama Zinazotarajiwa",
+      "subtitle": "Dhibiti gharama zako zinazotarajiwa na kategoria za bajeti",
+      "totalBudgeted": "Jumla ya gharama ya bajeti: {amount}",
+      "setBudget": "Weka Bajeti",
+      "noData": "Hakuna bajeti zilizowekwa bado",
+      "noDataSubtitle": "Anza kwa kuweka kategoria za bajeti yako ya mwezi"
+    }
+  },
+  "income": {
+    "form": {
+      "title": "Ongeza Chanzo cha Mapato",
+      "sourceName": "Jina la Chanzo",
+      "sourceType": "Aina ya Chanzo",
+      "amount": "Kiasi",
+      "frequency": "Mara ngapi",
+      "breakdowns": "Mgawanyiko wa Mapato",
+      "addBreakdown": "Ongeza Mgawanyiko",
+      "removeBreakdown": "Ondoa",
+      "breakdownName": "Jina la Mgawanyiko",
+      "breakdownAmount": "Kiasi",
+      "save": "Hifadhi Chanzo cha Mapato",
+      "saving": "Inahifadhi...",
+      "validation": {
+        "sourceNameRequired": "Jina la chanzo linahitajika",
+        "sourceTypeRequired": "Aina ya chanzo inahitajika",
+        "amountRequired": "Kiasi halali kinahitajika",
+        "frequencyRequired": "Mara ngapi inahitajika"
+      }
+    },
+    "types": {
+      "salary": "Mshahara",
+      "business": "Biashara",
+      "investment": "Uwekezaji"
+    },
+    "frequencies": {
+      "monthly": "Kila mwezi",
+      "weekly": "Kila wiki",
+      "yearly": "Kila mwaka"
+    }
+  },
+  "expenses": {
+    "title": "Gharama",
+    "addExpense": "Ongeza Gharama",
+    "category": "Kategoria",
+    "amount": "Kiasi",
+    "date": "Tarehe",
+    "description": "Maelezo",
+    "account": "Akaunti",
+    "isBill": "Ni Bili",
+    "frequency": "Mara ngapi"
+  },
+  "bills": {
+    "title": "Bili",
+    "addBill": "Ongeza Bili",
+    "billName": "Jina la Bili",
+    "amount": "Kiasi",
+    "dueDate": "Tarehe ya Kulipwa",
+    "frequency": "Mara ngapi",
+    "status": "Hali",
+    "statuses": {
+      "paid": "Imelipwa",
+      "unpaid": "Haijalipwa",
+      "overdue": "Imepita muda"
+    }
+  },
+  "calendar": {
+    "title": "Kalenda",
+    "events": "Matukio",
+    "addEvent": "Ongeza Tukio",
+    "eventName": "Jina la Tukio",
+    "eventDate": "Tarehe ya Tukio",
+    "description": "Maelezo",
+    "reminders": "Ukumbusho"
+  },
+  "accounts": {
+    "title": "Akaunti za Fedha",
+    "addAccount": "Ongeza Akaunti",
+    "accountName": "Jina la Akaunti",
+    "accountType": "Aina ya Akaunti",
+    "balance": "Salio",
+    "currency": "Sarafu",
+    "types": {
+      "bank": "Akaunti ya Benki",
+      "mobile": "Pesa ya Simu",
+      "cash": "Pesa Taslimu",
+      "investment": "Akaunti ya Uwekezaji"
+    }
+  },
+  "months": {
+    "january": "Januari",
+    "february": "Februari",
+    "march": "Machi",
+    "april": "Aprili",
+    "may": "Mei",
+    "june": "Juni",
+    "july": "Julai",
+    "august": "Agosti",
+    "september": "Septemba",
+    "october": "Oktoba",
+    "november": "Novemba",
+    "december": "Desemba"
+  },
+  "errors": {
+    "general": "Kuna kitu kilienda vibaya",
+    "notFound": "Ukurasa haujapatikana",
+    "unauthorized": "Huna ruhusa ya kufikia ukurasa huu",
+    "serverError": "Hitilafu ya seva ilitokea",
+    "networkError": "Hitilafu ya mtandao ilitokea",
+    "validationError": "Tafadhali angalia maelezo yako na ujaribu tena",
+    "dataLoadError": "Imeshindwa kupakia data",
+    "saveError": "Imeshindwa kuhifadhi data",
+    "deleteError": "Imeshindwa kufuta data",
+    "authError": "Hitilafu ya kujitambulisha",
+    "userNotAuthenticated": "Mtumiaji hajajitambulisha. Tafadhali ingia tena.",
+    "userProfileNotFound": "Wasifu wa mtumiaji haujapatikana. Hii kawaida hutokea wakati wasifu wa mtumiaji haujatengenezwa wakati wa kujisajili. Tafadhali wasiliana na msaada au jaribu kuondoka na kuingia tena.",
+    "databaseConstraintError": "Hitilafu ya kikomo cha database: Wasifu wa mtumiaji haujapatikana. Hii inaonyesha kuwa wasifu wa mtumiaji haujatengenezwa vizuri wakati wa kujisajili. Tafadhali wasiliana na msaada."
+  },
+  "success": {
+    "dataSaved": "Data imehifadhiwa kwa mafanikio",
+    "dataDeleted": "Data imefutwa kwa mafanikio",
+    "dataUpdated": "Data imesasishwa kwa mafanikio",
+    "profileUpdated": "Wasifu umesasishwa kwa mafanikio"
+  },
+  "currency": {
+    "TZS": "Shilingi ya Tanzania",
+    "USD": "Dola ya Marekani",
+    "EUR": "Euro",
+    "GBP": "Pauni ya Uingereza"
+  }
+}

@@ -172,8 +172,9 @@ export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeMod
               value={formData.frequency}
               onChange={(e) => setFormData({ ...formData, frequency: e.target.value })}
             >
-              <option value="monthly">Monthly</option>
+              <option value="daily">Daily</option>
               <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
               <option value="yearly">Yearly</option>
             </select>
           </div>

@@ -11,7 +11,7 @@ export function formatCurrency(amount: number, currency: string = "TZS"): string
     style: "currency",
     currency: currency,
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
   }).format(amount)
 }
 
@@ -173,4 +173,57 @@ export function calculateVariance(budgeted: number, actual: number): number {
 export function calculateVariancePercentage(budgeted: number, actual: number): number {
   if (budgeted === 0) return 0
   return Math.round(((budgeted - actual) / budgeted) * 100)
+}
+
+// Income calculation utilities for consistent computation across all pages
+export function calculateMonthlyIncome(amount: number, frequency: string): number {
+  switch (frequency) {
+    case "daily":
+      return amount * 30 // Assume 30 days per month
+    case "weekly":
+      return amount * 4.33 // 52 weeks / 12 months = 4.33
+    case "monthly":
+      return amount // Already monthly
+    case "yearly":
+      return amount / 12 // Convert yearly to monthly
+    default:
+      return amount
+  }
+}
+
+export function calculateTotalMonthlyIncome(incomeSources: Array<{ amount: number; frequency: string }>): number {
+  return incomeSources.reduce((total, source) => {
+    return total + calculateMonthlyIncome(source.amount, source.frequency)
+  }, 0)
+}
+
+export function getIncomeFrequencyLabel(frequency: string): string {
+  switch (frequency) {
+    case "daily":
+      return "Daily"
+    case "weekly":
+      return "Weekly"
+    case "monthly":
+      return "Monthly"
+    case "yearly":
+      return "Yearly"
+    default:
+      return frequency
+  }
+}
+
+export function getIncomeFrequencyDescription(frequency: string, amount: number): string {
+  const monthlyAmount = calculateMonthlyIncome(amount, frequency)
+  switch (frequency) {
+    case "daily":
+      return `${formatCurrency(amount)} per day (${formatCurrency(monthlyAmount)} per month)`
+    case "weekly":
+      return `${formatCurrency(amount)} per week (${formatCurrency(monthlyAmount)} per month)`
+    case "monthly":
+      return `${formatCurrency(amount)} per month`
+    case "yearly":
+      return `${formatCurrency(amount)} per year (${formatCurrency(monthlyAmount)} per month)`
+    default:
+      return formatCurrency(amount)
+  }
 }
