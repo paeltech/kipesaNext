@@ -119,7 +119,8 @@ export async function createIncomeSource(formData: FormData): Promise<{ success:
       source_name: formData.get("source_name") as string,
       source_type: formData.get("source_type") as "salary" | "business" | "investment",
       amount: Number.parseFloat(formData.get("amount") as string) || 0,
-      frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly",
+      frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly" | "once-off",
+      income_month: formData.get("frequency") === "once-off" ? (formData.get("income_month") as string) : null,
     }
 
     console.log("Inserting income data:", incomeData)
@@ -183,7 +184,8 @@ export async function updateIncomeSource(
       source_name: formData.get("source_name") as string,
       source_type: formData.get("source_type") as "salary" | "business" | "investment",
       amount: Number.parseFloat(formData.get("amount") as string) || 0,
-      frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly",
+      frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly" | "once-off",
+      income_month: formData.get("frequency") === "once-off" ? (formData.get("income_month") as string) : null,
     }
 
     const { error } = await supabase
@@ -279,5 +281,32 @@ export async function getTotalExpectedIncome(): Promise<{ data: number | null; e
     return { data: totalMonthlyIncome, error: null }
   } catch (error) {
     return { data: null, error: "Failed to fetch total expected income" }
+  }
+}
+
+export async function getMonthlyIncomeForMonth(month: string): Promise<{ data: number | null; error: string | null }> {
+  try {
+    const supabase = await createClient()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+
+    if (!user) {
+      return { data: null, error: "User not authenticated" }
+    }
+
+    // Use the database function for accurate month-specific calculations
+    const { data, error } = await supabase.rpc('get_monthly_income_for_month', {
+      user_id_param: user.id,
+      month_param: month
+    })
+
+    if (error) {
+      return { data: null, error: error.message }
+    }
+
+    return { data: data || 0, error: null }
+  } catch (error) {
+    return { data: null, error: "Failed to fetch monthly income for specified month" }
   }
 }

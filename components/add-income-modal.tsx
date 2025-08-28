@@ -22,6 +22,7 @@ export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeMod
     source_type: "",
     amount: "",
     frequency: "monthly",
+    income_month: "",
   })
   
   const [breakdowns, setBreakdowns] = useState<BreakdownItem[]>([])
@@ -59,6 +60,9 @@ export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeMod
       if (!formData.amount || Number(formData.amount) <= 0) {
         throw new Error("Valid amount is required")
       }
+      if (formData.frequency === "once-off" && !formData.income_month) {
+        throw new Error("Income month is required for once-off incomes")
+      }
 
       // Create FormData for server action
       const submitData = new FormData()
@@ -66,6 +70,9 @@ export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeMod
       submitData.append("source_type", formData.source_type)
       submitData.append("amount", formData.amount)
       submitData.append("frequency", formData.frequency)
+      if (formData.frequency === "once-off") {
+        submitData.append("income_month", formData.income_month)
+      }
       
       // Add breakdowns if any
       if (breakdowns.length > 0) {
@@ -83,6 +90,7 @@ export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeMod
           source_type: "",
           amount: "",
           frequency: "monthly",
+          income_month: "",
         })
         setBreakdowns([])
         setError(null)
@@ -104,6 +112,7 @@ export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeMod
       source_type: "",
       amount: "",
       frequency: "monthly",
+      income_month: "",
     })
     setBreakdowns([])
     setError(null)
@@ -176,8 +185,24 @@ export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeMod
               <option value="weekly">Weekly</option>
               <option value="monthly">Monthly</option>
               <option value="yearly">Yearly</option>
+              <option value="once-off">Once-off</option>
             </select>
           </div>
+
+          {/* Month picker for once-off incomes */}
+          {formData.frequency === "once-off" && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Income Month</label>
+              <input
+                type="month"
+                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                value={formData.income_month}
+                onChange={(e) => setFormData({ ...formData, income_month: e.target.value })}
+                required
+              />
+              <p className="text-sm text-gray-500 mt-1">Select the month this income will be received</p>
+            </div>
+          )}
 
           {/* Breakdowns Section */}
           <div>

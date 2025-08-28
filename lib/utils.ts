@@ -186,6 +186,8 @@ export function calculateMonthlyIncome(amount: number, frequency: string): numbe
       return amount // Already monthly
     case "yearly":
       return amount / 12 // Convert yearly to monthly
+    case "once-off":
+      return amount // Once-off amounts are only for their specific month
     default:
       return amount
   }
@@ -207,12 +209,14 @@ export function getIncomeFrequencyLabel(frequency: string): string {
       return "Monthly"
     case "yearly":
       return "Yearly"
+    case "once-off":
+      return "Once-off"
     default:
       return frequency
   }
 }
 
-export function getIncomeFrequencyDescription(frequency: string, amount: number): string {
+export function getIncomeFrequencyDescription(frequency: string, amount: number, incomeMonth?: string | null): string {
   const monthlyAmount = calculateMonthlyIncome(amount, frequency)
   switch (frequency) {
     case "daily":
@@ -223,7 +227,9 @@ export function getIncomeFrequencyDescription(frequency: string, amount: number)
       return `${formatCurrency(amount)} per month`
     case "yearly":
       return `${formatCurrency(amount)} per year (${formatCurrency(monthlyAmount)} per month)`
+    case "once-off":
+      return `${formatCurrency(amount)} once-off${incomeMonth ? ` (${incomeMonth})` : ''}`
     default:
       return formatCurrency(amount)
-  }
+      }
 }

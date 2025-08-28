@@ -9,7 +9,7 @@ import Link from "next/link"
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Tooltip } from "recharts"
 import AddIncomeModal from "@/components/add-income-modal"
 import { useState, useEffect } from "react"
-import { getIncomeSources, getTotalExpectedIncome, deleteIncomeSource } from "@/lib/actions/income-sources"
+import { getIncomeSources, getTotalExpectedIncome, getMonthlyIncomeForMonth, deleteIncomeSource } from "@/lib/actions/income-sources"
 import { formatCurrency, getIncomeFrequencyDescription, calculateMonthlyIncome } from "@/lib/utils"
 import type { Database } from "@/types/database"
 
@@ -26,11 +26,17 @@ export default function ExpectedIncomePage() {
   const [error, setError] = useState<string | null>(null)
   const [showDebug, setShowDebug] = useState(false)
   const [selectedMonth, setSelectedMonth] = useState<string>("")
+  const [chartTimeFilter, setChartTimeFilter] = useState<string>("6months")
 
-  // Load income data on component mount
+  // Load income data on component mount and when month changes
   useEffect(() => {
     loadIncomeData()
-  }, [])
+  }, [selectedMonth])
+
+  // Regenerate chart data when time filter changes
+  useEffect(() => {
+    // Chart data will be regenerated automatically due to the generateChartData() call
+  }, [chartTimeFilter, incomeSources])
 
   const loadIncomeData = async () => {
     try {
@@ -43,14 +49,38 @@ export default function ExpectedIncomePage() {
         throw new Error(sourcesError)
       }
 
-      // Load total income
-      const { data: total, error: totalError } = await getTotalExpectedIncome()
+      // Load total income for selected month or overall
+      let total: number | null = null
+      let totalError: string | null = null
+
+      if (selectedMonth) {
+        const result = await getMonthlyIncomeForMonth(selectedMonth)
+        total = result.data
+        totalError = result.error
+      } else {
+        const result = await getTotalExpectedIncome()
+        total = result.data
+        totalError = result.error
+      }
+
       if (totalError) {
         throw new Error(totalError)
       }
 
-      // Transform the data to include empty income_breakdowns array
-      const transformedSources = (sources || []).map(source => ({
+      // Filter and transform sources based on selected month
+      let filteredSources = sources || []
+      
+      if (selectedMonth) {
+        // For month-specific view, show recurring incomes + once-off incomes for that month
+        filteredSources = sources?.filter(source => {
+          if (source.frequency === "once-off") {
+            return source.income_month === selectedMonth
+          }
+          return true // Show all recurring incomes
+        }) || []
+      }
+
+      const transformedSources = filteredSources.map(source => ({
         ...source,
         income_breakdowns: []
       }))
@@ -87,6 +117,139 @@ export default function ExpectedIncomePage() {
     }
   }
 
+  // Generate chart data based on actual income creation dates
+  const generateChartData = () => {
+    const now = new Date()
+    const data: any[] = []
+
+    // Generate time periods based on filter
+    switch (chartTimeFilter) {
+      case "thisWeek":
+        // Show last 7 days
+        for (let i = 6; i >= 0; i--) {
+          const date = new Date(now.getTime() - i * 24 * 60 * 60 * 1000)
+          const dayStr = date.toLocaleDateString('en-US', { weekday: 'short' })
+          const dateKey = date.toISOString().split('T')[0] // YYYY-MM-DD format
+          data.push({
+            date: dateKey,
+            day: dayStr,
+            salary: 0,
+            business: 0,
+            investment: 0,
+            onceOff: 0,
+            total: 0
+          })
+        }
+        break
+      
+      case "thisMonth":
+        // Show last 30 days
+        for (let i = 29; i >= 0; i--) {
+          const date = new Date(now.getTime() - i * 24 * 60 * 60 * 1000)
+          const dayStr = date.getDate().toString()
+          const dateKey = date.toISOString().split('T')[0]
+          data.push({
+            date: dateKey,
+            day: dayStr,
+            salary: 0,
+            business: 0,
+            investment: 0,
+            onceOff: 0,
+            total: 0
+          })
+        }
+        break
+      
+      case "6months":
+        // Show last 6 months
+        for (let i = 5; i >= 0; i--) {
+          const date = new Date(now.getFullYear(), now.getMonth() - i, 1)
+          const monthStr = date.toLocaleDateString('en-US', { month: 'short', year: '2-digit' })
+          const dateKey = date.toISOString().slice(0, 7) // YYYY-MM format
+          data.push({
+            date: dateKey,
+            month: monthStr,
+            salary: 0,
+            business: 0,
+            investment: 0,
+            onceOff: 0,
+            total: 0
+          })
+        }
+        break
+      
+      case "12months":
+        // Show last 12 months
+        for (let i = 11; i >= 0; i--) {
+          const date = new Date(now.getFullYear(), now.getMonth() - i, 1)
+          const monthStr = date.toLocaleDateString('en-US', { month: 'short', year: '2-digit' })
+          const dateKey = date.toISOString().slice(0, 7) // YYYY-MM format
+          data.push({
+            date: dateKey,
+            month: monthStr,
+            salary: 0,
+            business: 0,
+            investment: 0,
+            onceOff: 0,
+            total: 0
+          })
+        }
+        break
+      
+      default:
+        // Default to 6 months
+        for (let i = 5; i >= 0; i--) {
+          const date = new Date(now.getFullYear(), now.getMonth() - i, 1)
+          const monthStr = date.toLocaleDateString('en-US', { month: 'short', year: '2-digit' })
+          const dateKey = date.toISOString().slice(0, 7)
+          data.push({
+            date: dateKey,
+            month: monthStr,
+            salary: 0,
+            business: 0,
+            investment: 0,
+            onceOff: 0,
+            total: 0
+          })
+        }
+    }
+
+    // Process income sources and place them at their actual creation dates
+    incomeSources.forEach(source => {
+      const sourceDate = new Date(source.created_at)
+      let targetPeriod: any = null
+
+      if (chartTimeFilter === "thisWeek" || chartTimeFilter === "thisMonth") {
+        // For daily views, find the exact day
+        const sourceDateKey = sourceDate.toISOString().split('T')[0]
+        targetPeriod = data.find(period => period.date === sourceDateKey)
+      } else {
+        // For monthly views, find the month
+        const sourceDateKey = sourceDate.toISOString().slice(0, 7)
+        targetPeriod = data.find(period => period.date === sourceDateKey)
+      }
+
+      if (targetPeriod) {
+        // Add the actual income amount to the appropriate category
+        if (source.source_type === 'salary') {
+          targetPeriod.salary += source.amount
+        } else if (source.source_type === 'business') {
+          targetPeriod.business += source.amount
+        } else if (source.source_type === 'investment') {
+          targetPeriod.investment += source.amount
+        }
+
+        // Update total for this period
+        targetPeriod.total += source.amount
+      }
+    })
+
+    return data
+  }
+
+  // Generate chart data whenever income sources or time filter changes
+  const chartData = generateChartData()
+
   const getCurrentMonth = () => {
     const now = new Date()
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
@@ -104,25 +267,7 @@ export default function ExpectedIncomePage() {
     return months
   }
 
-  // Generate chart data from income sources
-  const generateChartData = () => {
-    const months = getMonthOptions().slice(0, 6).reverse()
-    return months.map(month => {
-      const monthData: any = { month: month.label.split(' ')[0] }
-      
-      // For now, we'll use the current income sources for all months
-      // In a real app, you'd have historical data
-      incomeSources.forEach(source => {
-        const key = source.source_type
-        monthData[key] = Math.round(source.amount / 1000) // Convert to thousands for chart
-      })
-      
-      return monthData
-    })
-  }
-
-  const chartData = generateChartData()
-
+  // Check if loading
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50">
@@ -302,7 +447,7 @@ export default function ExpectedIncomePage() {
                         {formatCurrency(source.computed_monthly_amount || calculateMonthlyIncome(source.amount, source.frequency))}
                       </p>
                       <p className="text-sm text-gray-600">
-                        {getIncomeFrequencyDescription(source.frequency, source.amount)}
+                        {getIncomeFrequencyDescription(source.frequency, source.amount, source.income_month)}
                       </p>
                     </div>
                   </div>
@@ -323,9 +468,35 @@ export default function ExpectedIncomePage() {
               ))}
             </div>
 
+            {/* Debug Information */}
+            {showDebug && (
+              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                <div className="flex items-center space-x-2 mb-2">
+                  <AlertCircle className="h-5 w-5 text-yellow-600" />
+                  <h3 className="font-medium text-yellow-800">Debug Information</h3>
+                </div>
+                <div className="space-y-2 text-sm text-yellow-700">
+                  <p><strong>Selected Month:</strong> {selectedMonth || "None"}</p>
+                  <p><strong>Total Income:</strong> {formatCurrency(totalIncome)}</p>
+                  <p><strong>Income Sources Count:</strong> {incomeSources.length}</p>
+                  <p><strong>Chart Time Filter:</strong> {chartTimeFilter}</p>
+                  <p><strong>Chart Data Points:</strong> {chartData.length}</p>
+                  <p><strong>Chart Data Sample:</strong></p>
+                  <pre className="bg-white p-2 rounded text-xs overflow-auto max-h-40">
+                    {JSON.stringify(chartData.slice(0, 3), null, 2)}
+                  </pre>
+                </div>
+              </div>
+            )}
+
             <div className="bg-white rounded-lg p-6 shadow-sm border">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Income flow</h3>
+                <h3 className="text-lg font-semibold text-gray-900">
+                  Income flow - {chartTimeFilter === "thisWeek" ? "This Week" : 
+                                 chartTimeFilter === "thisMonth" ? "This Month" : 
+                                 chartTimeFilter === "6months" ? "Last 6 Months" : 
+                                 chartTimeFilter === "12months" ? "Last 12 Months" : "Income Flow"}
+                </h3>
                 <div className="flex items-center space-x-4">
                   <div className="flex items-center space-x-4 text-sm">
                     <div className="flex items-center space-x-2">
@@ -340,9 +511,20 @@ export default function ExpectedIncomePage() {
                       <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
                       <span className="text-gray-600">Investment</span>
                     </div>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                      <span className="text-gray-600">Once-off</span>
+                    </div>
                   </div>
-                  <select className="border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                    <option>Last 6 months</option>
+                  <select 
+                    className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
+                    value={chartTimeFilter}
+                    onChange={(e) => setChartTimeFilter(e.target.value)}
+                  >
+                    <option value="thisWeek">This Week</option>
+                    <option value="thisMonth">This Month</option>
+                    <option value="6months">Last 6 Months</option>
+                    <option value="12months">Last 12 Months</option>
                   </select>
                 </div>
               </div>
@@ -351,12 +533,17 @@ export default function ExpectedIncomePage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                    <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#6b7280" }} />
+                    <XAxis 
+                      dataKey={chartTimeFilter === "thisWeek" || chartTimeFilter === "thisMonth" ? "day" : "month"} 
+                      axisLine={false} 
+                      tickLine={false} 
+                      tick={{ fontSize: 12, fill: "#6b7280" }} 
+                    />
                     <YAxis
                       axisLine={false}
                       tickLine={false}
                       tick={{ fontSize: 12, fill: "#6b7280" }}
-                      tickFormatter={(value) => `${value}k`}
+                      tickFormatter={(value) => `${Math.round(value / 1000)}k`}
                     />
                     <Tooltip
                       contentStyle={{
@@ -366,7 +553,7 @@ export default function ExpectedIncomePage() {
                         boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                       }}
                       formatter={(value: any, name: string) => [
-                        `TZS ${value},000`,
+                        `TZS ${Math.round(value).toLocaleString()}`,
                         name.charAt(0).toUpperCase() + name.slice(1),
                       ]}
                       labelStyle={{ color: "#374151", fontWeight: "medium" }}
@@ -394,6 +581,14 @@ export default function ExpectedIncomePage() {
                       strokeWidth={3}
                       dot={{ fill: "#3b82f6", strokeWidth: 2, r: 5 }}
                       activeDot={{ r: 7, stroke: "#3b82f6", strokeWidth: 2, fill: "white" }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="onceOff"
+                      stroke="#8b5cf6"
+                      strokeWidth={3}
+                      dot={{ fill: "#8b5cf6", strokeWidth: 2, r: 5 }}
+                      activeDot={{ r: 7, stroke: "#8b5cf6", strokeWidth: 2, fill: "white" }}
                     />
                   </LineChart>
                 </ResponsiveContainer>

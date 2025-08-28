@@ -104,8 +104,9 @@ export interface Database {
           source_name: string
           source_type: "salary" | "business" | "investment"
           amount: number
-          frequency: "daily" | "weekly" | "monthly" | "yearly"
+          frequency: "daily" | "weekly" | "monthly" | "yearly" | "once-off"
           computed_monthly_amount: number | null
+          income_month: string | null
           is_active: boolean
           created_at: string
         }
@@ -115,8 +116,9 @@ export interface Database {
           source_name: string
           source_type: "salary" | "business" | "investment"
           amount: number
-          frequency: "daily" | "weekly" | "monthly" | "yearly"
+          frequency: "daily" | "weekly" | "monthly" | "yearly" | "once-off"
           computed_monthly_amount?: number | null
+          income_month?: string | null
           is_active?: boolean
           created_at?: string
         }
@@ -126,8 +128,9 @@ export interface Database {
           source_name?: string
           source_type?: "salary" | "business" | "investment"
           amount?: number
-          frequency?: "daily" | "weekly" | "monthly" | "yearly"
+          frequency?: "daily" | "weekly" | "monthly" | "yearly" | "once-off"
           computed_monthly_amount?: number | null
+          income_month?: string | null
           is_active?: boolean
           created_at?: string
         }
