@@ -83,14 +83,13 @@ export default function BillCentrePage() {
 
   const handleSaveBill = async (billData: any) => {
     try {
-      console.log("💾 Saving bill:", billData)
-      // TODO: Implement save functionality using createBill action
-      console.log("✅ Bill saved successfully")
+      console.log("💾 Bill saved successfully:", billData)
+      // The bill was already created by the modal, just reload the data
       await loadBills() // Reload data
       setIsModalOpen(false)
     } catch (err) {
-      console.error("❌ Error saving bill:", err)
-      setError("Failed to save bill")
+      console.error("❌ Error refreshing bills:", err)
+      setError("Failed to refresh bills")
     }
   }
 

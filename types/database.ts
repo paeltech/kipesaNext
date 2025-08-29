@@ -291,9 +291,10 @@ export interface Database {
           service_name: string
           amount: number
           due_date: string
-          frequency: "monthly" | "weekly" | "yearly"
+          frequency: "daily" | "weekly" | "monthly" | "yearly"
           status: "upcoming" | "due" | "overdue" | "paid"
           account_id: string | null
+          add_to_budget: boolean
           created_at: string
         }
         Insert: {
@@ -302,9 +303,10 @@ export interface Database {
           service_name: string
           amount: number
           due_date: string
-          frequency: "monthly" | "weekly" | "yearly"
+          frequency: "daily" | "weekly" | "monthly" | "yearly"
           status?: "upcoming" | "due" | "overdue" | "paid"
           account_id?: string | null
+          add_to_budget?: boolean
           created_at?: string
         }
         Update: {
@@ -313,9 +315,10 @@ export interface Database {
           service_name?: string
           amount?: number
           due_date?: string
-          frequency?: "monthly" | "weekly" | "yearly"
+          frequency?: "daily" | "weekly" | "monthly" | "yearly"
           status?: "upcoming" | "due" | "overdue" | "paid"
           account_id?: string | null
+          add_to_budget?: boolean
           created_at?: string
         }
       }

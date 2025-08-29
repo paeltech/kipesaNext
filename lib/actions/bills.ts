@@ -85,9 +85,10 @@ export async function createBill(formData: FormData): Promise<{ success: boolean
       service_name: formData.get("service_name") as string,
       amount: Number.parseFloat(formData.get("amount") as string) || 0,
       due_date: formData.get("due_date") as string,
-      frequency: formData.get("frequency") as "monthly" | "weekly" | "yearly",
+      frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly",
       status: "upcoming",
       account_id: formData.get("account_id") as string || null,
+      add_to_budget: formData.get("add_to_budget") === "true",
     }
 
     const { error } = await supabase.from("bills").insert(billData)
@@ -122,8 +123,9 @@ export async function updateBill(
       service_name: formData.get("service_name") as string,
       amount: Number.parseFloat(formData.get("amount") as string) || 0,
       due_date: formData.get("due_date") as string,
-      frequency: formData.get("frequency") as "monthly" | "weekly" | "yearly",
+      frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly",
       account_id: formData.get("account_id") as string || null,
+      add_to_budget: formData.get("add_to_budget") === "true",
     }
 
     const { error } = await supabase
