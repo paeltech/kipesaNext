@@ -6,10 +6,11 @@ import Footer from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Plus, ChevronLeft, ArrowUp, ArrowDown, RefreshCw, AlertCircle, Info } from "lucide-react"
 import Link from "next/link"
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Legend } from "recharts"
+import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Legend, Tooltip, CartesianGrid } from "recharts"
 import AddExpenseModal from "@/components/add-expense-modal"
 import { useState, useEffect } from "react"
 import { getMonthlyBudgets, getBudgetSummary } from "@/lib/actions/budgets"
+import { getTotalExpectedIncome } from "@/lib/actions/income-sources"
 import { formatCurrency } from "@/lib/utils"
 import type { Database } from "@/types/database"
 
@@ -25,11 +26,18 @@ export default function ExpectedSpendPage() {
   const [error, setError] = useState<string | null>(null)
   const [showDebug, setShowDebug] = useState(false)
   const [selectedMonth, setSelectedMonth] = useState<string>("")
+  const [selectedBudgetFramework, setSelectedBudgetFramework] = useState<string>("60-30-10")
+  const [totalIncome, setTotalIncome] = useState<number>(0)
 
   // Load budget data on component mount
   useEffect(() => {
     loadBudgetData()
   }, [selectedMonth])
+
+  // Regenerate chart data when budget framework changes
+  useEffect(() => {
+    // Chart data will be regenerated automatically due to the generateChartData() call
+  }, [selectedBudgetFramework, totalIncome, monthlyBudgets])
 
   const loadBudgetData = async () => {
     try {
@@ -50,6 +58,12 @@ export default function ExpectedSpendPage() {
         throw new Error(summaryError)
       }
 
+      // Load total expected income for calculating ideal budget values
+      const { data: income, error: incomeError } = await getTotalExpectedIncome()
+      if (incomeError) {
+        console.warn("Could not load income data for budget framework:", incomeError)
+      }
+
       // Transform the data to include empty budget_tracking array
       const transformedBudgets = (budgets || []).map(budget => ({
         ...budget,
@@ -58,6 +72,7 @@ export default function ExpectedSpendPage() {
 
       setMonthlyBudgets(transformedBudgets)
       setBudgetSummary(summary)
+      setTotalIncome(income || 0)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load budget data")
       console.error("Error loading budget data:", err)
@@ -91,23 +106,71 @@ export default function ExpectedSpendPage() {
     return months
   }
 
-  // Generate chart data from monthly budgets
+  // Budget framework definitions
+  const budgetFrameworks = {
+    "60-30-10": {
+      name: "60/30/10 Rule",
+      description: "60% Needs, 30% Wants, 10% Savings",
+      allocations: {
+        needs: 0.60,
+        wants: 0.30,
+        savings: 0.10,
+        miscellaneous: 0.00
+      }
+    },
+    "50-30-20": {
+      name: "50/30/20 Rule",
+      description: "50% Needs, 30% Wants, 20% Savings",
+      allocations: {
+        needs: 0.50,
+        wants: 0.30,
+        savings: 0.20,
+        miscellaneous: 0.00
+      }
+    },
+    "70-20-10": {
+      name: "70/20/10 Rule",
+      description: "70% Needs, 20% Wants, 10% Savings",
+      allocations: {
+        needs: 0.70,
+        wants: 0.20,
+        savings: 0.10,
+        miscellaneous: 0.00
+      }
+    },
+    "80-20": {
+      name: "80/20 Rule",
+      description: "80% Needs & Wants, 20% Savings",
+      allocations: {
+        needs: 0.60,
+        wants: 0.20,
+        savings: 0.20,
+        miscellaneous: 0.00
+      }
+    }
+  }
+
+  // Generate chart data from monthly budgets with ideal framework values
   const generateChartData = () => {
     const categories = ['needs', 'wants', 'savings', 'miscellaneous']
+    const selectedFramework = budgetFrameworks[selectedBudgetFramework as keyof typeof budgetFrameworks]
+    
     return categories.map(category => {
       const budget = monthlyBudgets.find(b => b.category === category)
+      const idealAmount = totalIncome * (selectedFramework.allocations[category as keyof typeof selectedFramework.allocations] || 0)
+      
       if (budget) {
         const tracking = budget.budget_tracking?.[0]
         return {
           category: category.charAt(0).toUpperCase() + category.slice(1),
-          ideal: Math.round(budget.budgeted_amount / 1000), // Convert to thousands for chart
+          ideal: Math.round(idealAmount / 1000), // Convert to thousands for chart
           budgeted: Math.round(budget.budgeted_amount / 1000),
           actual: tracking ? Math.round(Number(tracking.actual_spent) / 1000) : 0
         }
       }
       return {
         category: category.charAt(0).toUpperCase() + category.slice(1),
-        ideal: 0,
+        ideal: Math.round(idealAmount / 1000),
         budgeted: 0,
         actual: 0
       }
@@ -172,7 +235,13 @@ export default function ExpectedSpendPage() {
                   <strong>Total Budgeted:</strong> {formatCurrency(getTotalBudgeted())}
                 </div>
                 <div>
+                  <strong>Total Expected Income:</strong> {formatCurrency(totalIncome)}
+                </div>
+                <div>
                   <strong>Selected Month:</strong> {selectedMonth || getCurrentMonth()}
+                </div>
+                <div>
+                  <strong>Budget Framework:</strong> {budgetFrameworks[selectedBudgetFramework as keyof typeof budgetFrameworks].name}
                 </div>
                 <div>
                   <strong>Last Updated:</strong> {new Date().toLocaleString()}
@@ -425,18 +494,72 @@ export default function ExpectedSpendPage() {
               </div>
             </div>
 
-            {/* Standard Global Budget Chart */}
+            {/* Enhanced Global Budget Chart */}
             <div className="bg-white rounded-lg p-6 shadow-sm border h-fit">
-              <h3 className="text-lg font-semibold text-gray-900 mb-6">Standard global budget</h3>
+              <div className="flex flex-col items-center mb-6">
+                <h3 className="text-lg font-semibold text-gray-900 w-full">Budget Framework Analysis</h3>
+                <div className="flex items-center space-x-4">
+                  
+                    <label className="text-sm font-medium text-gray-700"> Choose your Framework:</label>
+                    <select
+                      className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
+                      value={selectedBudgetFramework}
+                      onChange={(e) => setSelectedBudgetFramework(e.target.value)}
+                    >
+                      {Object.entries(budgetFrameworks).map(([key, framework]) => (
+                        <option key={key} value={key}>
+                          {framework.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+  
+              </div>
+              
+              <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                <p className="text-xs text-blue-800">
+                  <strong>{budgetFrameworks[selectedBudgetFramework as keyof typeof budgetFrameworks].name}:</strong>{" "}
+                  {budgetFrameworks[selectedBudgetFramework as keyof typeof budgetFrameworks].description}
+                </p>
+                <p className="text-xs text-blue-600 mt-1">
+                  Based on total expected income: {formatCurrency(totalIncome)}
+                </p>
+              </div>
+
               <div className="h-80">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} barCategoryGap="20%">
-                    <XAxis dataKey="category" />
-                    <YAxis />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                    <XAxis 
+                      dataKey="category" 
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 12, fill: "#6b7280" }}
+                    />
+                    <YAxis 
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 12, fill: "#6b7280" }}
+                      label={{ value: 'Amount (Thousands TZS)', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle' } }}
+                      tickFormatter={(value) => `${value}k`}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "white",
+                        border: "1px solid #e5e7eb",
+                        borderRadius: "8px",
+                        boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+                      }}
+                      formatter={(value: any, name: string) => [
+                        `${Math.round(value * 1000).toLocaleString()} TZS`,
+                        name.charAt(0).toUpperCase() + name.slice(1),
+                      ]}
+                      labelStyle={{ color: "#374151", fontWeight: "medium" }}
+                    />
                     <Legend />
-                    <Bar dataKey="ideal" fill="#10b981" name="Ideal value" />
-                    <Bar dataKey="budgeted" fill="#374151" name="Budgeted Value" />
-                    <Bar dataKey="actual" fill="#84cc16" name="Actual value" />
+                    <Bar dataKey="ideal" fill="#10b981" name="Ideal (Framework)" />
+                    <Bar dataKey="budgeted" fill="#374151" name="Budgeted" />
+                    <Bar dataKey="actual" fill="#84cc16" name="Actual Spent" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

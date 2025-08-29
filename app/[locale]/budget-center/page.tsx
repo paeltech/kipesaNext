@@ -7,17 +7,17 @@ import { Footer } from "@/components/footer"
 import MetricCard from "@/components/metric-card"
 import { SpendingChart } from "@/components/spending-chart"
 import BudgetVsSpendChart from "@/components/budget-vs-spend-chart"
-import StandardBudgetChart from "@/components/standard-budget-chart"
+import EnhancedBudgetChart from "@/components/enhanced-budget-chart"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Button } from "@/components/ui/button"
 import { Plus, Building2, CreditCard, Wallet, PiggyBank, AlertCircle, Loader2 } from "lucide-react"
 import { getBudgetSummary } from "@/lib/actions/budgets"
-import { getTotalExpectedIncome } from "@/lib/actions/income-sources"
+import { getTotalExpectedIncome, getIncomeSources } from "@/lib/actions/income-sources"
 import { getTotalExpenses } from "@/lib/actions/expenses"
 import { formatCurrency, getCurrentMonth, getPreviousMonth } from "@/lib/utils"
 
 export default function BudgetCenter() {
-  const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth())
+  const [globalFilter, setGlobalFilter] = useState<string>("current")
   const [budgetData, setBudgetData] = useState<any>(null)
   const [incomeData, setIncomeData] = useState<any>(null)
   const [expenseData, setExpenseData] = useState<any>(null)
@@ -27,20 +27,32 @@ export default function BudgetCenter() {
 
   useEffect(() => {
     loadBudgetData()
-  }, [selectedMonth])
+  }, [globalFilter])
 
   const loadBudgetData = async () => {
     try {
       setLoading(true)
       setError(null)
       
-      console.log("🔄 Loading budget data for month:", selectedMonth)
+      console.log("🔄 Loading budget data for filter:", globalFilter)
+      
+      // Determine the month to use based on global filter
+      let targetMonth = getCurrentMonth()
+      if (globalFilter === "previous") {
+        targetMonth = getPreviousMonth()
+      } else if (globalFilter === "next") {
+        // Calculate next month
+        const current = new Date()
+        const nextMonth = new Date(current.getFullYear(), current.getMonth() + 1, 1)
+        targetMonth = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, '0')}`
+      }
       
       // Load all data in parallel
-      const [budgetResult, incomeResult, expenseResult] = await Promise.all([
-        getBudgetSummary(selectedMonth),
+      const [budgetResult, incomeResult, expenseResult, incomeSourcesResult] = await Promise.all([
+        getBudgetSummary(targetMonth),
         getTotalExpectedIncome(),
-        getTotalExpenses(selectedMonth)
+        getTotalExpenses(targetMonth),
+        getIncomeSources()
       ])
 
       console.log("📊 Budget result:", budgetResult)
@@ -59,18 +71,35 @@ export default function BudgetCenter() {
         throw new Error(`Failed to load expense data: ${expenseResult.error}`)
       }
 
+      // Calculate total income including one-off incomes for the target month
+      let totalIncomeWithOneOff = incomeResult.data || 0
+      if (incomeSourcesResult.data) {
+        const oneOffIncomes = incomeSourcesResult.data.filter((source: any) => 
+          source.frequency === 'once-off' && 
+          source.income_month === targetMonth
+        )
+        const oneOffTotal = oneOffIncomes.reduce((sum: number, source: any) => sum + (source.amount || 0), 0)
+        totalIncomeWithOneOff += oneOffTotal
+      }
+
       setBudgetData(budgetResult.data)
-      setIncomeData(incomeResult.data)
+      setIncomeData(totalIncomeWithOneOff)
       setExpenseData(expenseResult.data)
       
       // Set debug info
       setDebugInfo({
-        selectedMonth,
+        globalFilter,
+        targetMonth,
         budgetData: budgetResult.data,
-        incomeData: incomeResult.data,
+        incomeData: totalIncomeWithOneOff,
+        originalIncome: incomeResult.data,
         expenseData: expenseResult.data,
+        oneOffIncomes: incomeSourcesResult.data ? incomeSourcesResult.data.filter((source: any) => 
+          source.frequency === 'once-off' && 
+          source.income_month === targetMonth
+        ) : [],
         timestamp: new Date().toISOString(),
-        allResults: { budgetResult, incomeResult, expenseResult }
+        allResults: { budgetResult, incomeResult, expenseResult, incomeSourcesResult }
       })
 
       console.log("✅ Budget data loaded successfully")
@@ -84,7 +113,7 @@ export default function BudgetCenter() {
       setError(errorMessage)
       setDebugInfo({
         error: errorMessage,
-        selectedMonth,
+        globalFilter,
         timestamp: new Date().toISOString(),
         stack: err instanceof Error ? err.stack : undefined
       })
@@ -182,20 +211,21 @@ export default function BudgetCenter() {
           </Button>
         </div>
 
-        {/* Month Selector */}
+        {/* Global Filter */}
         <div className="mb-8">
-          <Select value={selectedMonth} onValueChange={setSelectedMonth}>
-            <SelectTrigger className="w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {getMonthOptions().map((month) => (
-                <SelectItem key={month.key} value={month.key}>
-                  {month.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <div className="flex items-center space-x-4">
+            <label className="text-sm font-medium text-gray-700">Time Period:</label>
+            <Select value={globalFilter} onValueChange={setGlobalFilter}>
+              <SelectTrigger className="w-48">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="previous">Previous Month</SelectItem>
+                <SelectItem value="current">Current Month</SelectItem>
+                <SelectItem value="next">Next Month</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         {/* Debug Information Panel */}
@@ -206,9 +236,12 @@ export default function BudgetCenter() {
                 🔍 Debug Information (Click to expand)
               </summary>
               <div className="mt-2 text-sm text-blue-700">
-                <p><strong>Selected Month:</strong> {selectedMonth}</p>
+                <p><strong>Global Filter:</strong> {globalFilter}</p>
+                <p><strong>Target Month:</strong> {debugInfo?.targetMonth || "N/A"}</p>
                 <p><strong>Total Budgeted:</strong> {formatCurrency(budgetData?.totalBudgeted || 0)}</p>
-                <p><strong>Total Income:</strong> {formatCurrency(incomeData || 0)}</p>
+                <p><strong>Total Income (with one-off):</strong> {formatCurrency(incomeData || 0)}</p>
+                <p><strong>Original Income:</strong> {formatCurrency(debugInfo?.originalIncome || 0)}</p>
+                <p><strong>One-off Incomes:</strong> {debugInfo?.oneOffIncomes?.length || 0} sources</p>
                 <p><strong>Total Expenses:</strong> {formatCurrency(expenseData || 0)}</p>
                 <p><strong>Last Updated:</strong> {new Date(debugInfo.timestamp).toLocaleString()}</p>
                 <details className="mt-2">
@@ -267,7 +300,7 @@ export default function BudgetCenter() {
           <BudgetVsSpendChart 
             budgetedAmount={budgetData?.totalBudgeted || 0}
             actualSpent={expenseData || 0}
-            month={selectedMonth}
+            month={debugInfo?.targetMonth || getCurrentMonth()}
           />
         </div>
 
@@ -276,12 +309,15 @@ export default function BudgetCenter() {
           <div className="bg-white rounded-lg shadow-sm p-6">
             <SpendingChart 
               expenses={[]} // Pass empty array for now since we don't have expenses data in this page
-              selectedMonth={selectedMonth}
-              onMonthChange={setSelectedMonth}
+              selectedMonth={debugInfo?.targetMonth || getCurrentMonth()}
+              onMonthChange={() => {}} // No-op since we're using global filter
             />
           </div>
           <div className="bg-white rounded-lg shadow-sm p-6">
-            <StandardBudgetChart month={selectedMonth} />
+            <EnhancedBudgetChart 
+              month={debugInfo?.targetMonth || getCurrentMonth()} 
+              totalIncome={incomeData || 0}
+            />
           </div>
         </div>
       </main>

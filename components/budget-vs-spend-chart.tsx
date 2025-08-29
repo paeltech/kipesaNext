@@ -58,14 +58,6 @@ export default function BudgetVsSpendChart({ budgetedAmount, actualSpent, month 
               <span className="text-gray-700 font-medium">Spend</span>
             </div>
           </div>
-          <Select defaultValue={month}>
-            <SelectTrigger className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={month}>{month}</SelectItem>
-            </SelectContent>
-          </Select>
         </div>
       </div>
 

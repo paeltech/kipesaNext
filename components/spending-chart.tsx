@@ -66,17 +66,7 @@ export function SpendingChart({ expenses, selectedMonth, onMonthChange }: Spendi
     setTotal(totalAmount)
   }, [expenses])
 
-  const getMonthOptions = () => {
-    const months = []
-    const now = new Date()
-    for (let i = 0; i < 12; i++) {
-      const date = new Date(now.getFullYear(), now.getMonth() - i, 1)
-      const monthStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
-      const monthName = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-      months.push({ value: monthStr, label: monthName })
-    }
-    return months
-  }
+
 
   const CustomLegend = () => {
     if (chartData.length === 0) {
@@ -133,18 +123,6 @@ export function SpendingChart({ expenses, selectedMonth, onMonthChange }: Spendi
       <CardHeader className="pb-4">
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-semibold text-left">Your spending</CardTitle>
-          <Select value={selectedMonth} onValueChange={onMonthChange}>
-            <SelectTrigger className="w-40">
-              <SelectValue placeholder="Select month" />
-            </SelectTrigger>
-            <SelectContent>
-              {getMonthOptions().map((month) => (
-                <SelectItem key={month.value} value={month.value}>
-                  {month.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
       </CardHeader>
       <CardContent>
