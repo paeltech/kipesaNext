@@ -7,7 +7,7 @@ import Footer from "@/components/footer"
 import AddBillModal from "@/components/add-bill-modal"
 import { Button } from "@/components/ui/button"
 import { Plus, AlertCircle, Loader2, RefreshCw } from "lucide-react"
-import { getBills, getBillsByStatus, getTotalBillsAmount } from "@/lib/actions/bills"
+import { getBills, getTotalBillsAmount } from "@/lib/actions/bills"
 import { formatCurrency, formatDate } from "@/lib/utils"
 import type { Database } from "@/types/database"
 
@@ -18,7 +18,15 @@ export default function BillCentrePage() {
   const [bills, setBills] = useState<Bill[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [debugInfo, setDebugInfo] = useState<any>(null)
+  const [debugInfo, setDebugInfo] = useState<{
+    billsCount: number
+    totalAmount: number
+    timestamp: string
+    billsData: Bill[] | null
+    overdueCount: number
+    dueCount: number
+    upcomingCount: number
+  } | null>(null)
   const [totalAmount, setTotalAmount] = useState<number>(0)
 
   useEffect(() => {
@@ -72,16 +80,20 @@ export default function BillCentrePage() {
       console.error("❌ Error loading bills:", err)
       setError(errorMessage)
       setDebugInfo({
-        error: errorMessage,
+        billsCount: 0,
+        totalAmount: 0,
         timestamp: new Date().toISOString(),
-        stack: err instanceof Error ? err.stack : undefined
+        billsData: null,
+        overdueCount: 0,
+        dueCount: 0,
+        upcomingCount: 0
       })
     } finally {
       setLoading(false)
     }
   }
 
-  const handleSaveBill = async (billData: any) => {
+  const handleSaveBill = async (billData: { service_name: string; amount: number; due_date: string; frequency: string }) => {
     try {
       console.log("💾 Bill saved successfully:", billData)
       // The bill was already created by the modal, just reload the data

@@ -233,3 +233,54 @@ export function getIncomeFrequencyDescription(frequency: string, amount: number,
       return formatCurrency(amount)
       }
 }
+
+/**
+ * Calculate bill status based on due date
+ * @param dueDate - The bill's due date (ISO string)
+ * @returns The calculated status: 'overdue', 'due', or 'upcoming'
+ */
+export function calculateBillStatus(dueDate: string): "overdue" | "due" | "upcoming" {
+  const today = new Date()
+  today.setHours(0, 0, 0, 0) // Reset time to start of day
+  
+  const due = new Date(dueDate)
+  due.setHours(0, 0, 0, 0) // Reset time to start of day
+  
+  const diffTime = due.getTime() - today.getTime()
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+  
+  if (diffDays < 0) {
+    return "overdue"
+  } else if (diffDays === 0) {
+    return "due"
+  } else {
+    return "upcoming"
+  }
+}
+
+/**
+ * Check if a bill is overdue (due date has passed)
+ * @param dueDate - The bill's due date (ISO string)
+ * @returns true if the bill is overdue
+ */
+export function isBillOverdue(dueDate: string): boolean {
+  return calculateBillStatus(dueDate) === "overdue"
+}
+
+/**
+ * Check if a bill is due today
+ * @param dueDate - The bill's due date (ISO string)
+ * @returns true if the bill is due today
+ */
+export function isBillDueToday(dueDate: string): boolean {
+  return calculateBillStatus(dueDate) === "due"
+}
+
+/**
+ * Check if a bill is upcoming (due date is in the future)
+ * @param dueDate - The bill's due date (ISO string)
+ * @returns true if the bill is upcoming
+ */
+export function isBillUpcoming(dueDate: string): boolean {
+  return calculateBillStatus(dueDate) === "upcoming"
+}

@@ -7,7 +7,7 @@ import Footer from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Plus, MoreVertical, Edit, Trash2, AlertCircle, Loader2 } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { getFinancialAccounts, getTotalNetWorth, getAccountsByType } from "@/lib/actions/financial-accounts"
+import { getFinancialAccounts, getTotalNetWorth, getAccountsByType, deleteFinancialAccount } from "@/lib/actions/financial-accounts"
 import { formatCurrency, formatCurrencyShort } from "@/lib/utils"
 import type { FinancialAccountWithBreakdowns } from "@/types/database"
 

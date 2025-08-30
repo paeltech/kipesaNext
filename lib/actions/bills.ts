@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
+import { calculateBillStatus } from "@/lib/utils"
 import type { Database } from "@/types/database"
 
 type Bill = Database["public"]["Tables"]["bills"]["Row"]
@@ -30,6 +31,12 @@ export async function getBills(): Promise<{ data: Bill[] | null; error: string |
 
     if (error) {
       return { data: null, error: error.message }
+    }
+
+    // Calculate and update bill statuses based on due dates
+    if (data) {
+      const updatedBills = await updateBillStatuses(data, user.id)
+      return { data: updatedBills, error: null }
     }
 
     return { data, error: null }
@@ -80,13 +87,16 @@ export async function createBill(formData: FormData): Promise<{ success: boolean
       return { success: false, error: "User not authenticated" }
     }
 
+    const dueDate = formData.get("due_date") as string
+    const calculatedStatus = calculateBillStatus(dueDate)
+
     const billData: BillInsert = {
       user_id: user.id,
       service_name: formData.get("service_name") as string,
       amount: Number.parseFloat(formData.get("amount") as string) || 0,
-      due_date: formData.get("due_date") as string,
+      due_date: dueDate,
       frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly",
-      status: "upcoming",
+      status: calculatedStatus,
       account_id: formData.get("account_id") as string || null,
       add_to_budget: formData.get("add_to_budget") === "true",
     }
@@ -119,11 +129,15 @@ export async function updateBill(
       return { success: false, error: "User not authenticated" }
     }
 
+    const dueDate = formData.get("due_date") as string
+    const calculatedStatus = calculateBillStatus(dueDate)
+
     const updateData: BillUpdate = {
       service_name: formData.get("service_name") as string,
       amount: Number.parseFloat(formData.get("amount") as string) || 0,
-      due_date: formData.get("due_date") as string,
+      due_date: dueDate,
       frequency: formData.get("frequency") as "daily" | "weekly" | "monthly" | "yearly",
+      status: calculatedStatus,
       account_id: formData.get("account_id") as string || null,
       add_to_budget: formData.get("add_to_budget") === "true",
     }
@@ -301,5 +315,98 @@ export async function getTotalBillsAmount(): Promise<{ data: number | null; erro
     return { data: total, error: null }
   } catch (error) {
     return { data: null, error: "Failed to calculate total bills amount" }
+  }
+}
+
+/**
+ * Update bill statuses based on due dates
+ * @param bills - Array of bills to update
+ * @param userId - User ID for authentication
+ * @returns Updated bills with correct statuses
+ */
+async function updateBillStatuses(bills: Bill[], userId: string): Promise<Bill[]> {
+  try {
+    const supabase = await createClient()
+    const updatedBills: Bill[] = []
+    const billsToUpdate: { id: string; status: string }[] = []
+
+    for (const bill of bills) {
+      // Skip paid bills - they shouldn't change status
+      if (bill.status === "paid") {
+        updatedBills.push(bill)
+        continue
+      }
+
+      const calculatedStatus = calculateBillStatus(bill.due_date)
+      
+      // Only update if status has changed
+      if (bill.status !== calculatedStatus) {
+        billsToUpdate.push({ id: bill.id, status: calculatedStatus })
+        updatedBills.push({ ...bill, status: calculatedStatus as any })
+      } else {
+        updatedBills.push(bill)
+      }
+    }
+
+    // Batch update bills with new statuses
+    if (billsToUpdate.length > 0) {
+      for (const billUpdate of billsToUpdate) {
+        await supabase
+          .from("bills")
+          .update({ status: billUpdate.status })
+          .eq("id", billUpdate.id)
+          .eq("user_id", userId)
+      }
+    }
+
+    return updatedBills
+  } catch (error) {
+    console.error("Error updating bill statuses:", error)
+    // Return original bills if update fails
+    return bills
+  }
+}
+
+/**
+ * Update all bill statuses for a user based on current date
+ * This function can be called independently to refresh all bill statuses
+ */
+export async function refreshAllBillStatuses(): Promise<{ success: boolean; error: string | null }> {
+  try {
+    const supabase = await createClient()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+
+    if (!user) {
+      return { success: false, error: "User not authenticated" }
+    }
+
+    // Get all bills for the user
+    const { data: bills, error } = await supabase
+      .from("bills")
+      .select("*")
+      .eq("user_id", user.id)
+      .neq("status", "paid") // Only update non-paid bills
+
+    if (error) {
+      return { success: false, error: error.message }
+    }
+
+    if (!bills || bills.length === 0) {
+      return { success: true, error: null }
+    }
+
+    // Update statuses
+    const updatedBills = await updateBillStatuses(bills, user.id)
+    
+    if (updatedBills.length > 0) {
+      revalidatePath("/bill-centre")
+      revalidatePath("/calendar")
+    }
+
+    return { success: true, error: null }
+  } catch (error) {
+    return { success: false, error: "Failed to refresh bill statuses" }
   }
 }
