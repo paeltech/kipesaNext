@@ -233,7 +233,7 @@ export async function getBudgetSummary(month: string): Promise<{ data: any | nul
 
     const { data, error } = await supabase
       .from("monthly_budgets")
-      .select("budgeted_amount")
+      .select("*")
       .eq("user_id", user.id)
       .eq("budget_month", monthDate)
       .eq("is_active", true)
@@ -242,13 +242,72 @@ export async function getBudgetSummary(month: string): Promise<{ data: any | nul
       return { data: null, error: error.message }
     }
 
-    const totalBudgeted = data.reduce((sum, budget) => sum + Number(budget.budgeted_amount), 0)
+    // If we have the new columns, return enhanced data
+    if (data && data.length > 0 && 'actual_spent' in data[0]) {
+      const totalBudgeted = data.reduce((sum, budget) => sum + Number(budget.budgeted_amount), 0)
+      const totalActualSpent = data.reduce((sum, budget) => sum + Number(budget.actual_spent || 0), 0)
+      const totalRemaining = data.reduce((sum, budget) => sum + Number(budget.remaining_amount || 0), 0)
+
+      return {
+        data: {
+          totalBudgeted,
+          totalActualSpent,
+          totalRemaining,
+          budgetCount: data.length,
+          budgets: data,
+        },
+        error: null,
+      }
+    }
+
+    // Fallback: Calculate actual_spent from unified transactions
+    if (data && month) {
+      const enhancedData = await Promise.all(
+        data.map(async (budget) => {
+          const { data: transactions } = await supabase
+            .from("unified_transactions")
+            .select("amount")
+            .eq("budget_id", budget.id)
+            .eq("type", "expense")
+            .eq("status", "completed")
+            .gte("date", `${month}-01`)
+            .lte("date", `${month}-31`)
+
+          const actualSpent = transactions?.reduce((sum, t) => sum + (t.amount || 0), 0) || 0
+          const remainingAmount = budget.budgeted_amount - actualSpent
+
+          return {
+            ...budget,
+            actual_spent: actualSpent,
+            remaining_amount: remainingAmount,
+            last_updated: new Date().toISOString()
+          }
+        })
+      )
+
+      const totalBudgeted = enhancedData.reduce((sum, budget) => sum + Number(budget.budgeted_amount), 0)
+      const totalActualSpent = enhancedData.reduce((sum, budget) => sum + Number(budget.actual_spent), 0)
+      const totalRemaining = enhancedData.reduce((sum, budget) => sum + Number(budget.remaining_amount), 0)
+
+      return {
+        data: {
+          totalBudgeted,
+          totalActualSpent,
+          totalRemaining,
+          budgetCount: enhancedData.length,
+          budgets: enhancedData,
+        },
+        error: null,
+      }
+    }
 
     return {
       data: {
-        totalBudgeted,
-        budgetCount: data.length,
-        budgets: data,
+        totalBudgeted: 0,
+        totalActualSpent: 0,
+        totalRemaining: 0,
+        budgetCount: 0,
+        budgets: [],
       },
       error: null,
     }

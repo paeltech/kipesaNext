@@ -166,8 +166,11 @@ export interface Database {
           category: "needs" | "wants" | "savings" | "miscellaneous"
           subcategory: string | null
           budgeted_amount: number
+          actual_spent: number
+          remaining_amount: number
           currency: string
           is_active: boolean
+          last_updated: string
           created_at: string
           updated_at: string
         }
@@ -178,8 +181,11 @@ export interface Database {
           category: "needs" | "wants" | "savings" | "miscellaneous"
           subcategory?: string | null
           budgeted_amount: number
+          actual_spent?: number
+          remaining_amount?: number
           currency?: string
           is_active?: boolean
+          last_updated?: string
           created_at?: string
           updated_at?: string
         }
@@ -190,8 +196,11 @@ export interface Database {
           category?: "needs" | "wants" | "savings" | "miscellaneous"
           subcategory?: string | null
           budgeted_amount?: number
+          actual_spent?: number
+          remaining_amount?: number
           currency?: string
           is_active?: boolean
+          last_updated?: string
           created_at?: string
           updated_at?: string
         }
@@ -280,6 +289,71 @@ export interface Database {
           account_id?: string | null
           is_budgeted?: boolean
           is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      unified_transactions: {
+        Row: {
+          id: string
+          user_id: string
+          name: string
+          amount: number
+          type: "income" | "expense" | "transfer"
+          category: "needs" | "wants" | "savings" | "miscellaneous"
+          subcategory: string | null
+          date: string
+          frequency: "one-time" | "daily" | "weekly" | "monthly" | "yearly"
+          budget_id: string | null
+          account_id: string | null
+          is_budgeted: boolean
+          is_recurring: boolean
+          related_bill_id: string | null
+          status: "pending" | "completed" | "cancelled"
+          description: string | null
+          metadata: any
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          name: string
+          amount: number
+          type: "income" | "expense" | "transfer"
+          category: "needs" | "wants" | "savings" | "miscellaneous"
+          subcategory?: string | null
+          date: string
+          frequency?: "one-time" | "daily" | "weekly" | "monthly" | "yearly"
+          budget_id?: string | null
+          account_id?: string | null
+          is_budgeted?: boolean
+          is_recurring?: boolean
+          related_bill_id?: string | null
+          status?: "pending" | "completed" | "cancelled"
+          description?: string | null
+          metadata?: any
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          name?: string
+          amount?: number
+          type?: "income" | "expense" | "transfer"
+          category?: "needs" | "wants" | "savings" | "miscellaneous"
+          subcategory?: string | null
+          date?: string
+          frequency?: "one-time" | "daily" | "weekly" | "monthly" | "yearly"
+          budget_id?: string | null
+          account_id?: string | null
+          is_budgeted?: boolean
+          is_recurring?: boolean
+          related_bill_id?: string | null
+          status?: "pending" | "completed" | "cancelled"
+          description?: string | null
+          metadata?: any
           created_at?: string
           updated_at?: string
         }
@@ -415,7 +489,19 @@ export interface Database {
       }
     }
     Views: {
-      [_ in never]: never
+      financial_overview: {
+        Row: {
+          user_id: string
+          full_name: string | null
+          net_worth: number
+          monthly_income: number
+          monthly_expenses: number
+          total_budgets: number
+          over_budget_count: number
+          total_accounts: number
+          last_transaction_date: string | null
+        }
+      }
     }
     Functions: {
       [_ in never]: never

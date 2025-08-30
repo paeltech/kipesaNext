@@ -10,20 +10,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Plus, MoreVertical, Edit, Trash2, AlertCircle, Loader2, Search, Filter, Calendar } from "lucide-react"
-import { getTransactions, getTransactionSummary, deleteTransaction, TransactionWithBudget } from "@/lib/actions/transactions"
+import { getUnifiedTransactions, getUnifiedTransactionSummary, deleteUnifiedTransaction, UnifiedTransactionWithRelations } from "@/lib/actions/unified-transactions"
 import { formatCurrency, getCurrentMonth, getPreviousMonth } from "@/lib/utils"
-import AddTransactionModal from "@/components/add-transaction-modal"
-import TransactionCharts from "@/components/transaction-charts"
+import AddUnifiedTransactionModal from "@/components/add-unified-transaction-modal"
+import { 
+  BudgetUtilizationChart, 
+  SpendingTrendChart, 
+  CategoryComparisonChart 
+} from "@/components/ui/financial-charts"
 import { toast } from "sonner"
 import { Label } from "@/components/ui/label"
 
 export default function TransactionsPage() {
-  const [transactions, setTransactions] = useState<TransactionWithBudget[]>([])
+  const [transactions, setTransactions] = useState<UnifiedTransactionWithRelations[]>([])
   const [summary, setSummary] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [editingTransaction, setEditingTransaction] = useState<TransactionWithBudget | null>(null)
+  const [editingTransaction, setEditingTransaction] = useState<UnifiedTransactionWithRelations | null>(null)
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   
   // Global filters
@@ -57,12 +61,12 @@ export default function TransactionsPage() {
       
       // Load transactions and summary in parallel
       const [transactionsResult, summaryResult] = await Promise.all([
-        getTransactions(
+        getUnifiedTransactions(
           targetMonth, 
           categoryFilter === "all" ? undefined : categoryFilter || undefined, 
           typeFilter === "all" ? undefined : typeFilter || undefined
         ),
-        getTransactionSummary(targetMonth)
+        getUnifiedTransactionSummary(targetMonth)
       ])
 
       console.log("📊 Transactions result:", transactionsResult)
@@ -94,7 +98,7 @@ export default function TransactionsPage() {
   const handleDeleteTransaction = async (transactionId: string) => {
     try {
       console.log("🗑️ Deleting transaction:", transactionId)
-      const result = await deleteTransaction(transactionId)
+      const result = await deleteUnifiedTransaction(transactionId)
       if (result.error) {
         throw new Error(`Failed to delete transaction: ${result.error}`)
       }
@@ -107,7 +111,7 @@ export default function TransactionsPage() {
     }
   }
 
-  const handleEditTransaction = async (transaction: TransactionWithBudget) => {
+  const handleEditTransaction = async (transaction: UnifiedTransactionWithRelations) => {
     try {
       console.log("✏️ Editing transaction:", transaction.id)
       setEditingTransaction(transaction)
@@ -132,7 +136,7 @@ export default function TransactionsPage() {
 
   // Filter transactions based on search term
   const filteredTransactions = transactions.filter(transaction =>
-    transaction.transaction_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    transaction.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     transaction.category?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     transaction.description?.toLowerCase().includes(searchTerm.toLowerCase())
   )
@@ -294,7 +298,28 @@ export default function TransactionsPage() {
         </Card>
 
         {/* Charts Section */}
-        {summary && <TransactionCharts summary={summary} />}
+        {summary && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <BudgetUtilizationChart
+              data={summary.budgetBreakdown?.map((budget: any) => ({
+                budget: budget.name || 'Unknown',
+                budgeted: budget.budgeted || 0,
+                spent: budget.spent || 0
+              })) || []}
+              title="Budget Utilization"
+              subtitle="Current month budget vs actual spending"
+            />
+            <CategoryComparisonChart
+              data={summary.categoryBreakdown?.map((cat: any) => ({
+                category: cat.category,
+                amount: cat.total,
+                type: cat.type
+              })) || []}
+              title="Category Comparison"
+              subtitle="Spending by category"
+            />
+          </div>
+        )}
 
         {/* Transactions List */}
         <Card>
@@ -334,11 +359,11 @@ export default function TransactionsPage() {
                     <div className="flex-1">
                       <div className="flex items-center space-x-3">
                         <div className={`w-3 h-3 rounded-full ${
-                          transaction.transaction_type === 'income' ? 'bg-green-500' :
-                          transaction.transaction_type === 'expense' ? 'bg-red-500' : 'bg-blue-500'
+                          transaction.type === 'income' ? 'bg-green-500' :
+                          transaction.type === 'expense' ? 'bg-red-500' : 'bg-blue-500'
                         }`} />
                         <div>
-                          <h4 className="font-medium text-gray-900">{transaction.transaction_name}</h4>
+                          <h4 className="font-medium text-gray-900">{transaction.name}</h4>
                           <div className="flex items-center space-x-2 text-sm text-gray-500">
                             {transaction.category && (
                               <span className="bg-gray-100 px-2 py-1 rounded">
@@ -361,16 +386,16 @@ export default function TransactionsPage() {
                     </div>
                     
                     <div className="text-right">
-                      <div className={`text-lg font-semibold ${
-                        transaction.transaction_type === 'income' ? 'text-green-600' :
-                        transaction.transaction_type === 'expense' ? 'text-red-600' : 'text-blue-600'
-                      }`}>
-                        {transaction.transaction_type === 'expense' ? '-' : '+'}
-                        {formatCurrency(transaction.amount)}
-                      </div>
-                      <div className="text-sm text-gray-500">
-                        {new Date(transaction.transaction_date).toLocaleDateString()}
-                      </div>
+                                              <div className={`text-lg font-semibold ${
+                          transaction.type === 'income' ? 'text-green-600' :
+                          transaction.type === 'expense' ? 'text-red-600' : 'text-blue-600'
+                        }`}>
+                          {transaction.type === 'expense' ? '-' : '+'}
+                          {formatCurrency(transaction.amount)}
+                        </div>
+                        <div className="text-sm text-gray-500">
+                          {new Date(transaction.date).toLocaleDateString()}
+                        </div>
                     </div>
 
                     <DropdownMenu>
@@ -407,7 +432,7 @@ export default function TransactionsPage() {
       <Footer />
 
       {/* Add Transaction Modal */}
-      <AddTransactionModal
+      <AddUnifiedTransactionModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSuccess={handleSaveTransaction}
@@ -415,7 +440,7 @@ export default function TransactionsPage() {
 
       {/* Edit Transaction Modal */}
       {editingTransaction && (
-        <AddTransactionModal
+        <AddUnifiedTransactionModal
           isOpen={isEditModalOpen}
           onClose={() => {
             setIsEditModalOpen(false)

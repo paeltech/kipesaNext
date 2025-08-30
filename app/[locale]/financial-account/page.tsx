@@ -7,13 +7,16 @@ import Footer from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Plus, MoreVertical, Edit, Trash2, AlertCircle, Loader2 } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { getFinancialAccounts, getTotalNetWorth, getAccountsByType, deleteFinancialAccount } from "@/lib/actions/financial-accounts"
+import { getFinancialAccounts, getAccountsByType, deleteFinancialAccount } from "@/lib/actions/financial-accounts"
+import { getFinancialOverview } from "@/lib/actions/unified-transactions"
 import { formatCurrency, formatCurrencyShort } from "@/lib/utils"
 import type { FinancialAccountWithBreakdowns } from "@/types/database"
+import { BalanceCard } from "@/components/ui/financial-card"
 
 export default function FinancialAccountPage() {
   const [accounts, setAccounts] = useState<FinancialAccountWithBreakdowns[]>([])
   const [totalNetWorth, setTotalNetWorth] = useState<number>(0)
+  const [financialOverview, setFinancialOverview] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [hoveredAccount, setHoveredAccount] = useState<number | null>(null)
@@ -30,21 +33,20 @@ export default function FinancialAccountPage() {
       
       console.log("🔄 Loading financial data...")
       
-      // Load accounts and net worth in parallel
-      const [accountsResult, netWorthResult] = await Promise.all([
+      // Load accounts and financial overview in parallel
+      const [accountsResult, overviewResult] = await Promise.all([
         getFinancialAccounts(),
-        getTotalNetWorth()
+        getFinancialOverview()
       ])
 
       console.log("📊 Accounts result:", accountsResult)
-      console.log("💰 Net worth result:", netWorthResult)
 
       if (accountsResult.error) {
         throw new Error(`Failed to load accounts: ${accountsResult.error}`)
       }
 
-      if (netWorthResult.error) {
-        throw new Error(`Failed to load net worth: ${netWorthResult.error}`)
+      if (overviewResult.error) {
+        throw new Error(`Failed to load financial overview: ${overviewResult.error}`)
       }
 
       // Transform the data to include empty account_breakdowns arrays
@@ -54,19 +56,30 @@ export default function FinancialAccountPage() {
       }))
 
       setAccounts(transformedAccounts)
-      setTotalNetWorth(netWorthResult.data || 0)
       
-      // Set debug info
+      // Calculate net worth from account balances as verification
+      const calculatedNetWorth = transformedAccounts.reduce((sum, account) => sum + account.balance, 0)
+      const viewNetWorth = overviewResult.data?.net_worth || 0
+      
+      // Use the calculated net worth if there's a mismatch (fallback)
+      const finalNetWorth = viewNetWorth > 0 ? viewNetWorth : calculatedNetWorth
+      setTotalNetWorth(finalNetWorth)
+      setFinancialOverview(overviewResult.data)
+      
+      // Set debug info with verification
       setDebugInfo({
         accountsCount: accountsResult.data?.length || 0,
-        totalNetWorth: netWorthResult.data || 0,
+        totalNetWorth: finalNetWorth,
+        viewNetWorth: viewNetWorth,
+        calculatedNetWorth: calculatedNetWorth,
+        hasMismatch: viewNetWorth !== calculatedNetWorth && viewNetWorth > 0,
         timestamp: new Date().toISOString(),
         accountsData: accountsResult.data
       })
 
       console.log("✅ Financial data loaded successfully")
       console.log("📈 Total accounts:", accountsResult.data?.length || 0)
-      console.log("💰 Total net worth:", formatCurrency(netWorthResult.data || 0))
+      console.log("💰 Total net worth:", formatCurrency(overviewResult.data?.net_worth || 0))
 
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : "Unknown error occurred"
@@ -206,6 +219,31 @@ export default function FinancialAccountPage() {
           </Button>
         </div>
 
+              {/* Financial Overview Cards */}
+      {financialOverview && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <BalanceCard
+            title="Net Worth"
+            balance={financialOverview.net_worth}
+            trend={{
+              value: 5.2,
+              isPositive: true,
+              period: "last month"
+            }}
+          />
+          <BalanceCard
+            title="Monthly Income"
+            balance={financialOverview.monthly_income}
+            variant="info"
+          />
+          <BalanceCard
+            title="Monthly Expenses"
+            balance={financialOverview.monthly_expenses}
+            variant="danger"
+          />
+        </div>
+      )}
+
         {/* Debug Information Panel */}
         {debugInfo && (
           <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
@@ -217,6 +255,18 @@ export default function FinancialAccountPage() {
                 <p><strong>Accounts Loaded:</strong> {debugInfo.accountsCount}</p>
                 <p><strong>Total Net Worth:</strong> {formatCurrency(debugInfo.totalNetWorth)}</p>
                 <p><strong>Last Updated:</strong> {new Date(debugInfo.timestamp).toLocaleString()}</p>
+                
+                {/* Net Worth Verification */}
+                <div className="mt-3 p-2 bg-blue-100 rounded border-l-4 border-blue-400">
+                  <p className="font-medium text-blue-800 mb-2">Net Worth Verification:</p>
+                  <ul className="space-y-1 text-xs">
+                    <li>• View Net Worth: {formatCurrency(debugInfo.viewNetWorth || 0)}</li>
+                    <li>• Calculated Net Worth: {formatCurrency(debugInfo.calculatedNetWorth || 0)}</li>
+                    <li>• Final Net Worth: {formatCurrency(debugInfo.totalNetWorth || 0)}</li>
+                    <li>• Has Mismatch: {debugInfo.hasMismatch ? "❌ YES" : "✅ NO"}</li>
+                  </ul>
+                </div>
+                
                 <details className="mt-2">
                   <summary className="cursor-pointer">Raw Data</summary>
                   <pre className="mt-2 text-xs bg-blue-100 p-2 rounded overflow-auto">

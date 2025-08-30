@@ -13,8 +13,9 @@ import { Button } from "@/components/ui/button"
 import { Plus, Building2, CreditCard, Wallet, PiggyBank, AlertCircle, Loader2 } from "lucide-react"
 import { getBudgetSummary } from "@/lib/actions/budgets"
 import { getTotalExpectedIncome, getIncomeSources } from "@/lib/actions/income-sources"
-import { getTotalExpenses } from "@/lib/actions/expenses"
+import { getUnifiedTransactionSummary } from "@/lib/actions/unified-transactions"
 import { formatCurrency, getCurrentMonth, getPreviousMonth } from "@/lib/utils"
+import { BalanceCard, BudgetCard } from "@/components/ui/financial-card"
 
 export default function BudgetCenter() {
   const [globalFilter, setGlobalFilter] = useState<string>("current")
@@ -51,7 +52,7 @@ export default function BudgetCenter() {
       const [budgetResult, incomeResult, expenseResult, incomeSourcesResult] = await Promise.all([
         getBudgetSummary(targetMonth),
         getTotalExpectedIncome(),
-        getTotalExpenses(targetMonth),
+        getUnifiedTransactionSummary(targetMonth),
         getIncomeSources()
       ])
 
@@ -84,7 +85,7 @@ export default function BudgetCenter() {
 
       setBudgetData(budgetResult.data)
       setIncomeData(totalIncomeWithOneOff)
-      setExpenseData(expenseResult.data)
+      setExpenseData(expenseResult.data?.total_expenses || 0)
       
       // Set debug info
       setDebugInfo({
