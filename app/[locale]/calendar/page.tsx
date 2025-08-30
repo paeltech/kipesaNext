@@ -258,7 +258,7 @@ export default function CalendarPage() {
                 <p><strong>Total Events:</strong> {debugInfo.eventsCount}</p>
                 <p><strong>Upcoming Events:</strong> {debugInfo.upcomingCount}</p>
                 <p><strong>Past Events:</strong> {debugInfo.pastCount}</p>
-                <p><strong>Today's Events:</strong> {debugInfo.todayCount}</p>
+                <p><strong>Today&apos;s Events:</strong> {debugInfo.todayCount}</p>
                 <p><strong>Last Updated:</strong> {new Date(debugInfo.timestamp).toLocaleString()}</p>
                 <details className="mt-2">
                   <summary className="cursor-pointer">Raw Data</summary>

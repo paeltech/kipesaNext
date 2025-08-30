@@ -96,8 +96,8 @@ export function Footer() {
               Kipesa strives to help you make smarter financial decisions. While we adhere to strict editorial
               integrity, this site may contain references to products from our partners. The content on this page is
               accurate as of the posting date; however, some of the offers mentioned may have expired. Terms apply to
-              the offers listed on this page. Any opinions, analyses, reviews or recommendations expressed in this
-              article are those of the author's alone, and have not been reviewed, approved or otherwise endorsed by any
+              the offers listed on this page.               Any opinions, analyses, reviews or recommendations expressed in this
+              article are those of the author&apos;s alone, and have not been reviewed, approved or otherwise endorsed by any
               individual.
             </p>
           </div>

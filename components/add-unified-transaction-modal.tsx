@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { createUnifiedTransaction, updateUnifiedTransaction, UnifiedTransactionWithRelations } from "@/lib/actions/unified-transactions"
-import { getMonthlyBudgets } from "@/lib/actions/budgets"
-import { getFinancialAccounts } from "@/lib/actions/financial-accounts"
+import { getMonthlyBudgets, type MonthlyBudget } from "@/lib/actions/budgets"
+import { getFinancialAccounts, type FinancialAccount } from "@/lib/actions/financial-accounts"
 import { toast } from "sonner"
 import { formatCurrency } from "@/lib/utils"
 import { 
@@ -33,11 +33,7 @@ interface Budget {
   budgeted_amount: number
 }
 
-interface FinancialAccount {
-  id: string
-  account_name: string
-  account_type: string
-}
+// Using imported FinancialAccount type from financial-accounts actions
 
 export default function AddUnifiedTransactionModal({ 
   isOpen, 
@@ -58,7 +54,7 @@ export default function AddUnifiedTransactionModal({
     account_id: "no-account",
     related_bill_id: ""
   })
-  const [budgets, setBudgets] = useState<Budget[]>([])
+  const [budgets, setBudgets] = useState<MonthlyBudget[]>([])
   const [accounts, setAccounts] = useState<FinancialAccount[]>([])
   const [loading, setLoading] = useState(false)
   const [isEditMode, setIsEditMode] = useState(false)
@@ -123,19 +119,33 @@ export default function AddUnifiedTransactionModal({
         const sampleBudgets = [
           {
             id: "sample-budget-1",
+            user_id: "sample-user-1",
             budget_month: "2025-01",
-            category: "needs",
+            category: "needs" as const,
             subcategory: "Food",
             budgeted_amount: 50000,
-            actual_spent: 25000
+            actual_spent: 25000,
+            remaining_amount: 25000,
+            currency: "TZS",
+            is_active: true,
+            last_updated: new Date().toISOString(),
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
           },
           {
-            id: "sample-budget-2", 
+            id: "sample-budget-2",
+            user_id: "sample-user-1", 
             budget_month: "2025-01",
-            category: "wants",
+            category: "wants" as const,
             subcategory: "Entertainment",
             budgeted_amount: 20000,
-            actual_spent: 15000
+            actual_spent: 15000,
+            remaining_amount: 5000,
+            currency: "TZS",
+            is_active: true,
+            last_updated: new Date().toISOString(),
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
           }
         ]
         setBudgets(sampleBudgets)
@@ -152,15 +162,27 @@ export default function AddUnifiedTransactionModal({
         const sampleAccounts = [
           {
             id: "sample-account-1",
+            user_id: "sample-user-1",
             account_name: "Main Bank Account",
-            account_type: "bank",
-            balance: 150000
+            account_type: "bank" as const,
+            bank_name: "Sample Bank",
+            account_number: "1234567890",
+            balance: 150000,
+            currency: "TZS",
+            is_active: true,
+            created_at: new Date().toISOString()
           },
           {
             id: "sample-account-2",
+            user_id: "sample-user-1",
             account_name: "Mobile Money",
-            account_type: "mobile_money", 
-            balance: 75000
+            account_type: "mobile_money" as const,
+            bank_name: null,
+            account_number: null,
+            balance: 75000,
+            currency: "TZS",
+            is_active: true,
+            created_at: new Date().toISOString()
           }
         ]
         setAccounts(sampleAccounts)

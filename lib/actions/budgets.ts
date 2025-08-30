@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
 import type { Database } from "@/types/database"
 
-type MonthlyBudget = Database["public"]["Tables"]["monthly_budgets"]["Row"]
+export type MonthlyBudget = Database["public"]["Tables"]["monthly_budgets"]["Row"]
 type MonthlyBudgetInsert = Database["public"]["Tables"]["monthly_budgets"]["Insert"]
 type MonthlyBudgetUpdate = Database["public"]["Tables"]["monthly_budgets"]["Update"]
 type BudgetTracking = Database["public"]["Tables"]["budget_tracking"]["Row"]

@@ -16,7 +16,7 @@ export default function VerifyCodePage() {
             <MessageSquare className="h-8 w-8 text-kipesa-green" />
           </div>
           <h1 className="text-2xl font-semibold text-gray-900 mb-2">Enter verification code</h1>
-          <p className="text-gray-600 text-sm">Please check SMS we've sent you a OTP to reset your password</p>
+          <p className="text-gray-600 text-sm">Please check SMS we&apos;ve sent you a OTP to reset your password</p>
         </div>
 
         <form className="space-y-6">

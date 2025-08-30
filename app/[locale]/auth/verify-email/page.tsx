@@ -12,7 +12,7 @@ export default function VerifyEmailPage() {
           </div>
           <h1 className="text-2xl font-semibold text-gray-900 mb-2">Check your email</h1>
           <p className="text-gray-600">
-            We've sent a verification link to your email address. Please click the link to verify your account.
+            We&apos;ve sent a verification link to your email address. Please click the link to verify your account.
           </p>
         </div>
 
@@ -22,7 +22,7 @@ export default function VerifyEmailPage() {
           </Button>
 
           <p className="text-sm text-gray-600">
-            Didn't receive the email? Check your spam folder or{" "}
+            Didn&apos;t receive the email? Check your spam folder or{" "}
             <button className="text-kipesa-green hover:underline">resend verification email</button>
           </p>
         </div>

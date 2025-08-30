@@ -151,12 +151,11 @@ export function PieChart({
         arcLabelsSkipAngle={10}
         arcLabelsTextColor={showLabels ? '#ffffff' : 'transparent'}
         arcLabelsRadiusOffset={0.5}
-        arcLabelsThickness={2}
-        arcLabelsTextOffset={6}
+        arcLinkLabelsTextOffset={6}
         arcLabelsComponent={({ datum, style }) => (
           <text
-            x={style.x}
-            y={style.y}
+            x={0}
+            y={0}
             textAnchor="middle"
             dominantBaseline="central"
             style={{
@@ -264,8 +263,6 @@ export function BarChart({
         labelSkipHeight={12}
         labelTextColor={{ from: 'color', modifiers: [['darker', 1.6]] }}
         animate={true}
-        motionStiffness={90}
-        motionDamping={15}
         theme={chartTheme}
       />
     </ChartContainer>

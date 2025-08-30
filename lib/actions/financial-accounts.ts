@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
 import type { Database } from "@/types/database"
 
-type FinancialAccount = Database["public"]["Tables"]["financial_accounts"]["Row"]
+export type FinancialAccount = Database["public"]["Tables"]["financial_accounts"]["Row"]
 type FinancialAccountInsert = Database["public"]["Tables"]["financial_accounts"]["Insert"]
 type FinancialAccountUpdate = Database["public"]["Tables"]["financial_accounts"]["Update"]
 type AccountBreakdown = Database["public"]["Tables"]["account_breakdowns"]["Row"]

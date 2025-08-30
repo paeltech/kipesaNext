@@ -230,7 +230,7 @@ export default function Dashboard() {
             <h1 className="text-3xl font-bold tracking-tight">
               Welcome <span className="text-primary">{getUserName()}</span>,
             </h1>
-            <p className="text-muted-foreground mt-1">Here's your financial overview for {selectedMonth ? getMonthOptions().find(m => m.value === selectedMonth)?.label : 'this month'}</p>
+            <p className="text-muted-foreground mt-1">Here&apos;s your financial overview for {selectedMonth ? getMonthOptions().find(m => m.value === selectedMonth)?.label : 'this month'}</p>
           </div>
           <div className="flex items-center space-x-3">
             <Select value={selectedMonth} onValueChange={setSelectedMonth}>

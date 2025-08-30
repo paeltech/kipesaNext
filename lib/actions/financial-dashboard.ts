@@ -277,7 +277,7 @@ export async function getFinancialInsights(): Promise<{ success: boolean; error:
       } : null,
       budgetWarnings: budgetAnalysis.filter(b => b.status === "over" || b.status === "warning"),
       savingsOpportunity: Object.values(categorySpending).reduce((sum, amount) => sum + amount, 0) * 0.1, // 10% savings potential
-      recommendations: []
+      recommendations: [] as string[]
     }
 
     // Add recommendations based on analysis

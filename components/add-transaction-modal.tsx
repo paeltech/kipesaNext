@@ -90,11 +90,11 @@ export default function AddTransactionModal({ isOpen, onClose, onSuccess, transa
         getFinancialAccounts()
       ])
 
-      if (budgetsResult.success) {
+      if (budgetsResult.data && !budgetsResult.error) {
         setBudgets(budgetsResult.data || [])
       }
 
-      if (accountsResult.success) {
+      if (accountsResult.data && !accountsResult.error) {
         setAccounts(accountsResult.data || [])
       }
     } catch (error) {
