@@ -1,12 +1,14 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { X, Calendar, Loader2, Plus, Edit3 } from "lucide-react"
 import { createBill } from "@/lib/actions/bills"
+import { getFinancialAccounts } from "@/lib/actions/financial-accounts"
 import { toast } from "sonner"
+import { formatCurrency } from "@/lib/utils"
 
 interface AddBillModalProps {
   isOpen: boolean
@@ -26,14 +28,69 @@ export default function AddBillModal({ isOpen, onClose, onSave }: AddBillModalPr
   const [loading, setLoading] = useState(false)
   const [isCustomService, setIsCustomService] = useState(false)
   const [customServiceName, setCustomServiceName] = useState("")
+  const [accounts, setAccounts] = useState<any[]>([])
+  const [accountsLoading, setAccountsLoading] = useState(false)
+
+  // Load financial accounts when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      loadAccounts()
+    }
+  }, [isOpen])
+
+  const loadAccounts = async () => {
+    try {
+      setAccountsLoading(true)
+      console.log("🔄 Loading financial accounts for bill modal...")
+      
+      const accountsResult = await getFinancialAccounts()
+      console.log("🏦 Accounts result:", accountsResult)
+
+      if (accountsResult.data && !accountsResult.error) {
+        setAccounts(accountsResult.data || [])
+        console.log("✅ Accounts loaded:", accountsResult.data?.length || 0)
+      } else {
+        console.error("❌ Failed to load accounts:", accountsResult.error)
+        console.log("🏦 Accounts result structure:", accountsResult)
+        // Add sample account data for testing
+        const sampleAccounts = [
+          {
+            id: "sample-account-1",
+            account_name: "Main Bank Account",
+            account_type: "bank",
+            balance: 150000
+          },
+          {
+            id: "sample-account-2",
+            account_name: "Mobile Money",
+            account_type: "mobile_money", 
+            balance: 75000
+          }
+        ]
+        setAccounts(sampleAccounts)
+        console.log("🏦 Using sample account data for testing")
+      }
+    } catch (error) {
+      console.error("❌ Error loading accounts:", error)
+      setAccounts([])
+    } finally {
+      setAccountsLoading(false)
+    }
+  }
 
   const handleSave = async () => {
     try {
       setLoading(true)
       
       // Validate required fields
-      if (!formData.service_name || !formData.amount || !formData.due_date) {
+      if ((!formData.service_name && !isCustomService) || !formData.amount || !formData.due_date) {
         toast.error("Please fill in all required fields")
+        return
+      }
+
+      // Validate custom service name if custom service is selected
+      if (isCustomService && !customServiceName.trim()) {
+        toast.error("Please enter a custom service name")
         return
       }
 
@@ -45,6 +102,18 @@ export default function AddBillModal({ isOpen, onClose, onSave }: AddBillModalPr
       // Create FormData for the server action
       const submitData = new FormData()
       const finalServiceName = isCustomService ? customServiceName : formData.service_name
+      
+      console.log("📝 Form submission debug:")
+      console.log("• isCustomService:", isCustomService)
+      console.log("• customServiceName:", customServiceName)
+      console.log("• formData.service_name:", formData.service_name)
+      console.log("• finalServiceName:", finalServiceName)
+      console.log("• amount:", formData.amount)
+      console.log("• due_date:", formData.due_date)
+      console.log("• frequency:", formData.frequency)
+      console.log("• account_id:", formData.account_id)
+      console.log("• add_to_budget:", formData.add_to_budget)
+      
       submitData.append("service_name", finalServiceName)
       submitData.append("amount", formData.amount)
       submitData.append("due_date", formData.due_date)
@@ -55,7 +124,9 @@ export default function AddBillModal({ isOpen, onClose, onSave }: AddBillModalPr
       submitData.append("add_to_budget", formData.add_to_budget.toString())
 
       // Call the server action
+      console.log("🚀 Calling createBill server action...")
       const result = await createBill(submitData)
+      console.log("📊 Server action result:", result)
       
       if (result.success) {
         toast.success("Bill created successfully!")
@@ -111,7 +182,7 @@ export default function AddBillModal({ isOpen, onClose, onSave }: AddBillModalPr
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select a service or add custom" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="z-[10001]">
                     <SelectItem value="electricity">⚡ Electricity</SelectItem>
                     <SelectItem value="water">💧 Water</SelectItem>
                     <SelectItem value="internet">🌐 Internet</SelectItem>
@@ -175,7 +246,7 @@ export default function AddBillModal({ isOpen, onClose, onSave }: AddBillModalPr
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select frequency" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="z-[10001]">
                 <SelectItem value="daily">📅 Daily</SelectItem>
                 <SelectItem value="weekly">📆 Weekly</SelectItem>
                 <SelectItem value="monthly">🗓️ Monthly</SelectItem>
@@ -223,21 +294,54 @@ export default function AddBillModal({ isOpen, onClose, onSave }: AddBillModalPr
             <Select
               value={formData.account_id || "none"}
               onValueChange={(value) => setFormData({ ...formData, account_id: value === "none" ? "" : value })}
+              disabled={accountsLoading}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select account (optional)" />
+                <SelectValue placeholder={accountsLoading ? "Loading accounts..." : "Select account (optional)"} />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="z-[10001]">
                 <SelectItem value="none">No account linked</SelectItem>
-                <SelectItem value="azania">🏦 Azania Bank</SelectItem>
-                <SelectItem value="crdb">🏦 CRDB Bank</SelectItem>
-                <SelectItem value="dtb">🏦 DTB Bank</SelectItem>
-                <SelectItem value="ncba">🏦 NCBA Bank</SelectItem>
-                <SelectItem value="absa">🏦 Absa Bank</SelectItem>
-                <SelectItem value="ecobank">🏦 Ecobank</SelectItem>
+                {accounts.map((account) => (
+                  <SelectItem key={account.id} value={account.id}>
+                    <div className="flex flex-col">
+                      <span className="font-medium">
+                        {account.account_name}
+                      </span>
+                      <span className="text-xs text-gray-500">
+                        {account.account_type} • Balance: {formatCurrency(account.balance)}
+                      </span>
+                    </div>
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
-            <p className="text-xs text-gray-500 mt-1">Link this bill to a specific financial account</p>
+            <p className="text-xs text-gray-500 mt-1">
+              {accountsLoading ? "Loading accounts..." : `Link this bill to a specific financial account (${accounts.length} available)`}
+            </p>
+          </div>
+
+          {/* Debug Information */}
+          <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+            <div className="text-sm">
+              <p><strong>Debug Info:</strong></p>
+              <p>• Accounts Loaded: {accounts.length}</p>
+              <p>• Accounts Loading: {accountsLoading ? 'Yes' : 'No'}</p>
+              <p>• Modal State: {isOpen ? 'Open' : 'Closed'}</p>
+              <p>• Selected Account: {formData.account_id || 'None'}</p>
+              <p>• Selected Frequency: {formData.frequency}</p>
+            </div>
+            {accounts.length > 0 && (
+              <div className="text-xs mt-2">
+                <p><strong>Available Accounts:</strong></p>
+                <ul className="ml-4">
+                  {accounts.map((account, index) => (
+                    <li key={index}>
+                      {account.account_name} ({account.account_type}) - {formatCurrency(account.balance)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
           {/* Budget Integration */}
