@@ -97,6 +97,7 @@ export default function Header() {
       href: `/${locale}/budget-center`,
       active: pathname === `/${locale}/budget-center` || pathname.startsWith(`/${locale}/budget-center/`),
     },
+    { name: t('navigation.transactions'), href: `/${locale}/transactions`, active: pathname === `/${locale}/transactions` },
     { name: t('navigation.calendar'), href: `/${locale}/calendar`, active: pathname === `/${locale}/calendar` },
   ]
 

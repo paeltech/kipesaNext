@@ -41,6 +41,7 @@
     "financialAccount": "Financial Account",
     "billCentre": "Bill Centre",
     "budgetCenter": "Budget Center",
+    "transactions": "Transactions",
     "calendar": "Calendar",
     "expectedIncome": "Expected Income",
     "expectedSpend": "Expected Spend"

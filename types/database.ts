@@ -231,6 +231,59 @@ export interface Database {
           last_calculated?: string
         }
       }
+      transactions: {
+        Row: {
+          id: string
+          user_id: string
+          transaction_name: string
+          amount: number
+          transaction_type: "income" | "expense" | "transfer"
+          category: string | null
+          subcategory: string | null
+          transaction_date: string
+          description: string | null
+          budget_id: string | null
+          account_id: string | null
+          is_budgeted: boolean
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          transaction_name: string
+          amount: number
+          transaction_type: "income" | "expense" | "transfer"
+          category?: string | null
+          subcategory?: string | null
+          transaction_date: string
+          description?: string | null
+          budget_id?: string | null
+          account_id?: string | null
+          is_budgeted?: boolean
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          transaction_name?: string
+          amount?: number
+          transaction_type?: "income" | "expense" | "transfer"
+          category?: string | null
+          subcategory?: string | null
+          transaction_date?: string
+          description?: string | null
+          budget_id?: string | null
+          account_id?: string | null
+          is_budgeted?: boolean
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+      }
       expenses: {
         Row: {
           id: string

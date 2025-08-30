@@ -41,9 +41,10 @@
     "financialAccount": "Akaunti ya Fedha",
     "billCentre": "Kituo cha Bili",
     "budgetCenter": "Kituo cha Bajeti",
+    "transactions": "Miamala",
     "calendar": "Kalenda",
     "expectedIncome": "Mapato Yanayotarajiwa",
-    "expectedSpend": "Gharama Zinazotarajiwa"
+    "expectedSpend": "Matumizi Yanayotarajiwa"
   },
   "dashboard": {
     "title": "Karibu {name},",
