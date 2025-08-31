@@ -1,346 +1,346 @@
-[06:01:00.286] Running build in Washington, D.C., USA (East) – iad1
-[06:01:00.287] Build machine configuration: 2 cores, 8 GB
-[06:01:00.324] Cloning github.com/kipesaltd/kipesaNext (Branch: main, Commit: 8730cdd)
-[06:01:00.332] Skipping build cache, deployment was triggered without cache.
-[06:01:01.155] Cloning completed: 831.000ms
-[06:01:01.565] Running "vercel build"
-[06:01:01.983] Vercel CLI 46.1.0
-[06:01:02.336] Running "install" command: `npm install --legacy-peer-deps`...
-[06:01:21.261] 
-[06:01:21.261] added 557 packages, and audited 558 packages in 19s
-[06:01:21.262] 
-[06:01:21.262] 158 packages are looking for funding
-[06:01:21.262]   run `npm fund` for details
-[06:01:21.315] 
-[06:01:21.316] 3 vulnerabilities (2 low, 1 moderate)
-[06:01:21.316] 
-[06:01:21.316] To address all issues (including breaking changes), run:
-[06:01:21.317]   npm audit fix --force
-[06:01:21.317] 
-[06:01:21.317] Run `npm audit` for details.
-[06:01:21.376] Detected Next.js version: 15.2.4
-[06:01:21.377] Running "npm run build"
-[06:01:21.491] 
-[06:01:21.492] > my-v0-project@0.1.0 build
-[06:01:21.492] > next build
-[06:01:21.492] 
-[06:01:22.110] Attention: Next.js now collects completely anonymous telemetry regarding usage.
-[06:01:22.111] This information is used to shape Next.js' roadmap and prioritize features.
-[06:01:22.111] You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-[06:01:22.111] https://nextjs.org/telemetry
-[06:01:22.111] 
-[06:01:22.172]    ▲ Next.js 15.2.4
-[06:01:22.172] 
-[06:01:22.239]    Creating an optimized production build ...
-[06:01:58.179]  ✓ Compiled successfully
-[06:01:58.185]    Linting and checking validity of types ...
-[06:02:08.429] 
-[06:02:08.430] Failed to compile.
-[06:02:08.436] 
-[06:02:08.436] ./app/[locale]/auth/email-sent/page.tsx
-[06:02:08.436] 3:8  Warning: 'Header' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.436] 4:8  Warning: 'SearchHero' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.436] 5:8  Warning: 'Footer' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.436] 7:10  Warning: 'Mail' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.436] 7:29  Warning: 'ArrowLeft' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.437] 24:40  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
-[06:02:08.437] 
-[06:02:08.437] ./app/[locale]/auth/forgot-password/page.tsx
-[06:02:08.437] 41:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.437] 
-[06:02:08.437] ./app/[locale]/auth/login/page.tsx
-[06:02:08.437] 37:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.437] 154:16  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
-[06:02:08.437] 
-[06:02:08.437] ./app/[locale]/auth/reset-password/page.tsx
-[06:02:08.437] 44:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.437] 
-[06:02:08.438] ./app/[locale]/auth/signup/page.tsx
-[06:02:08.438] 60:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.438] 
-[06:02:08.438] ./app/[locale]/auth/verify-code/page.tsx
-[06:02:08.438] 19:67  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
-[06:02:08.438] 
-[06:02:08.438] ./app/[locale]/auth/verify-email/page.tsx
-[06:02:08.438] 15:15  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
-[06:02:08.438] 25:17  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
-[06:02:08.438] 
-[06:02:08.438] ./app/[locale]/bill-centre/page.tsx
-[06:02:08.438] 282:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-[06:02:08.438] 
-[06:02:08.438] ./app/[locale]/budget-center/expected-income/page.tsx
-[06:02:08.438] 34:6  Warning: React Hook useEffect has a missing dependency: 'loadIncomeData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
-[06:02:08.438] 98:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.438] 123:17  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.439] 220:25  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.439] 435:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-[06:02:08.439] 555:42  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.439] 
-[06:02:08.439] ./app/[locale]/budget-center/expected-spend/page.tsx
-[06:02:08.439] 24:10  Warning: 'budgetSummary' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.439] 24:54  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.439] 35:6  Warning: React Hook useEffect has a missing dependency: 'loadBudgetData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
-[06:02:08.439] 84:49  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.439] 344:63  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.439] 353:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-[06:02:08.439] 385:63  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.440] 394:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-[06:02:08.440] 425:65  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.440] 434:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-[06:02:08.440] 464:71  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.440] 473:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-[06:02:08.440] 553:42  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.440] 
-[06:02:08.440] ./app/[locale]/budget-center/page.tsx
-[06:02:08.440] 18:10  Warning: 'BalanceCard' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.440] 18:23  Warning: 'BudgetCard' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.440] 22:48  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.441] 23:48  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.441] 24:50  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.441] 27:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.441] 31:6  Warning: React Hook useEffect has a missing dependency: 'loadBudgetData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
-[06:02:08.446] 78:72  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.446] 82:72  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.446] 98:92  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.447] 126:9  Warning: 'getMonthOptions' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.447] 
-[06:02:08.447] ./app/[locale]/calendar/page.tsx
-[06:02:08.448] 10:29  Warning: 'getEventsByDate' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.448] 10:46  Warning: 'getUpcomingEvents' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.450] 11:22  Warning: 'formatDateShort' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.450] 21:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.450] 77:45  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.451] 261:33  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
-[06:02:08.451] 
-[06:02:08.451] ./app/[locale]/financial-account/page.tsx
-[06:02:08.451] 10:32  Warning: 'getAccountsByType' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.451] 10:51  Warning: 'deleteFinancialAccount' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.451] 12:26  Warning: 'formatCurrencyShort' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.451] 19:62  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.451] 23:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.453] 372:54  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.453] 
-[06:02:08.453] ./app/[locale]/layout.tsx
-[06:02:08.453] 28:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.454] 
-[06:02:08.454] ./app/[locale]/page.tsx
-[06:02:08.454] 29:9  Warning: 't' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.454] 42:28  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.454] 48:6  Warning: React Hook useEffect has a missing dependency: 'loadDashboardData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
-[06:02:08.454] 233:59  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
-[06:02:08.466] 
-[06:02:08.466] ./app/[locale]/transactions/page.tsx
-[06:02:08.466] 18:3  Warning: 'SpendingTrendChart' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.466] 26:42  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.466] 42:6  Warning: React Hook useEffect has a missing dependency: 'loadTransactionData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
-[06:02:08.467] 304:59  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.467] 313:58  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.467] 
-[06:02:08.467] ./app/layout.tsx
-[06:02:08.467] 1:10  Warning: 'defaultLocale' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.467] 
-[06:02:08.467] ./components/account-item.tsx
-[06:02:08.467] 15:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-[06:02:08.471] 
-[06:02:08.471] ./components/add-bill-modal.tsx
-[06:02:08.471] 14:22  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.471] 
-[06:02:08.471] ./components/add-event-modal.tsx
-[06:02:08.471] 10:23  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.471] 
-[06:02:08.472] ./components/add-expense-modal.tsx
-[06:02:08.472] 5:13  Warning: 'Calendar' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.472] 11:25  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.472] 90:9  Warning: 'getCurrentMonth' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.472] 
-[06:02:08.472] ./components/add-income-modal.tsx
-[06:02:08.472] 5:13  Warning: 'Calendar' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.472] 11:24  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.472] 
-[06:02:08.472] ./components/add-transaction-modal.tsx
-[06:02:08.472] 9:22  Warning: 'Plus' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.472] 9:28  Warning: 'Minus' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.477] 19:23  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.478] 
-[06:02:08.478] ./components/add-unified-transaction-modal.tsx
-[06:02:08.478] 18:3  Warning: 'FormFieldGroup' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.478] 
-[06:02:08.478] ./components/budget-vs-spend-chart.tsx
-[06:02:08.478] 4:10  Warning: 'Select' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.485] 4:18  Warning: 'SelectContent' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.485] 4:33  Warning: 'SelectItem' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.485] 4:45  Warning: 'SelectTrigger' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.485] 4:60  Warning: 'SelectValue' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.486] 45:46  Warning: 'budgetedAmount' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.486] 45:62  Warning: 'actualSpent' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.486] 45:75  Warning: 'month' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.486] 
-[06:02:08.486] ./components/enhanced-budget-chart.tsx
-[06:02:08.486] 20:10  Warning: 'budgetSummary' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.486] 20:54  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.486] 72:6  Warning: React Hook useEffect has a missing dependency: 'loadBudgetData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
-[06:02:08.486] 212:34  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.486] 
-[06:02:08.486] ./components/footer.tsx
-[06:02:08.486] 100:46  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
-[06:02:08.487] 
-[06:02:08.487] ./components/header.tsx
-[06:02:08.487] 6:10  Warning: 'ChevronDown' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.487] 
-[06:02:08.487] ./components/language-switcher.tsx
-[06:02:08.487] 5:10  Warning: 'Button' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.487] 
-[06:02:08.487] ./components/payment-calendar.tsx
-[06:02:08.487] 22:52  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.487] 37:6  Warning: React Hook useEffect has a missing dependency: 'generateCalendarDays'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
-[06:02:08.487] 
-[06:02:08.487] ./components/spending-chart.tsx
-[06:02:08.487] 4:10  Warning: 'Select' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.487] 4:18  Warning: 'SelectContent' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 4:33  Warning: 'SelectItem' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 4:45  Warning: 'SelectTrigger' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 4:60  Warning: 'SelectValue' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 18:43  Warning: 'selectedMonth' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 18:58  Warning: 'onMonthChange' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 19:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.488] 95:50  Warning: 'innerRadius' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 95:85  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 95:94  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.488] 
-[06:02:08.488] ./components/ui/financial-card.tsx
-[06:02:08.488] 108:3  Warning: 'trend' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.488] 
-[06:02:08.488] ./components/ui/textarea.tsx
-[06:02:08.489] 5:18  Error: An interface declaring no members is equivalent to its supertype.  @typescript-eslint/no-empty-object-type
-[06:02:08.489] 
-[06:02:08.489] ./lib/actions/bills.ts
-[06:02:08.489] 43:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 74:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 113:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 158:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 190:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 219:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 254:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 289:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 316:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.489] 345:66  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.490] 409:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 
-[06:02:08.490] ./lib/actions/budgets.ts
-[06:02:08.490] 10:6  Warning: 'BudgetTracking' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 52:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 83:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 132:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 186:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 215:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 220:72  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.490] 314:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 348:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 
-[06:02:08.490] ./lib/actions/calendar-events.ts
-[06:02:08.490] 48:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 79:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 114:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 155:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 183:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 214:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.490] 245:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 280:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 328:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 
-[06:02:08.491] ./lib/actions/expenses.ts
-[06:02:08.491] 63:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 101:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 168:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 241:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 271:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 312:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 353:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 
-[06:02:08.491] ./lib/actions/financial-accounts.ts
-[06:02:08.491] 10:6  Warning: 'AccountBreakdown' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 38:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 69:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 104:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.491] 115:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.491] 159:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.491] 170:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 198:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 226:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 258:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 
-[06:02:08.492] ./lib/actions/financial-dashboard.ts
-[06:02:08.492] 4:10  Warning: 'revalidatePath' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 73:7  Warning: 'overviewResult' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 219:104  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.492] 
-[06:02:08.492] ./lib/actions/income-sources.ts
-[06:02:08.492] 10:6  Warning: 'IncomeBreakdown' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 38:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 69:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.492] 147:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.492] 208:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.492] 220:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.493] 249:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.493] 282:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.493] 309:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.493] 
-[06:02:08.493] ./lib/actions/transactions.ts
-[06:02:08.493] 27:119  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.493] 159:119  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.493] 202:33  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.493] 
-[06:02:08.493] ./lib/actions/unified-transactions.ts
-[06:02:08.493] 23:13  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.493] 45:126  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.493] 197:126  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.493] 240:33  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.493] 
-[06:02:08.493] ./lib/actions/user-profile.ts
-[06:02:08.493] 32:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.494] 70:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.494] 99:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.494] 126:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.494] 153:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.494] 178:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.494] 204:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.495] 
-[06:02:08.495] ./lib/auth/actions.ts
-[06:02:08.495] 148:19  Warning: 'tableData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.495] 167:21  Warning: 'serviceData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.495] 189:21  Warning: 'functionData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.495] 211:16  Warning: 'err' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.495] 218:19  Warning: 'authData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.495] 
-[06:02:08.495] ./lib/debug/supabase-debug.ts
-[06:02:08.498] 71:66  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.498] 99:41  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.498] 150:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.498] 
-[06:02:08.498] ./lib/security/validation.ts
-[06:02:08.498] 20:11  Warning: 'now' is assigned a value but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.498] 
-[06:02:08.498] ./lib/supabase/middleware.ts
-[06:02:08.498] 19:53  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.499] 22:41  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.499] 33:12  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.499] 
-[06:02:08.499] ./lib/supabase/server.ts
-[06:02:08.499] 12:49  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.499] 21:37  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.499] 
-[06:02:08.499] ./lib/testing/integration-tests.ts
-[06:02:08.499] 14:61  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.499] 36:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
-[06:02:08.499] 
-[06:02:08.499] ./lib/testing/supabase-test-utils.ts
-[06:02:08.499] 181:55  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.500] 187:40  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.500] 193:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.500] 
-[06:02:08.500] ./lib/utils.ts
-[06:02:08.500] 124:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.500] 124:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
-[06:02:08.500] 
-[06:02:08.500] info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
-[06:02:08.560] Error: Command "npm run build" exited with 1
+[06:07:18.369] Running build in Washington, D.C., USA (East) – iad1
+[06:07:18.369] Build machine configuration: 2 cores, 8 GB
+[06:07:18.414] Cloning github.com/kipesaltd/kipesaNext (Branch: main, Commit: 8730cdd)
+[06:07:18.423] Skipping build cache, deployment was triggered without cache.
+[06:07:19.158] Cloning completed: 744.000ms
+[06:07:19.512] Running "vercel build"
+[06:07:19.905] Vercel CLI 46.1.0
+[06:07:20.243] Running "install" command: `npm install --legacy-peer-deps`...
+[06:07:40.398] 
+[06:07:40.398] added 557 packages, and audited 558 packages in 20s
+[06:07:40.399] 
+[06:07:40.399] 158 packages are looking for funding
+[06:07:40.400]   run `npm fund` for details
+[06:07:40.452] 
+[06:07:40.453] 3 vulnerabilities (2 low, 1 moderate)
+[06:07:40.453] 
+[06:07:40.453] To address all issues (including breaking changes), run:
+[06:07:40.454]   npm audit fix --force
+[06:07:40.454] 
+[06:07:40.454] Run `npm audit` for details.
+[06:07:40.505] Detected Next.js version: 15.2.4
+[06:07:40.505] Running "npm run build"
+[06:07:40.619] 
+[06:07:40.620] > my-v0-project@0.1.0 build
+[06:07:40.620] > next build
+[06:07:40.620] 
+[06:07:41.224] Attention: Next.js now collects completely anonymous telemetry regarding usage.
+[06:07:41.224] This information is used to shape Next.js' roadmap and prioritize features.
+[06:07:41.224] You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+[06:07:41.224] https://nextjs.org/telemetry
+[06:07:41.224] 
+[06:07:41.285]    ▲ Next.js 15.2.4
+[06:07:41.286] 
+[06:07:41.349]    Creating an optimized production build ...
+[06:08:17.159]  ✓ Compiled successfully
+[06:08:17.166]    Linting and checking validity of types ...
+[06:08:27.154] 
+[06:08:27.154] Failed to compile.
+[06:08:27.154] 
+[06:08:27.155] ./app/[locale]/auth/email-sent/page.tsx
+[06:08:27.155] 3:8  Warning: 'Header' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.155] 4:8  Warning: 'SearchHero' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.155] 5:8  Warning: 'Footer' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.155] 7:10  Warning: 'Mail' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.155] 7:29  Warning: 'ArrowLeft' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.156] 24:40  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+[06:08:27.156] 
+[06:08:27.156] ./app/[locale]/auth/forgot-password/page.tsx
+[06:08:27.156] 41:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.156] 
+[06:08:27.156] ./app/[locale]/auth/login/page.tsx
+[06:08:27.156] 37:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.157] 154:16  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+[06:08:27.157] 
+[06:08:27.157] ./app/[locale]/auth/reset-password/page.tsx
+[06:08:27.157] 44:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.157] 
+[06:08:27.157] ./app/[locale]/auth/signup/page.tsx
+[06:08:27.157] 60:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.157] 
+[06:08:27.157] ./app/[locale]/auth/verify-code/page.tsx
+[06:08:27.157] 19:67  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+[06:08:27.158] 
+[06:08:27.158] ./app/[locale]/auth/verify-email/page.tsx
+[06:08:27.158] 15:15  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+[06:08:27.158] 25:17  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+[06:08:27.158] 
+[06:08:27.158] ./app/[locale]/bill-centre/page.tsx
+[06:08:27.158] 282:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+[06:08:27.158] 
+[06:08:27.158] ./app/[locale]/budget-center/expected-income/page.tsx
+[06:08:27.159] 34:6  Warning: React Hook useEffect has a missing dependency: 'loadIncomeData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+[06:08:27.159] 98:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.159] 123:17  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.160] 220:25  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.161] 435:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+[06:08:27.161] 555:42  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.161] 
+[06:08:27.161] ./app/[locale]/budget-center/expected-spend/page.tsx
+[06:08:27.161] 24:10  Warning: 'budgetSummary' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.163] 24:54  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.164] 35:6  Warning: React Hook useEffect has a missing dependency: 'loadBudgetData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+[06:08:27.164] 84:49  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.164] 344:63  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.164] 353:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+[06:08:27.164] 385:63  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.164] 394:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+[06:08:27.169] 425:65  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.170] 434:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+[06:08:27.170] 464:71  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.170] 473:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+[06:08:27.170] 553:42  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.170] 
+[06:08:27.176] ./app/[locale]/budget-center/page.tsx
+[06:08:27.176] 18:10  Warning: 'BalanceCard' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.176] 18:23  Warning: 'BudgetCard' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.176] 22:48  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 23:48  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 24:50  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 27:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 31:6  Warning: React Hook useEffect has a missing dependency: 'loadBudgetData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+[06:08:27.177] 78:72  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 82:72  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 98:92  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 126:9  Warning: 'getMonthOptions' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.177] 
+[06:08:27.177] ./app/[locale]/calendar/page.tsx
+[06:08:27.177] 10:29  Warning: 'getEventsByDate' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.177] 10:46  Warning: 'getUpcomingEvents' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.177] 11:22  Warning: 'formatDateShort' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.177] 21:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 77:45  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.177] 261:33  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+[06:08:27.177] 
+[06:08:27.177] ./app/[locale]/financial-account/page.tsx
+[06:08:27.178] 10:32  Warning: 'getAccountsByType' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.178] 10:51  Warning: 'deleteFinancialAccount' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.178] 12:26  Warning: 'formatCurrencyShort' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.178] 19:62  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.178] 23:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.178] 372:54  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.178] 
+[06:08:27.178] ./app/[locale]/layout.tsx
+[06:08:27.178] 28:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.178] 
+[06:08:27.178] ./app/[locale]/page.tsx
+[06:08:27.178] 29:9  Warning: 't' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.178] 42:28  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.178] 48:6  Warning: React Hook useEffect has a missing dependency: 'loadDashboardData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+[06:08:27.179] 233:59  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+[06:08:27.179] 
+[06:08:27.179] ./app/[locale]/transactions/page.tsx
+[06:08:27.179] 18:3  Warning: 'SpendingTrendChart' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.179] 26:42  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.179] 42:6  Warning: React Hook useEffect has a missing dependency: 'loadTransactionData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+[06:08:27.179] 304:59  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.179] 313:58  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.179] 
+[06:08:27.179] ./app/layout.tsx
+[06:08:27.180] 1:10  Warning: 'defaultLocale' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.180] 
+[06:08:27.180] ./components/account-item.tsx
+[06:08:27.180] 15:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+[06:08:27.180] 
+[06:08:27.180] ./components/add-bill-modal.tsx
+[06:08:27.180] 14:22  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.180] 
+[06:08:27.180] ./components/add-event-modal.tsx
+[06:08:27.180] 10:23  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.180] 
+[06:08:27.180] ./components/add-expense-modal.tsx
+[06:08:27.180] 5:13  Warning: 'Calendar' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.180] 11:25  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.181] 90:9  Warning: 'getCurrentMonth' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.181] 
+[06:08:27.181] ./components/add-income-modal.tsx
+[06:08:27.181] 5:13  Warning: 'Calendar' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.181] 11:24  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.181] 
+[06:08:27.181] ./components/add-transaction-modal.tsx
+[06:08:27.181] 9:22  Warning: 'Plus' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.181] 9:28  Warning: 'Minus' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.181] 19:23  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.181] 
+[06:08:27.181] ./components/add-unified-transaction-modal.tsx
+[06:08:27.181] 18:3  Warning: 'FormFieldGroup' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.181] 
+[06:08:27.181] ./components/budget-vs-spend-chart.tsx
+[06:08:27.182] 4:10  Warning: 'Select' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 4:18  Warning: 'SelectContent' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 4:33  Warning: 'SelectItem' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 4:45  Warning: 'SelectTrigger' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 4:60  Warning: 'SelectValue' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 45:46  Warning: 'budgetedAmount' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 45:62  Warning: 'actualSpent' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 45:75  Warning: 'month' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 
+[06:08:27.182] ./components/enhanced-budget-chart.tsx
+[06:08:27.182] 20:10  Warning: 'budgetSummary' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.182] 20:54  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.182] 72:6  Warning: React Hook useEffect has a missing dependency: 'loadBudgetData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+[06:08:27.182] 212:34  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.182] 
+[06:08:27.182] ./components/footer.tsx
+[06:08:27.182] 100:46  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+[06:08:27.183] 
+[06:08:27.183] ./components/header.tsx
+[06:08:27.183] 6:10  Warning: 'ChevronDown' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.183] 
+[06:08:27.183] ./components/language-switcher.tsx
+[06:08:27.183] 5:10  Warning: 'Button' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.183] 
+[06:08:27.183] ./components/payment-calendar.tsx
+[06:08:27.183] 22:52  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.183] 37:6  Warning: React Hook useEffect has a missing dependency: 'generateCalendarDays'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+[06:08:27.183] 
+[06:08:27.183] ./components/spending-chart.tsx
+[06:08:27.183] 4:10  Warning: 'Select' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.183] 4:18  Warning: 'SelectContent' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.183] 4:33  Warning: 'SelectItem' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.183] 4:45  Warning: 'SelectTrigger' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.183] 4:60  Warning: 'SelectValue' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.183] 18:43  Warning: 'selectedMonth' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.184] 18:58  Warning: 'onMonthChange' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.184] 19:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.184] 95:50  Warning: 'innerRadius' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.184] 95:85  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 95:94  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.185] 
+[06:08:27.185] ./components/ui/financial-card.tsx
+[06:08:27.185] 108:3  Warning: 'trend' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 
+[06:08:27.185] ./components/ui/textarea.tsx
+[06:08:27.185] 5:18  Error: An interface declaring no members is equivalent to its supertype.  @typescript-eslint/no-empty-object-type
+[06:08:27.185] 
+[06:08:27.185] ./lib/actions/bills.ts
+[06:08:27.185] 43:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 74:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 113:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 158:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 190:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 219:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 254:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 289:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.185] 316:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 345:66  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.186] 409:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 
+[06:08:27.186] ./lib/actions/budgets.ts
+[06:08:27.186] 10:6  Warning: 'BudgetTracking' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 52:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 83:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 132:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 186:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 215:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 220:72  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.186] 314:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 348:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.186] 
+[06:08:27.186] ./lib/actions/calendar-events.ts
+[06:08:27.187] 48:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.187] 79:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 114:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 155:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 183:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 214:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 245:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 280:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 328:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 
+[06:08:27.188] ./lib/actions/expenses.ts
+[06:08:27.188] 63:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 101:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 168:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 241:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 271:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 312:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 353:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.188] 
+[06:08:27.189] ./lib/actions/financial-accounts.ts
+[06:08:27.189] 10:6  Warning: 'AccountBreakdown' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 38:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 69:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 104:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.189] 115:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 159:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.189] 170:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 198:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 226:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 258:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 
+[06:08:27.189] ./lib/actions/financial-dashboard.ts
+[06:08:27.189] 4:10  Warning: 'revalidatePath' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 73:7  Warning: 'overviewResult' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.189] 219:104  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.189] 
+[06:08:27.190] ./lib/actions/income-sources.ts
+[06:08:27.190] 10:6  Warning: 'IncomeBreakdown' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.190] 38:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.190] 69:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.190] 147:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.190] 208:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.190] 220:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.190] 249:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.190] 282:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.190] 309:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.190] 
+[06:08:27.190] ./lib/actions/transactions.ts
+[06:08:27.190] 27:119  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.190] 159:119  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.190] 202:33  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.190] 
+[06:08:27.190] ./lib/actions/unified-transactions.ts
+[06:08:27.191] 23:13  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.191] 45:126  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.191] 197:126  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.192] 240:33  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.192] 
+[06:08:27.192] ./lib/actions/user-profile.ts
+[06:08:27.192] 32:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.192] 70:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.192] 99:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.192] 126:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.192] 153:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.192] 178:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.192] 204:12  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.192] 
+[06:08:27.192] ./lib/auth/actions.ts
+[06:08:27.192] 148:19  Warning: 'tableData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.193] 167:21  Warning: 'serviceData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.193] 189:21  Warning: 'functionData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.193] 211:16  Warning: 'err' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.193] 218:19  Warning: 'authData' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.193] 
+[06:08:27.193] ./lib/debug/supabase-debug.ts
+[06:08:27.193] 71:66  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.193] 99:41  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.193] 150:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.193] 
+[06:08:27.193] ./lib/security/validation.ts
+[06:08:27.193] 20:11  Warning: 'now' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.193] 
+[06:08:27.193] ./lib/supabase/middleware.ts
+[06:08:27.193] 19:53  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.194] 22:41  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.194] 33:12  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.194] 
+[06:08:27.194] ./lib/supabase/server.ts
+[06:08:27.194] 12:49  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.194] 21:37  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.194] 
+[06:08:27.194] ./lib/testing/integration-tests.ts
+[06:08:27.194] 14:61  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.194] 36:14  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+[06:08:27.194] 
+[06:08:27.194] ./lib/testing/supabase-test-utils.ts
+[06:08:27.194] 181:55  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.194] 187:40  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.194] 193:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.194] 
+[06:08:27.194] ./lib/utils.ts
+[06:08:27.194] 124:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.195] 124:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+[06:08:27.195] 
+[06:08:27.195] info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+[06:08:27.273] Error: Command "npm run build" exited with 1
