@@ -10,7 +10,7 @@ export function SearchHero() {
           <div className="relative">
             <Input
               type="text"
-              placeholder="Can we help you with your search?"
+              placeholder="Ask me anything about money"
               className="w-full pl-6 pr-14 py-4 text-foreground bg-background border-0 rounded-full shadow-lg focus:ring-2 focus:ring-primary-foreground/20 focus:ring-offset-2 focus:ring-offset-primary placeholder:text-muted-foreground"
             />
             <Button
