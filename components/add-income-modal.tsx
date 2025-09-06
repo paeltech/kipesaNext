@@ -124,7 +124,7 @@ export default function AddIncomeModal({ isOpen, onClose, onSave }: AddIncomeMod
       <div className="bg-white rounded-lg w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto">
         <div className="bg-green-600 text-white p-4 rounded-t-lg flex items-center justify-between sticky top-0">
           <h2 className="text-lg font-semibold">Add income source</h2>
-          <Button variant="ghost" size="sm" onClick={handleClose} className="text-white hover:bg-green-700 p-1">
+          <Button variant="ghost" size="sm" onClick={handleClose} className="text-white hover:bg-kipesa-green/20 p-1">
             <X className="h-5 w-5" />
           </Button>
         </div>

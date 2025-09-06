@@ -16,7 +16,7 @@ export default function SuccessPage() {
         </div>
 
         <Link href="/auth/login">
-          <Button className="w-full bg-kipesa-green hover:bg-green-700 text-white">Back to Login</Button>
+          <Button className="w-full">Back to Login</Button>
         </Link>
       </div>
     </div>

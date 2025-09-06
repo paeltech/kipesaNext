@@ -207,7 +207,7 @@ export default function BudgetCenter() {
             <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Budget Centre</h1>
             <p className="text-gray-600">Manage your finances</p>
           </div>
-          <Button className="bg-kipesa-green hover:bg-kipesa-green/90 text-white rounded-full w-12 h-12 p-0 mt-4 md:mt-0 self-end md:self-auto">
+          <Button className="rounded-full w-12 h-12 p-0 mt-4 md:mt-0 self-end md:self-auto">
             <Plus className="h-6 w-6" />
           </Button>
         </div>

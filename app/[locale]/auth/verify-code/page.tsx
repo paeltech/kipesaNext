@@ -28,7 +28,7 @@ export default function VerifyCodePage() {
             className="text-center text-lg tracking-widest"
           />
 
-          <Button className="w-full bg-kipesa-green hover:bg-green-700 text-white">Verify</Button>
+          <Button className="w-full">Verify</Button>
         </form>
       </div>
     </div>

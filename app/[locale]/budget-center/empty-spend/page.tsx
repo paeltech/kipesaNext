@@ -26,7 +26,7 @@ export default function EmptySpendPage() {
                   Expected Income
                 </Button>
               </Link>
-              <Button className="bg-green-600 text-white px-6 py-2 rounded-md">Expected Spend</Button>
+              <Button className="px-6 py-2 rounded-md">Expected Spend</Button>
             </div>
           </div>
         </div>
@@ -41,7 +41,7 @@ export default function EmptySpendPage() {
             </svg>
           </div>
           <h3 className="text-lg font-medium text-gray-900 mb-2">No expected spend</h3>
-          <Button className="bg-green-600 hover:bg-green-700 text-white rounded-full w-12 h-12 p-0 mt-4">
+          <Button className="rounded-full w-12 h-12 p-0 mt-4">
             <Plus className="h-6 w-6" />
           </Button>
         </div>

@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
 
           <Button
             type="submit"
-            className="w-full bg-kipesa-green hover:bg-green-700 text-white"
+            className="w-full"
             disabled={isLoading || resetMethod === "phone"}
           >
             {isLoading ? "Sending..." : "Reset Password"}

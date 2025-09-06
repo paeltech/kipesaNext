@@ -214,7 +214,7 @@ export default function FinancialAccountPage() {
               }
             </p>
           </div>
-          <Button className="bg-green-600 hover:bg-green-700 text-white rounded-full w-12 h-12 p-0">
+          <Button className="rounded-full w-12 h-12 p-0">
             <Plus className="h-6 w-6" />
           </Button>
         </div>

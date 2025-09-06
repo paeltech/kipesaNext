@@ -21,7 +21,7 @@ export default function EmptyIncomePage() {
               </Button>
             </Link>
             <div className="flex bg-gray-100 rounded-lg p-1">
-              <Button className="bg-green-600 text-white px-6 py-2 rounded-md">Expected Income</Button>
+              <Button className="px-6 py-2 rounded-md">Expected Income</Button>
               <Link href="/budget-center/expected-spend">
                 <Button variant="ghost" className="px-6 py-2">
                   Expected Spend
@@ -43,7 +43,7 @@ export default function EmptyIncomePage() {
             </svg>
           </div>
           <h3 className="text-lg font-medium text-gray-900 mb-2">No income sources</h3>
-          <Button className="bg-green-600 hover:bg-green-700 text-white rounded-full w-12 h-12 p-0 mt-4">
+          <Button className="rounded-full w-12 h-12 p-0 mt-4">
             <Plus className="h-6 w-6" />
           </Button>
         </div>

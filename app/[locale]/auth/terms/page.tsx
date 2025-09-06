@@ -45,7 +45,7 @@ export default function TermsPage() {
         </div>
 
         <div className="flex space-x-4">
-          <Button className="flex-1 bg-kipesa-green hover:bg-green-700 text-white">Agree</Button>
+          <Button className="flex-1">Agree</Button>
           <Button variant="outline" className="flex-1 bg-transparent">
             Cancel
           </Button>

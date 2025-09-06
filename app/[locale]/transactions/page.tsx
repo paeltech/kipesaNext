@@ -343,7 +343,7 @@ export default function TransactionsPage() {
                   }
                 </p>
                 {!searchTerm && !categoryFilter && !typeFilter && !dateFilter && (
-                  <Button onClick={() => setIsModalOpen(true)} className="bg-green-600 hover:bg-green-700">
+                  <Button onClick={() => setIsModalOpen(true)}>
                     <Plus className="h-4 w-4 mr-2" />
                     Add Transaction
                   </Button>

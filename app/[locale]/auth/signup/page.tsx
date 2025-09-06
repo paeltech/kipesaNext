@@ -162,7 +162,7 @@ export default function SignupPage() {
             </div>
           </div>
 
-          <Button type="submit" className="w-full bg-kipesa-green hover:bg-green-700 text-white" disabled={isLoading}>
+          <Button type="submit" className="w-full" disabled={isLoading}>
             {isLoading ? "Creating Account..." : "Create Account"}
           </Button>
         </form>

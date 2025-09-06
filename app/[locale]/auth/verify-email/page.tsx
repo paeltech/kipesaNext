@@ -17,7 +17,7 @@ export default function VerifyEmailPage() {
         </div>
 
         <div className="space-y-4">
-          <Button asChild className="w-full bg-kipesa-green hover:bg-green-700 text-white">
+          <Button asChild className="w-full">
             <Link href="/auth/login">Back to Login</Link>
           </Button>
 

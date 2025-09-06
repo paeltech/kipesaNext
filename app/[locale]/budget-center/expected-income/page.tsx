@@ -338,7 +338,7 @@ export default function ExpectedIncomePage() {
               </Button>
             </Link>
             <div className="flex bg-gray-100 rounded-lg p-1">
-              <Button className="bg-green-600 text-white px-6 py-2 rounded-md">Expected Income</Button>
+              <Button className="px-6 py-2 rounded-md">Expected Income</Button>
               <Link href="/budget-center/expected-spend">
                 <Button variant="ghost" className="px-6 py-2">
                   Expected Spend

@@ -43,7 +43,7 @@ export default function AddEventModal({ isOpen, onClose, onSave }: AddEventModal
         {/* Header */}
         <div className="bg-green-600 text-white p-4 rounded-t-lg flex items-center justify-between">
           <h2 className="text-lg font-semibold">Add Event</h2>
-          <Button variant="ghost" size="sm" onClick={onClose} className="text-white hover:bg-green-700 p-1 h-auto">
+          <Button variant="ghost" size="sm" onClick={onClose} className="text-white hover:bg-kipesa-green/20 p-1 h-auto">
             <X className="h-5 w-5" />
           </Button>
         </div>

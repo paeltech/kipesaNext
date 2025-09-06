@@ -37,7 +37,7 @@ export default function ForgotPasswordEmailPage() {
 
           <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
 
-          <Button className="w-full bg-kipesa-green hover:bg-green-700 text-white">Reset Password</Button>
+          <Button className="w-full">Reset Password</Button>
 
           <div className="text-center">
             <Link href="/auth/login" className="text-sm text-kipesa-green hover:underline">
