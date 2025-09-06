@@ -15,6 +15,7 @@ import { getBills } from "@/lib/actions/bills"
 import { getCalendarEvents } from "@/lib/actions/calendar-events"
 import { getMonthlyBudgets, getBudgetSummary } from "@/lib/actions/budgets"
 import { getExpenses } from "@/lib/actions/expenses"
+import { getUserProfile } from "@/lib/actions/user-profile"
 import { formatCurrency } from "@/lib/utils"
 import { useTranslations } from 'next-intl'
 import type { Database } from "@/types/database"
@@ -24,6 +25,7 @@ type Bill = Database["public"]["Tables"]["bills"]["Row"]
 type CalendarEvent = Database["public"]["Tables"]["calendar_events"]["Row"]
 type MonthlyBudget = Database["public"]["Tables"]["monthly_budgets"]["Row"]
 type Expense = Database["public"]["Tables"]["expenses"]["Row"]
+type UserProfile = Database["public"]["Tables"]["users_profile"]["Row"]
 
 export default function Dashboard() {
   const t = useTranslations()
@@ -40,6 +42,7 @@ export default function Dashboard() {
     monthlyBudgets: [] as MonthlyBudget[],
     expenses: [] as Expense[],
     budgetSummary: null as any,
+    userProfile: null as UserProfile | null,
   })
 
   // Load dashboard data on component mount and when month changes
@@ -61,14 +64,16 @@ export default function Dashboard() {
         calendarEventsResult,
         monthlyBudgetsResult,
         expensesResult,
-        budgetSummaryResult
+        budgetSummaryResult,
+        userProfileResult
       ] = await Promise.all([
         getFinancialAccounts(),
         getBills(),
         getCalendarEvents(),
         getMonthlyBudgets(month),
         getExpenses(month),
-        getBudgetSummary(month)
+        getBudgetSummary(month),
+        getUserProfile()
       ])
 
       // Check for errors
@@ -78,7 +83,8 @@ export default function Dashboard() {
         calendarEventsResult.error,
         monthlyBudgetsResult.error,
         expensesResult.error,
-        budgetSummaryResult.error
+        budgetSummaryResult.error,
+        userProfileResult.error
       ].filter(Boolean)
 
       if (errors.length > 0) {
@@ -92,6 +98,7 @@ export default function Dashboard() {
         monthlyBudgets: monthlyBudgetsResult.data || [],
         expenses: expensesResult.data || [],
         budgetSummary: budgetSummaryResult.data,
+        userProfile: userProfileResult.data,
       })
 
     } catch (err) {
@@ -145,10 +152,13 @@ export default function Dashboard() {
     return Math.max(0, getBudgetedAmount() - totalExpenses)
   }
 
-  // Get user name from financial accounts or use default
+  // Get user name from user profile
   const getUserName = () => {
-    // In a real app, you'd get this from user profile or auth context
-    return "Hamisi William"
+    if (dashboardData.userProfile?.full_name) {
+      return dashboardData.userProfile.full_name
+    }
+    // Fallback to a generic greeting if no name is available
+    return "to your financial world"
   }
 
   if (loading) {
@@ -213,6 +223,12 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <strong>Budgeted Amount:</strong> {formatCurrency(getBudgetedAmount())}
+                </div>
+                <div>
+                  <strong>User Name:</strong> {getUserName()}
+                </div>
+                <div>
+                  <strong>User Profile:</strong> {dashboardData.userProfile ? 'Loaded' : 'Not loaded'}
                 </div>
               </div>
               {error && (

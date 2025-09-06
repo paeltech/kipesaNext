@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { locales } from '@/i18n'
 import type { Metadata } from 'next'
 import { Toaster } from 'sonner'
+import { AuthProvider } from '@/components/auth-provider'
 import './globals.css'
 
 export function generateStaticParams() {
@@ -37,7 +38,9 @@ export default async function LocaleLayout({
     <html lang={locale} className="antialiased">
       <body className="font-archia">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <AuthProvider>
+            {children}
+          </AuthProvider>
           <Toaster position="top-center" richColors />
         </NextIntlClientProvider>
       </body>

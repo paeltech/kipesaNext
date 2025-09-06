@@ -2,14 +2,16 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Eye, EyeOff } from "lucide-react"
 import { login } from "@/lib/auth/actions"
 import { toast } from "sonner"
+import { useAuth } from "@/components/auth-provider"
 
 // Force dynamic rendering
 export const dynamic = 'force-dynamic'
@@ -20,6 +22,17 @@ export default function LoginPage() {
   const [password, setPassword] = useState("")
   const [rememberMe, setRememberMe] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const { user, loading } = useAuth()
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const redirectTo = searchParams.get('redirectTo') || '/'
+
+  // Redirect if user is already logged in
+  useEffect(() => {
+    if (!loading && user) {
+      router.push(redirectTo)
+    }
+  }, [user, loading, router, redirectTo])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -33,12 +46,28 @@ export default function LoginPage() {
       const result = await login(formData)
       if (result?.error) {
         toast.error(result.error)
+      } else if (result?.success) {
+        toast.success("Login successful!")
+        // Redirect to the intended page or dashboard
+        router.push(redirectTo)
       }
     } catch (error) {
       toast.error("An unexpected error occurred")
     } finally {
       setIsLoading(false)
     }
+  }
+
+  // Show loading while checking authentication
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white rounded-lg shadow-sm border p-8 text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-kipesa-green mx-auto mb-4"></div>
+          <p className="text-gray-600">Checking authentication...</p>
+        </div>
+      </div>
+    )
   }
 
   return (

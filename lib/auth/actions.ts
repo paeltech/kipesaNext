@@ -20,7 +20,8 @@ export async function login(formData: FormData) {
   }
 
   revalidatePath("/", "layout")
-  redirect("/")
+  // Don't redirect here - let the client handle it
+  return { success: true }
 }
 
 export async function signup(formData: FormData) {
