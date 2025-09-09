@@ -14,6 +14,24 @@
     "next": "Next",
     "previous": "Previous",
     "search": "Search",
+    "searchPlaceholder": "Ask me anything about money",
+    "unknownError": "Unknown error occurred",
+    "deleteAccountError": "Failed to delete account",
+    "editAccountError": "Failed to edit account",
+    "bankAccounts": "Bank Accounts",
+    "mobileMoney": "Mobile Money",
+    "noFinancialAccounts": "No financial accounts linked yet",
+    "netWorth": "Net Worth",
+    "monthlyIncome": "Monthly Income",
+    "monthlyExpenses": "Monthly Expenses",
+    "loadingFinancialData": "Loading Financial Data",
+    "errorLoadingFinancialData": "Error Loading Financial Data",
+    "expectedIncome": "Expected Income",
+    "budgetedExpense": "Budgeted Expense",
+    "actualExpense": "Actual Expense",
+    "budgetedReserves": "Budgeted Reserves",
+    "financialAccount": "Financial Account",
+    "accountCount": "You have {count} linked financial account{count, plural, one {} other {s}}",
     "filter": "Filter",
     "sort": "Sort",
     "view": "View",
@@ -44,7 +62,9 @@
     "transactions": "Transactions",
     "calendar": "Calendar",
     "expectedIncome": "Expected Income",
-    "expectedSpend": "Expected Spend"
+    "expectedSpend": "Expected Spend",
+    "tools": "Tools",
+    "aiAssistant": "AI Assistant"
   },
   "dashboard": {
     "title": "Welcome {name},",
@@ -306,5 +326,343 @@
     "USD": "US Dollar",
     "EUR": "Euro",
     "GBP": "British Pound"
+  },
+  "tools": {
+    "title": "Financial Tools & Calculators",
+    "subtitle": "Calculate, plan, and optimize your financial decisions",
+    "categories": {
+      "investments": "Investments",
+      "savings": "Savings",
+      "insurance": "Insurance",
+      "taxes": "Taxes",
+      "loans": "Loans & Mortgages",
+      "retirement": "Retirement"
+    },
+    "calculators": {
+      "compoundInterest": {
+        "title": "Compound Interest Calculator",
+        "description": "Calculate how your investments grow over time with compound interest",
+        "inputs": {
+          "principal": "Principal Amount",
+          "rate": "Annual Interest Rate (%)",
+          "time": "Time Period (years)",
+          "frequency": "Compounding Frequency"
+        },
+        "frequency": {
+          "annually": "Annually",
+          "semiAnnually": "Semi-Annually",
+          "quarterly": "Quarterly",
+          "monthly": "Monthly",
+          "daily": "Daily"
+        },
+        "results": {
+          "title": "Calculation Results",
+          "principal": "Principal",
+          "interest": "Interest Earned",
+          "total": "Total Amount",
+          "note": "Based on {rate}% annual rate for {time} years with {frequency} compounding"
+        }
+      },
+      "sipCalculator": {
+        "title": "SIP (Systematic Investment Plan) Calculator",
+        "description": "Calculate returns from regular monthly investments",
+        "inputs": {
+          "monthlyAmount": "Monthly Investment Amount",
+          "rate": "Expected Annual Return (%)",
+          "time": "Investment Period (years)"
+        },
+        "results": {
+          "title": "Calculation Results",
+          "totalInvested": "Total Invested",
+          "totalValue": "Total Value",
+          "gains": "Total Gains"
+        }
+      },
+      "portfolioReturn": {
+        "title": "Portfolio Return Calculator",
+        "description": "Calculate weighted average return of your investment portfolio",
+        "inputs": {
+          "investments": "Investments",
+          "addInvestment": "Add Investment"
+        },
+        "results": {
+          "weightedReturn": "Weighted Average Return",
+          "totalValue": "Total Portfolio Value"
+        }
+      },
+      "emergencyFund": {
+        "title": "Emergency Fund Calculator",
+        "description": "Calculate how much you need for emergency fund",
+        "inputs": {
+          "monthlyExpenses": "Monthly Expenses",
+          "months": "Months of Coverage"
+        },
+        "results": {
+          "title": "Calculation Results",
+          "monthlyExpenses": "Monthly Expenses",
+          "months": "Coverage Period",
+          "emergencyFund": "Emergency Fund Needed"
+        }
+      },
+      "goalSavings": {
+        "title": "Goal Savings Calculator",
+        "description": "Calculate how much to save monthly to reach your financial goal",
+        "inputs": {
+          "goalAmount": "Goal Amount",
+          "currentSavings": "Current Savings",
+          "timeframe": "Timeframe (months)",
+          "rate": "Expected Return (%)"
+        },
+        "results": {
+          "title": "Calculation Results",
+          "goalAmount": "Goal Amount",
+          "currentSavings": "Current Savings",
+          "remainingAmount": "Remaining Amount",
+          "monthlyContribution": "Monthly Contribution",
+          "timeToGoal": "Time to Goal",
+          "monthlyAmount": "Monthly Amount Needed",
+          "totalContribution": "Total Contribution",
+          "interestEarned": "Interest Earned"
+        }
+      },
+      "lifeInsurance": {
+        "title": "Life Insurance Calculator",
+        "description": "Calculate how much life insurance coverage you need",
+        "inputs": {
+          "annualIncome": "Annual Income",
+          "debts": "Outstanding Debts",
+          "expenses": "Annual Living Expenses",
+          "years": "Years of Coverage"
+        },
+        "results": {
+          "title": "Calculation Results",
+          "baseCoverage": "Base Coverage",
+          "debtCoverage": "Debt Coverage",
+          "childrenCoverage": "Children Coverage",
+          "totalCoverage": "Total Coverage",
+          "coverageNeeded": "Coverage Needed",
+          "premiumEstimate": "Estimated Premium"
+        }
+      },
+      "premiumCalculator": {
+        "title": "Insurance Premium Calculator",
+        "description": "Calculate insurance premium based on coverage and factors",
+        "inputs": {
+          "coverage": "Coverage Amount",
+          "age": "Age",
+          "term": "Policy Term (years)",
+          "type": "Insurance Type"
+        },
+        "results": {
+          "annualPremium": "Annual Premium",
+          "monthlyPremium": "Monthly Premium"
+        }
+      },
+      "incomeTax": {
+        "title": "Income Tax Calculator",
+        "description": "Calculate your income tax based on salary and deductions",
+        "inputs": {
+          "annualIncome": "Annual Income",
+          "deductions": "Total Deductions",
+          "allowances": "Tax Allowances"
+        },
+        "results": {
+          "title": "Calculation Results",
+          "annualIncome": "Annual Income",
+          "totalTax": "Total Tax",
+          "effectiveRate": "Effective Tax Rate",
+          "netIncome": "Net Income"
+        }
+      },
+      "capitalGains": {
+        "title": "Capital Gains Tax Calculator",
+        "description": "Calculate capital gains tax on investment sales",
+        "inputs": {
+          "purchasePrice": "Purchase Price",
+          "salePrice": "Sale Price",
+          "holdingPeriod": "Holding Period (years)",
+          "exemptions": "Exemptions"
+        },
+        "results": {
+          "capitalGain": "Capital Gain",
+          "taxOwed": "Tax Owed",
+          "netProceeds": "Net Proceeds"
+        }
+      },
+      "mortgageCalculator": {
+        "title": "Mortgage Calculator",
+        "description": "Calculate monthly mortgage payments and total cost",
+        "inputs": {
+          "loanAmount": "Loan Amount",
+          "interestRate": "Interest Rate (%)",
+          "loanTerm": "Loan Term (years)",
+          "downPayment": "Down Payment"
+        },
+        "results": {
+          "monthlyPayment": "Monthly Payment",
+          "totalInterest": "Total Interest",
+          "totalCost": "Total Cost"
+        }
+      },
+      "loanCalculator": {
+        "title": "Personal Loan Calculator",
+        "description": "Calculate monthly payments for personal loans",
+        "inputs": {
+          "loanAmount": "Loan Amount",
+          "interestRate": "Interest Rate (%)",
+          "loanTerm": "Loan Term (months)"
+        },
+        "results": {
+          "monthlyPayment": "Monthly Payment",
+          "totalInterest": "Total Interest",
+          "totalAmount": "Total Amount"
+        }
+      },
+      "personalLoan": {
+        "title": "Personal Loan Calculator",
+        "description": "Calculate monthly payments for personal loans",
+        "inputs": {
+          "loanAmount": "Loan Amount",
+          "interestRate": "Interest Rate (%)",
+          "loanTerm": "Loan Term (years)"
+        },
+        "results": {
+          "title": "Calculation Results",
+          "loanAmount": "Loan Amount",
+          "interestRate": "Interest Rate",
+          "loanTerm": "Loan Term",
+          "monthlyPayment": "Monthly Payment",
+          "totalInterest": "Total Interest",
+          "totalPayment": "Total Payment"
+        }
+      },
+      "retirementCalculator": {
+        "title": "Retirement Calculator",
+        "description": "Calculate how much you need to save for retirement",
+        "inputs": {
+          "currentAge": "Current Age",
+          "retirementAge": "Retirement Age",
+          "currentSavings": "Current Retirement Savings",
+          "monthlyContribution": "Monthly Contribution",
+          "expectedReturn": "Expected Annual Return (%)"
+        },
+        "results": {
+          "title": "Calculation Results",
+          "yearsToRetirement": "Years to Retirement",
+          "currentSavings": "Current Savings",
+          "monthlyContribution": "Monthly Contribution",
+          "totalContributions": "Total Contributions",
+          "totalGains": "Total Gains",
+          "totalRetirementFund": "Total Retirement Fund",
+          "retirementFund": "Retirement Fund",
+          "monthlyIncome": "Monthly Retirement Income",
+          "shortfall": "Shortfall/Excess"
+        }
+      }
+    },
+    "common": {
+      "calculate": "Calculate",
+      "reset": "Reset",
+      "results": "Results",
+      "inputs": "Inputs",
+      "frequency": {
+        "annually": "Annually",
+        "semiAnnually": "Semi-Annually",
+        "quarterly": "Quarterly",
+        "monthly": "Monthly",
+        "daily": "Daily"
+      },
+      "insuranceTypes": {
+        "term": "Term Life",
+        "whole": "Whole Life",
+        "universal": "Universal Life"
+      }
+    }
+  },
+  "aiAssistant": {
+    "title": "AI Financial Assistant",
+    "subtitle": "Get personalized financial advice tailored to the Tanzanian context",
+    "welcomeMessage": "Hello! I'm your AI Financial Assistant, specialized in Tanzanian financial context. I can help you with budgeting, investments, loans, insurance, taxes, and more. What would you like to know?",
+    "placeholder": "Ask me anything about Tanzanian finance...",
+    "thinking": "Thinking...",
+    "error": "I apologize, but I encountered an error processing your request. Please try again.",
+    "features": {
+      "title": "Why Choose Our AI Assistant?",
+      "subtitle": "Powered by advanced AI with Tanzanian financial expertise",
+      "tanzanianContext": {
+        "title": "Tanzanian Context",
+        "description": "Specialized knowledge of local banks, regulations, and financial products"
+      },
+      "personalized": {
+        "title": "Personalized Advice",
+        "description": "Tailored recommendations based on your financial profile and goals"
+      },
+      "secure": {
+        "title": "Secure & Private",
+        "description": "Your financial data is protected and never shared with third parties"
+      },
+      "tools": {
+        "title": "Interactive Tools",
+        "description": "Get direct access to relevant calculators and simulators"
+      },
+      "updates": {
+        "title": "Real-time Updates",
+        "description": "Current information about interest rates, regulations, and market conditions"
+      }
+    },
+    "exampleQuestions": {
+      "title": "Try Asking",
+      "subtitle": "Here are some questions you can ask",
+      "questions": [
+        "How can I start investing in Tanzania?",
+        "What's the best way to save for a house?",
+        "Should I get life insurance?",
+        "How much should I save for retirement?",
+        "What are the current interest rates for savings?",
+        "How do I calculate my income tax?",
+        "What's the difference between M-Pesa and bank accounts?",
+        "How can I build an emergency fund?"
+      ]
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "step1": {
+        "title": "Ask Your Question",
+        "description": "Type any financial question in simple language"
+      },
+      "step2": {
+        "title": "AI Analysis",
+        "description": "Our AI analyzes your question with Tanzanian context"
+      },
+      "step3": {
+        "title": "Personalized Response",
+        "description": "Get tailored advice with practical examples"
+      },
+      "step4": {
+        "title": "Use Tools",
+        "description": "Access relevant calculators for deeper exploration"
+      }
+    },
+    "privacy": {
+      "title": "Privacy & Security",
+      "dataProtection": {
+        "title": "Data Protection",
+        "description": "Your financial information is encrypted and secure"
+      },
+      "noSharing": {
+        "title": "No Data Sharing",
+        "description": "We never share your personal information with third parties"
+      },
+      "anonymous": {
+        "title": "Anonymous Option",
+        "description": "You can use the assistant without signing in"
+      }
+    },
+    "stats": {
+      "available": "Available",
+      "free": "Free",
+      "localContext": "Local Context",
+      "powered": "Powered"
+    }
   }
 }

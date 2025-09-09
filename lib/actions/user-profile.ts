@@ -22,7 +22,7 @@ export async function getUserProfile(): Promise<{ data: UserProfile | null; erro
       .from("users_profile")
       .select("*")
       .eq("id", user.id)
-      .single()
+      .maybeSingle()
 
     if (error) {
       return { data: null, error: error.message }
@@ -116,13 +116,13 @@ export async function getUserCurrency(): Promise<{ data: string | null; error: s
       .from("users_profile")
       .select("default_currency")
       .eq("id", user.id)
-      .single()
+      .maybeSingle()
 
     if (error) {
       return { data: null, error: error.message }
     }
 
-    return { data: data.default_currency, error: null }
+    return { data: data?.default_currency || null, error: null }
   } catch (error) {
     return { data: null, error: "Failed to fetch user currency" }
   }
@@ -143,13 +143,13 @@ export async function getUserLanguage(): Promise<{ data: string | null; error: s
       .from("users_profile")
       .select("preferred_language")
       .eq("id", user.id)
-      .single()
+      .maybeSingle()
 
     if (error) {
       return { data: null, error: error.message }
     }
 
-    return { data: data.preferred_language, error: null }
+    return { data: data?.preferred_language || null, error: null }
   } catch (error) {
     return { data: null, error: "Failed to fetch user language" }
   }

@@ -12,8 +12,10 @@ import { getFinancialOverview } from "@/lib/actions/unified-transactions"
 import { formatCurrency, formatCurrencyShort } from "@/lib/utils"
 import type { FinancialAccountWithBreakdowns } from "@/types/database"
 import { BalanceCard } from "@/components/ui/financial-card"
+import { useTranslations } from 'next-intl'
 
 export default function FinancialAccountPage() {
+  const t = useTranslations('common')
   const [accounts, setAccounts] = useState<FinancialAccountWithBreakdowns[]>([])
   const [totalNetWorth, setTotalNetWorth] = useState<number>(0)
   const [financialOverview, setFinancialOverview] = useState<any>(null)
@@ -82,7 +84,7 @@ export default function FinancialAccountPage() {
       console.log("💰 Total net worth:", formatCurrency(overviewResult.data?.net_worth || 0))
 
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Unknown error occurred"
+      const errorMessage = err instanceof Error ? err.message : t('unknownError')
       console.error("❌ Error loading financial data:", err)
       setError(errorMessage)
       setDebugInfo({
@@ -103,7 +105,7 @@ export default function FinancialAccountPage() {
       await loadFinancialData() // Reload data
     } catch (err) {
       console.error("❌ Error deleting account:", err)
-      setError("Failed to delete account")
+      setError(t('deleteAccountError'))
     }
   }
 
@@ -113,7 +115,7 @@ export default function FinancialAccountPage() {
       // TODO: Implement edit functionality
     } catch (err) {
       console.error("❌ Error editing account:", err)
-      setError("Failed to edit account")
+      setError(t('editAccountError'))
     }
   }
 
@@ -125,8 +127,8 @@ export default function FinancialAccountPage() {
     const mobileAccounts = getMobileAccounts()
     
     const data = [
-      { name: "Bank Accounts", value: bankAccounts.reduce((sum, acc) => sum + acc.balance, 0), color: "#3b82f6" },
-      { name: "Mobile Money", value: mobileAccounts.reduce((sum, acc) => sum + acc.balance, 0), color: "#10b981" },
+      { name: t('bankAccounts'), value: bankAccounts.reduce((sum, acc) => sum + acc.balance, 0), color: "#3b82f6" },
+      { name: t('mobileMoney'), value: mobileAccounts.reduce((sum, acc) => sum + acc.balance, 0), color: "#10b981" },
     ]
 
     // Add breakdown data if available
@@ -155,7 +157,7 @@ export default function FinancialAccountPage() {
           <div className="flex items-center justify-center py-20">
             <div className="text-center">
               <Loader2 className="h-12 w-12 animate-spin text-green-600 mx-auto mb-4" />
-              <h2 className="text-xl font-semibold text-gray-900 mb-2">Loading Financial Data</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-2">{t('loadingFinancialData')}</h2>
               <p className="text-gray-600">Please wait while we fetch your account information...</p>
             </div>
           </div>
@@ -174,7 +176,7 @@ export default function FinancialAccountPage() {
           <div className="bg-red-50 border border-red-200 rounded-lg p-6">
             <div className="flex items-center mb-4">
               <AlertCircle className="h-6 w-6 text-red-600 mr-2" />
-              <h2 className="text-lg font-semibold text-red-800">Error Loading Financial Data</h2>
+              <h2 className="text-lg font-semibold text-red-800">{t('errorLoadingFinancialData')}</h2>
             </div>
             <p className="text-red-700 mb-4">{error}</p>
             <Button onClick={loadFinancialData} className="bg-red-600 hover:bg-red-700">
@@ -206,11 +208,11 @@ export default function FinancialAccountPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-semibold text-gray-900 mb-1">Financial Account</h1>
+            <h1 className="text-2xl font-semibold text-gray-900 mb-1">{t('financialAccount')}</h1>
             <p className="text-gray-600">
               {accounts.length > 0 
-                ? `You have ${accounts.length} linked financial account${accounts.length !== 1 ? 's' : ''}`
-                : "No financial accounts linked yet"
+                ? t('accountCount', { count: accounts.length })
+                : t('noFinancialAccounts')
               }
             </p>
           </div>
@@ -223,7 +225,7 @@ export default function FinancialAccountPage() {
       {financialOverview && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <BalanceCard
-            title="Net Worth"
+            title={t('netWorth')}
             balance={financialOverview.net_worth}
             trend={{
               value: 5.2,
@@ -232,12 +234,12 @@ export default function FinancialAccountPage() {
             }}
           />
           <BalanceCard
-            title="Monthly Income"
+            title={t('monthlyIncome')}
             balance={financialOverview.monthly_income}
             variant="info"
           />
           <BalanceCard
-            title="Monthly Expenses"
+            title={t('monthlyExpenses')}
             balance={financialOverview.monthly_expenses}
             variant="danger"
           />
@@ -324,14 +326,14 @@ export default function FinancialAccountPage() {
                                 onClick={() => handleEditAccount(account.id)}
                               >
                                 <Edit className="h-4 w-4" />
-                                <span>Edit</span>
+                                <span>{t('edit')}</span>
                               </DropdownMenuItem>
                               <DropdownMenuItem 
                                 className="flex items-center space-x-2 text-red-600"
                                 onClick={() => handleDeleteAccount(account.id)}
                               >
                                 <Trash2 className="h-4 w-4" />
-                                <span>Delete</span>
+                                <span>{t('delete')}</span>
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -401,14 +403,14 @@ export default function FinancialAccountPage() {
                               onClick={() => handleEditAccount(account.id)}
                             >
                               <Edit className="h-4 w-4" />
-                              <span>Edit</span>
+                              <span>{t('edit')}</span>
                             </DropdownMenuItem>
                             <DropdownMenuItem 
                               className="flex items-center space-x-2 text-red-600"
                               onClick={() => handleDeleteAccount(account.id)}
                             >
                               <Trash2 className="h-4 w-4" />
-                              <span>Delete</span>
+                              <span>{t('delete')}</span>
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>

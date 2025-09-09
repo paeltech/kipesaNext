@@ -15,7 +15,7 @@ export default function SetDefaultPage() {
         </div>
 
         <div className="space-y-4">
-          <Button className="w-full">Yes</Button>
+          <Button className="w-full bg-kipesa-green hover:bg-green-700 text-white">Yes</Button>
           <Button variant="outline" className="w-full bg-transparent">
             No
           </Button>

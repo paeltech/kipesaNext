@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/navigation"
 import { Card, CardContent } from "@/components/ui/card"
 
 interface MetricCardProps {

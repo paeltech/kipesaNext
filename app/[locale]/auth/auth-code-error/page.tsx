@@ -17,7 +17,7 @@ export default function AuthCodeErrorPage() {
         </div>
 
         <div className="space-y-4">
-          <Button asChild className="w-full">
+          <Button asChild className="w-full bg-kipesa-green hover:bg-green-700 text-white">
             <Link href="/auth/login">Back to Login</Link>
           </Button>
 

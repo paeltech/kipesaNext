@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic'
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
-  const [email, setEmail] = useState("hamisi.william@gmail.com")
+  const [email, setEmail] = useState("user@mailprovider.com")
   const [password, setPassword] = useState("")
   const [rememberMe, setRememberMe] = useState(false)
   const [isLoading, setIsLoading] = useState(false)

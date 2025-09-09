@@ -4,8 +4,8 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ChevronDown, Menu, X, LogIn } from "lucide-react"
-import { usePathname } from "next/navigation"
-import Link from "next/link"
+import { usePathname } from '@/navigation'
+import { Link } from '@/navigation'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { useTranslations, useLocale } from 'next-intl'
 import LanguageSwitcher from './language-switcher'
@@ -18,8 +18,10 @@ export default function Header() {
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
   const t = useTranslations()
-  const locale = useLocale()
   const pathname = usePathname()
+  
+  // Extract locale from pathname since useLocale() is not working correctly
+  const locale = pathname.startsWith('/sw/') ? 'sw' : 'en'
 
   useEffect(() => {
     console.log('Header: useEffect running, creating Supabase client...')
@@ -89,16 +91,18 @@ export default function Header() {
   console.log('Header: Rendering with user:', user, 'loading:', loading)
 
   const navItems = [
-    { name: t('navigation.home'), href: `/${locale}`, active: pathname === `/${locale}` || pathname === `/${locale}/` },
-    { name: t('navigation.financialAccount'), href: `/${locale}/financial-account`, active: pathname === `/${locale}/financial-account` },
-    { name: t('navigation.billCentre'), href: `/${locale}/bill-centre`, active: pathname === `/${locale}/bill-centre` },
+    { name: t('navigation.home'), href: '/', active: pathname === `/${locale}` || pathname === `/${locale}/` },
+    { name: t('navigation.financialAccount'), href: '/financial-account', active: pathname === `/${locale}/financial-account` },
+    { name: t('navigation.billCentre'), href: '/bill-centre', active: pathname === `/${locale}/bill-centre` },
     {
       name: t('navigation.budgetCenter'),
-      href: `/${locale}/budget-center`,
+      href: '/budget-center',
       active: pathname === `/${locale}/budget-center` || pathname.startsWith(`/${locale}/budget-center/`),
     },
-    { name: t('navigation.transactions'), href: `/${locale}/transactions`, active: pathname === `/${locale}/transactions` },
-    { name: t('navigation.calendar'), href: `/${locale}/calendar`, active: pathname === `/${locale}/calendar` },
+    { name: t('navigation.transactions'), href: '/transactions', active: pathname === `/${locale}/transactions` },
+    { name: t('navigation.calendar'), href: '/calendar', active: pathname === `/${locale}/calendar` },
+    { name: t('navigation.tools'), href: '/tools', active: pathname === `/${locale}/tools` || pathname.startsWith(`/${locale}/tools/`) },
+    { name: t('navigation.aiAssistant'), href: '/ai-assistant', active: pathname === `/${locale}/ai-assistant` },
   ]
 
   return (

@@ -16,8 +16,10 @@ import { getTotalExpectedIncome, getIncomeSources } from "@/lib/actions/income-s
 import { getUnifiedTransactionSummary } from "@/lib/actions/unified-transactions"
 import { formatCurrency, getCurrentMonth, getPreviousMonth } from "@/lib/utils"
 import { BalanceCard, BudgetCard } from "@/components/ui/financial-card"
+import { useTranslations } from 'next-intl'
 
 export default function BudgetCenter() {
+  const t = useTranslations('common')
   const [globalFilter, setGlobalFilter] = useState<string>("current")
   const [budgetData, setBudgetData] = useState<any>(null)
   const [incomeData, setIncomeData] = useState<any>(null)
@@ -109,7 +111,7 @@ export default function BudgetCenter() {
       console.log("💸 Total expenses:", expenseResult.data || 0)
 
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Unknown error occurred"
+      const errorMessage = err instanceof Error ? err.message : t('unknownError')
       console.error("❌ Error loading budget data:", err)
       setError(errorMessage)
       setDebugInfo({
@@ -260,7 +262,7 @@ export default function BudgetCenter() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
           <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">
             <MetricCard
-              title="Expected Income"
+              title={t('expectedIncome')}
               value={formatCurrency(incomeData || 0)}
               subtitle="EDIT"
               icon={<Building2 className="h-6 w-6" />}
@@ -268,7 +270,7 @@ export default function BudgetCenter() {
               iconColor="text-blue-600"
             />
             <MetricCard
-              title="Budgeted Expense"
+              title={t('budgetedExpense')}
               value={formatCurrency(budgetData?.totalBudgeted || 0)}
               subtitle="EDIT"
               icon={<Wallet className="h-6 w-6" />}
@@ -276,7 +278,7 @@ export default function BudgetCenter() {
               iconColor="text-green-600"
             />
             <MetricCard
-              title="Actual Expense"
+              title={t('actualExpense')}
               value={formatCurrency(expenseData || 0)}
               subtitle=""
               icon={<CreditCard className="h-6 w-6" />}
@@ -286,7 +288,7 @@ export default function BudgetCenter() {
           </div>
           <div className="flex flex-col gap-6">
             <MetricCard
-              title="Budgeted Reserves"
+              title={t('budgetedReserves')}
               value={formatCurrency(calculateBudgetedReserves())}
               subtitle=""
               icon={<PiggyBank className="h-6 w-6" />}

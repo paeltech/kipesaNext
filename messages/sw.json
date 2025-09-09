@@ -14,6 +14,24 @@
     "next": "Ifuatayo",
     "previous": "Iliyotangulia",
     "search": "Tafuta",
+    "searchPlaceholder": "Niulize chochote kuhusu pesa",
+    "unknownError": "Hitilafu isiyojulikana imetokea",
+    "deleteAccountError": "Imeshindwa kufuta akaunti",
+    "editAccountError": "Imeshindwa kuhariri akaunti",
+    "bankAccounts": "Akaunti za Benki",
+    "mobileMoney": "Pesa za Simu",
+    "noFinancialAccounts": "Hakuna akaunti za kifedha zilizounganishwa bado",
+    "netWorth": "Thamani ya Mtaji",
+    "monthlyIncome": "Mapato ya Kila Mwezi",
+    "monthlyExpenses": "Matumizi ya Kila Mwezi",
+    "loadingFinancialData": "Inapakia Taarifa za Kifedha",
+    "errorLoadingFinancialData": "Hitilafu ya Kupakia Taarifa za Kifedha",
+    "expectedIncome": "Mapato yanayotarajiwa",
+    "budgetedExpense": "Matumizi ya Bajeti",
+    "actualExpense": "Matumizi Halisi",
+    "budgetedReserves": "Akiba za Bajeti",
+    "financialAccount": "Akaunti ya Kifedha",
+    "accountCount": "Una akaunti {count} za kifedha zilizounganishwa",
     "filter": "Chuja",
     "sort": "Panga",
     "view": "Tazama",
@@ -44,7 +62,9 @@
     "transactions": "Miamala",
     "calendar": "Kalenda",
     "expectedIncome": "Mapato Yanayotarajiwa",
-    "expectedSpend": "Matumizi Yanayotarajiwa"
+    "expectedSpend": "Matumizi Yanayotarajiwa",
+    "tools": "Vifaa",
+    "aiAssistant": "Msaidizi wa AI"
   },
   "dashboard": {
     "title": "Karibu {name},",
@@ -306,5 +326,343 @@
     "USD": "Dola ya Marekani",
     "EUR": "Euro",
     "GBP": "Pauni ya Uingereza"
+  },
+  "tools": {
+    "title": "Vifaa na Vipimo vya Fedha",
+    "subtitle": "Pima, panga na bora maamuzi yako ya kifedha",
+    "categories": {
+      "investments": "Uwekezaji",
+      "savings": "Akiba",
+      "insurance": "Bima",
+      "taxes": "Ushuru",
+      "loans": "Mikopo na Nyumba",
+      "retirement": "Kustaafu"
+    },
+    "calculators": {
+      "compoundInterest": {
+        "title": "Kikokotoo cha Riba ya Kiwanda",
+        "description": "Pima jinsi uwekezaji wako unavyokua kwa muda na riba ya kiwanda",
+        "inputs": {
+          "principal": "Kiasi cha Msingi",
+          "rate": "Kiwango cha Riba ya Mwaka (%)",
+          "time": "Kipindi cha Muda (miaka)",
+          "frequency": "Mzunguko wa Riba"
+        },
+        "frequency": {
+          "annually": "Kila Mwaka",
+          "semiAnnually": "Mara Mbili Kwa Mwaka",
+          "quarterly": "Kila Robo",
+          "monthly": "Kila Mwezi",
+          "daily": "Kila Siku"
+        },
+        "results": {
+          "title": "Matokeo ya Hesabu",
+          "principal": "Msingi",
+          "interest": "Riba Iliyopatikana",
+          "total": "Jumla ya Kiasi",
+          "note": "Kulingana na kiwango cha {rate}% kwa mwaka kwa {time} miaka na riba ya {frequency}"
+        }
+      },
+      "sipCalculator": {
+        "title": "Kikokotoo cha SIP (Mpango wa Uwekezaji wa Kawaida)",
+        "description": "Pima faida kutoka kwa uwekezaji wa kila mwezi",
+        "inputs": {
+          "monthlyAmount": "Kiasi cha Uwekezaji wa Mwezi",
+          "rate": "Faida Inayotarajiwa ya Mwaka (%)",
+          "time": "Kipindi cha Uwekezaji (miaka)"
+        },
+        "results": {
+          "title": "Matokeo ya Hesabu",
+          "totalInvested": "Jumla ya Uwekezaji",
+          "totalValue": "Jumla ya Thamani",
+          "gains": "Jumla ya Faida"
+        }
+      },
+      "portfolioReturn": {
+        "title": "Kikokotoo cha Faida ya Portfolio",
+        "description": "Pima wastani wa faida ya portfolio yako ya uwekezaji",
+        "inputs": {
+          "investments": "Uwekezaji",
+          "addInvestment": "Ongeza Uwekezaji"
+        },
+        "results": {
+          "weightedReturn": "Wastani wa Faida",
+          "totalValue": "Jumla ya Thamani ya Portfolio"
+        }
+      },
+      "emergencyFund": {
+        "title": "Kikokotoo cha Mfuko wa Dharura",
+        "description": "Pima unahitaji kiasi gani cha mfuko wa dharura",
+        "inputs": {
+          "monthlyExpenses": "Gharama za Mwezi",
+          "months": "Miezi ya Kufunika"
+        },
+        "results": {
+          "title": "Matokeo ya Hesabu",
+          "monthlyExpenses": "Gharama za Mwezi",
+          "months": "Kipindi cha Kufunika",
+          "emergencyFund": "Mfuko wa Dharura Unahitajika"
+        }
+      },
+      "goalSavings": {
+        "title": "Kikokotoo cha Akiba ya Lengo",
+        "description": "Pima unahitaji kuweka kiasi gani kila mwezi kufikia lengo lako la kifedha",
+        "inputs": {
+          "goalAmount": "Kiasi cha Lengo",
+          "currentSavings": "Akiba ya Sasa",
+          "timeframe": "Muda wa Lengo (miezi)",
+          "rate": "Faida Inayotarajiwa (%)"
+        },
+        "results": {
+          "title": "Matokeo ya Hesabu",
+          "goalAmount": "Kiasi cha Lengo",
+          "currentSavings": "Akiba ya Sasa",
+          "remainingAmount": "Kiasi Kilichobaki",
+          "monthlyContribution": "Mchango wa Mwezi",
+          "timeToGoal": "Muda wa Kufikia Lengo",
+          "monthlyAmount": "Kiasi cha Mwezi Kinachohitajika",
+          "totalContribution": "Jumla ya Michango",
+          "interestEarned": "Riba Iliyopatikana"
+        }
+      },
+      "lifeInsurance": {
+        "title": "Kikokotoo cha Bima ya Maisha",
+        "description": "Pima unahitaji kufunika kiasi gani cha bima ya maisha",
+        "inputs": {
+          "annualIncome": "Mapato ya Mwaka",
+          "debts": "Deni Zilizobaki",
+          "expenses": "Gharama za Maisha ya Mwaka",
+          "years": "Miaka ya Kufunika"
+        },
+        "results": {
+          "title": "Matokeo ya Hesabu",
+          "baseCoverage": "Kufunika cha Msingi",
+          "debtCoverage": "Kufunika cha Deni",
+          "childrenCoverage": "Kufunika cha Watoto",
+          "totalCoverage": "Jumla ya Kufunika",
+          "coverageNeeded": "Kufunika Kinachohitajika",
+          "premiumEstimate": "Kadirio la Malipo"
+        }
+      },
+      "premiumCalculator": {
+        "title": "Kikokotoo cha Malipo ya Bima",
+        "description": "Pima malipo ya bima kulingana na kufunika na mambo mengine",
+        "inputs": {
+          "coverage": "Kiasi cha Kufunika",
+          "age": "Umri",
+          "term": "Muda wa Sera (miaka)",
+          "type": "Aina ya Bima"
+        },
+        "results": {
+          "annualPremium": "Malipo ya Mwaka",
+          "monthlyPremium": "Malipo ya Mwezi"
+        }
+      },
+      "incomeTax": {
+        "title": "Kikokotoo cha Ushuru wa Mapato",
+        "description": "Pima ushuru wako wa mapato kulingana na mshahara na punguzo",
+        "inputs": {
+          "annualIncome": "Mapato ya Mwaka",
+          "deductions": "Jumla ya Punguzo",
+          "allowances": "Ruhusa za Ushuru"
+        },
+        "results": {
+          "title": "Matokeo ya Hesabu",
+          "annualIncome": "Mapato ya Mwaka",
+          "totalTax": "Jumla ya Ushuru",
+          "effectiveRate": "Kiwango cha Ushuru",
+          "netIncome": "Mapato Halisi"
+        }
+      },
+      "capitalGains": {
+        "title": "Kikokotoo cha Ushuru wa Faida ya Mtaji",
+        "description": "Pima ushuru wa faida ya mtaji kwenye uuzaji wa uwekezaji",
+        "inputs": {
+          "purchasePrice": "Bei ya Kununua",
+          "salePrice": "Bei ya Kuuza",
+          "holdingPeriod": "Kipindi cha Kumiliki (miaka)",
+          "exemptions": "Kuepushwa"
+        },
+        "results": {
+          "capitalGain": "Faida ya Mtaji",
+          "taxOwed": "Ushuru Unayodaiwa",
+          "netProceeds": "Mapato Halisi"
+        }
+      },
+      "mortgageCalculator": {
+        "title": "Kikokotoo cha Mikopo ya Nyumba",
+        "description": "Pima malipo ya mwezi ya mikopo ya nyumba na gharama ya jumla",
+        "inputs": {
+          "loanAmount": "Kiasi cha Mikopo",
+          "interestRate": "Kiwango cha Riba (%)",
+          "loanTerm": "Muda wa Mikopo (miaka)",
+          "downPayment": "Malipo ya Awali"
+        },
+        "results": {
+          "monthlyPayment": "Malipo ya Mwezi",
+          "totalInterest": "Jumla ya Riba",
+          "totalCost": "Gharama ya Jumla"
+        }
+      },
+      "loanCalculator": {
+        "title": "Kikokotoo cha Mikopo ya Kibinafsi",
+        "description": "Pima malipo ya mwezi ya mikopo ya kibinafsi",
+        "inputs": {
+          "loanAmount": "Kiasi cha Mikopo",
+          "interestRate": "Kiwango cha Riba (%)",
+          "loanTerm": "Muda wa Mikopo (miezi)"
+        },
+        "results": {
+          "monthlyPayment": "Malipo ya Mwezi",
+          "totalInterest": "Jumla ya Riba",
+          "totalAmount": "Jumla ya Kiasi"
+        }
+      },
+      "personalLoan": {
+        "title": "Kikokotoo cha Mikopo ya Kibinafsi",
+        "description": "Pima malipo ya mwezi ya mikopo ya kibinafsi",
+        "inputs": {
+          "loanAmount": "Kiasi cha Mikopo",
+          "interestRate": "Kiwango cha Riba (%)",
+          "loanTerm": "Muda wa Mikopo (miaka)"
+        },
+        "results": {
+          "title": "Matokeo ya Hesabu",
+          "loanAmount": "Kiasi cha Mikopo",
+          "interestRate": "Kiwango cha Riba",
+          "loanTerm": "Muda wa Mikopo",
+          "monthlyPayment": "Malipo ya Mwezi",
+          "totalInterest": "Jumla ya Riba",
+          "totalPayment": "Jumla ya Malipo"
+        }
+      },
+      "retirementCalculator": {
+        "title": "Kikokotoo cha Kustaafu",
+        "description": "Pima unahitaji kuweka kiasi gani cha kustaafu",
+        "inputs": {
+          "currentAge": "Umri wa Sasa",
+          "retirementAge": "Umri wa Kustaafu",
+          "currentSavings": "Akiba ya Kustaafu ya Sasa",
+          "monthlyContribution": "Mchango wa Mwezi",
+          "expectedReturn": "Faida Inayotarajiwa ya Mwaka (%)"
+        },
+        "results": {
+          "title": "Matokeo ya Hesabu",
+          "yearsToRetirement": "Miaka ya Kustaafu",
+          "currentSavings": "Akiba ya Sasa",
+          "monthlyContribution": "Mchango wa Mwezi",
+          "totalContributions": "Jumla ya Michango",
+          "totalGains": "Jumla ya Faida",
+          "totalRetirementFund": "Jumla ya Mfuko wa Kustaafu",
+          "retirementFund": "Mfuko wa Kustaafu",
+          "monthlyIncome": "Mapato ya Mwezi ya Kustaafu",
+          "shortfall": "Kukosa/Ziada"
+        }
+      }
+    },
+    "common": {
+      "calculate": "Pima",
+      "reset": "Weka Upya",
+      "results": "Matokeo",
+      "inputs": "Maelezo",
+      "frequency": {
+        "annually": "Kila Mwaka",
+        "semiAnnually": "Mara Mbili Kwa Mwaka",
+        "quarterly": "Kila Robo",
+        "monthly": "Kila Mwezi",
+        "daily": "Kila Siku"
+      },
+      "insuranceTypes": {
+        "term": "Bima ya Maisha ya Muda",
+        "whole": "Bima ya Maisha ya Kamili",
+        "universal": "Bima ya Maisha ya Ulimwengu"
+      }
+    }
+  },
+  "aiAssistant": {
+    "title": "Msaidizi wa AI wa Fedha",
+    "subtitle": "Pata ushauri wa kifedha uliojengwa kwa mazingira ya Tanzania",
+    "welcomeMessage": "Hujambo! Mimi ni Msaidizi wako wa AI wa Fedha, nimejikita katika mazingira ya kifedha ya Tanzania. Ninaweza kukusaidia kuhusu bajeti, uwekezaji, mikopo, bima, ushuru, na mengine mengi. Unataka kujua nini?",
+    "placeholder": "Niulize chochote kuhusu fedha za Tanzania...",
+    "thinking": "Inafikiria...",
+    "error": "Samahani, lakini nimekumbana na hitilafu wakati wa kusindika ombi lako. Tafadhali jaribu tena.",
+    "features": {
+      "title": "Kwa Nini Uchague Msaidizi wetu wa AI?",
+      "subtitle": "Umeendeshwa na AI ya hali ya juu na ujuzi wa kifedha wa Tanzania",
+      "tanzanianContext": {
+        "title": "Mazingira ya Tanzania",
+        "description": "Ujuzi maalum wa benki za ndani, kanuni, na bidhaa za kifedha"
+      },
+      "personalized": {
+        "title": "Ushauri wa Kibinafsi",
+        "description": "Mapendekezo yaliyojengwa kulingana na wasifu wako wa kifedha na malengo"
+      },
+      "secure": {
+        "title": "Salama na Binafsi",
+        "description": "Taarifa zako za kifedha zinalindwa na hazijashirikiwa na watu wengine"
+      },
+      "tools": {
+        "title": "Vifaa vya Kujumuisha",
+        "description": "Pata ufikiaji wa moja kwa moja wa vipimo na vifaa vya kufananisha"
+      },
+      "updates": {
+        "title": "Sasisho za Wakati Halisi",
+        "description": "Taarifa za sasa kuhusu viwango vya riba, kanuni, na hali ya soko"
+      }
+    },
+    "exampleQuestions": {
+      "title": "Jaribu Kuuliza",
+      "subtitle": "Hapa kuna maswali unayoweza kuuliza",
+      "questions": [
+        "Nawezaje kuanza uwekezaji Tanzania?",
+        "Njia bora ya kuweka akiba ya nyumba ni ipi?",
+        "Je, ninapaswa kupata bima ya maisha?",
+        "Ninapaswa kuweka kiasi gani cha kustaafu?",
+        "Viwango vya sasa vya riba ya akiba ni vipi?",
+        "Nawezaje kuhesabu ushuru wangu wa mapato?",
+        "Tofauti kati ya M-Pesa na akaunti za benki ni ipi?",
+        "Nawezaje kujenga mfuko wa dharura?"
+      ]
+    },
+    "howItWorks": {
+      "title": "Inafanya Kazi Vipi",
+      "step1": {
+        "title": "Uliza Swali Lako",
+        "description": "Chapa swali lolote la kifedha kwa lugha rahisi"
+      },
+      "step2": {
+        "title": "Uchambuzi wa AI",
+        "description": "AI yetu inachambua swali lako na mazingira ya Tanzania"
+      },
+      "step3": {
+        "title": "Jibu la Kibinafsi",
+        "description": "Pata ushauri uliojengwa na mifano ya vitendo"
+      },
+      "step4": {
+        "title": "Tumia Vifaa",
+        "description": "Pata ufikiaji wa vipimo vinavyohusiana kwa uchunguzi wa kina zaidi"
+      }
+    },
+    "privacy": {
+      "title": "Faragha na Usalama",
+      "dataProtection": {
+        "title": "Ulinzi wa Data",
+        "description": "Taarifa zako za kifedha zimefichwa na zina usalama"
+      },
+      "noSharing": {
+        "title": "Hakuna Kushiriki Data",
+        "description": "Hatushiriki kamwe taarifa zako za kibinafsi na watu wengine"
+      },
+      "anonymous": {
+        "title": "Chaguo la Kutojitambulisha",
+        "description": "Unaweza kutumia msaidizi bila kuingia"
+      }
+    },
+    "stats": {
+      "available": "Inapatikana",
+      "free": "Bure",
+      "localContext": "Mazingira ya Ndani",
+      "powered": "Imeendeshwa"
+    }
   }
 }

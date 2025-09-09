@@ -99,7 +99,7 @@ export async function getDashboardMetrics(month?: string): Promise<{ success: bo
         .from("financial_overview")
         .select("*")
         .eq("user_id", user.id)
-        .single()
+        .maybeSingle()
     ])
 
     if (accountsResult.error) {

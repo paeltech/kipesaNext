@@ -394,7 +394,7 @@ export async function getFinancialOverview(): Promise<{ success: boolean; error:
       .from("financial_overview")
       .select("*")
       .eq("user_id", user.id)
-      .single()
+      .maybeSingle()
 
     if (error) {
       console.error("Error fetching financial overview:", error)

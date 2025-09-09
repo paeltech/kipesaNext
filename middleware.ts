@@ -53,7 +53,7 @@ export async function middleware(request: NextRequest) {
     locales: locales,
     defaultLocale: defaultLocale,
     localePrefix: 'always',
-    localeDetection: true
+    localeDetection: false
   })
   
   const intlResponse = intlMiddleware(request)
